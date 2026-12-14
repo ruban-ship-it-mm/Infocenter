@@ -6,14 +6,8 @@
 <title>Инфоцентр генерального директора 2027</title>
 <style>
 :root{
-  --pri:#3E5C59;
-  --green:#2E7D5B;
-  --green-d:#1F5F42;
-  --green-l:#E8F5EE;
-  --green-l2:#D5E6E3;
-  --acc:#AC0B3D;
-  --bg:#EFF3F3;
-  --line:#dde5e5;
+  --pri:#3E5C59;--green:#2E7D5B;--green-d:#1F5F42;--green-l:#E8F5EE;
+  --acc:#AC0B3D;--bg:#EFF3F3;--line:#dde5e5;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#404040;font:14px/1.4 'Segoe UI',Arial,sans-serif}
@@ -43,48 +37,39 @@ main{padding:14px 20px}
 .hint{font-size:12px;color:#777;margin:4px 0 10px}
 .sub{font-size:11px;color:#999}
 
-.tw{overflow:auto;max-height:calc(100vh - 170px);background:#fff;border:1px solid var(--line);border-radius:8px}
+.tw{overflow:auto;max-height:calc(100vh - 230px);background:#fff;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
 th{position:sticky;top:0;background:var(--pri);color:#fff;font-size:12px;padding:6px 8px;text-align:left;z-index:2}
 th.wc{text-align:center;min-width:90px}th small{display:block;font-weight:400;opacity:.8}
 th.cur{background:var(--acc)}
 td{border-bottom:1px solid #eef2f2;padding:5px 8px;background:#fff;vertical-align:middle;transition:background .12s}
 tbody tr:hover td{background:#f8fbfb}
-tbody tr:hover td.m{background:#f8fbfb}
-td.m{position:sticky;left:0;z-index:1;min-width:240px;max-width:320px;font-size:13px}
+td.m{position:sticky;left:0;z-index:1;min-width:240px;max-width:360px;font-size:13px}
 td.c{text-align:right;width:72px;min-width:0;padding:2px}
 td.c.cur{background:#FBE9EF}
 .grp td{background:#f5f8f8;color:var(--pri);font-weight:700;font-size:12px;text-transform:uppercase}
 
-/* Зелёные кнопки-ячейки */
 button.cb{
-  display:block;margin:0 auto;
-  width:68px;height:28px;padding:0 6px;
-  font-size:12px;font-weight:700;
-  border:1.5px solid var(--green);
-  border-radius:6px;
-  background:var(--green);
-  color:#fff;
-  cursor:pointer;
+  display:block;margin:0 auto;width:68px;height:28px;padding:0 6px;
+  font-size:12px;font-weight:700;border:1.5px solid var(--green);border-radius:6px;
+  background:var(--green);color:#fff;cursor:pointer;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  box-shadow:0 1px 2px rgba(46,125,91,.18);
-  transition:all .15s ease;
+  box-shadow:0 1px 2px rgba(46,125,91,.18);transition:all .15s ease;
 }
 button.cb:hover{background:var(--green-d);border-color:var(--green-d);box-shadow:0 3px 8px rgba(46,125,91,.3);transform:translateY(-1px)}
 button.cb:active{transform:translateY(0);box-shadow:0 1px 2px rgba(46,125,91,.18)}
-button.cb:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-button.cb.empty{
-  background:transparent;
-  border:1.5px dashed var(--green);
-  color:var(--green);
-  font-weight:600;
-  box-shadow:none;
-}
+button.cb.empty{background:transparent;border:1.5px dashed var(--green);color:var(--green);font-weight:600;box-shadow:none}
 button.cb.empty:hover{background:var(--green-l);border-style:solid;color:var(--green-d)}
 td.c.cur button.cb.empty{border-color:var(--acc);color:var(--acc)}
 td.c.cur button.cb.empty:hover{background:#FBE9EF}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
+button.editM{
+  background:none;border:none;padding:2px 4px;cursor:pointer;font-size:13px;
+  opacity:.55;transition:opacity .15s;vertical-align:middle;margin-left:2px;
+}
+button.editM:hover{opacity:1;background:var(--green-l);border-radius:4px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
 .card h3{margin:0 0 4px;font-size:15px;color:var(--pri)}
 .bt{font-size:11px;color:#999;text-transform:uppercase}
@@ -100,29 +85,27 @@ svg{width:100%;height:auto;display:block}
 
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 
-/* Модалка */
-#dlg{position:fixed;inset:0;background:rgba(20,30,30,.45);display:none;align-items:center;justify-content:center;z-index:99}
-#dlg.on{display:flex}
-#dlg .bx{
-  background:#fff;border-radius:14px;padding:22px;width:380px;max-width:90vw;
-  box-shadow:0 12px 40px rgba(0,0,0,.28);
-  animation:pop .16s ease-out;
+/* Modal */
+.modal{position:fixed;inset:0;background:rgba(20,30,30,.45);display:none;align-items:center;justify-content:center;z-index:99}
+.modal.on{display:flex}
+.modal .bx{
+  background:#fff;border-radius:14px;padding:22px;width:420px;max-width:92vw;max-height:92vh;overflow-y:auto;
+  box-shadow:0 12px 40px rgba(0,0,0,.28);animation:pop .16s ease-out;
 }
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
-#dlg h4{margin:0 0 4px;color:var(--green);font-size:16px}
-#dlg .sub2{font-size:12px;color:#888;margin-bottom:14px}
-#dlg input{
-  width:100%;font-size:22px;padding:10px 12px;
-  border:2px solid #cbd5d5;border-radius:8px;
-  text-align:center;font-weight:700;
-  transition:border-color .15s,box-shadow .15s;
-}
-#dlg input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,91,.15)}
-#dlg .r{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
-#dlg button{padding:8px 14px;border-radius:8px;border:1.5px solid #d0d8d8;background:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:all .15s}
-#dlg button:hover{border-color:var(--green);background:#f5f9f7}
-#dlg button.ok{background:var(--green);color:#fff;border-color:var(--green)}
-#dlg button.ok:hover{background:var(--green-d);border-color:var(--green-d)}
+.modal h4{margin:0 0 4px;color:var(--green);font-size:16px}
+.modal .sub2{font-size:12px;color:#888;margin-bottom:14px}
+.modal input[type=text],.modal input[type=number]{width:100%;font-size:14px;padding:8px 10px;border:1.5px solid #cbd5d5;border-radius:8px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
+.modal input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,91,.15)}
+.modal label{display:block;font-size:12px;color:#666;margin:8px 0 2px;font-weight:600}
+.modal .r{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.modal button{padding:8px 14px;border-radius:8px;border:1.5px solid #d0d8d8;background:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:all .15s}
+.modal button:hover{border-color:var(--green);background:#f5f9f7}
+.modal button.ok{background:var(--green);color:#fff;border-color:var(--green)}
+.modal button.ok:hover{background:var(--green-d);border-color:var(--green-d)}
+.modal button.danger{color:var(--acc);border-color:#e5c5cd}
+.modal button.danger:hover{background:#FBE9EF;border-color:var(--acc)}
+#dlg input{font-size:22px;padding:10px 12px;text-align:center;font-weight:700}
 </style>
 </head>
 <body>
@@ -132,8 +115,8 @@ svg{width:100%;height:auto;display:block}
 </header>
 <div class="bar">
   <div class="tabs">
-    <button data-tab="charts" type="button">📊 Графики</button>
     <button data-tab="input" type="button">✏️ Ввод данных</button>
+    <button data-tab="charts" type="button">📊 Графики</button>
     <button data-tab="build" type="button">➕ Свой график</button>
   </div>
   <button id="prev" type="button">‹</button>
@@ -149,7 +132,8 @@ svg{width:100%;height:auto;display:block}
 </div>
 <main id="view"></main>
 
-<div id="dlg" role="dialog" aria-modal="true">
+<!-- Модалка ввода значения -->
+<div id="dlg" class="modal" role="dialog" aria-modal="true">
   <div class="bx">
     <h4 id="dt"></h4>
     <div class="sub2" id="ds"></div>
@@ -161,10 +145,38 @@ svg{width:100%;height:auto;display:block}
     </div>
   </div>
 </div>
+
+<!-- Модалка редактирования метрики -->
+<div id="mdlg" class="modal" role="dialog" aria-modal="true">
+  <div class="bx">
+    <h4 id="mTitle"></h4>
+    <div class="sub2" id="mSub"></div>
+    <label>Блок</label>
+    <input id="mb" type="text" autocomplete="off">
+    <label>Департамент</label>
+    <input id="md" type="text" autocomplete="off">
+    <label>Название метрики</label>
+    <input id="mn" type="text" autocomplete="off">
+    <label>Единица измерения</label>
+    <input id="mu" type="text" autocomplete="off">
+    <label>Ответственный</label>
+    <input id="mo" type="text" autocomplete="off">
+    <div class="r">
+      <button id="mdel" type="button" class="danger">Удалить</button>
+      <button id="mx" type="button">Отмена</button>
+      <button class="ok" id="mok" type="button">Сохранить</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script>
-const M = [
+/* ============================================================
+   МЕТРИКИ.  Базовые 115 из Excel + 9 добавленных под PPTX.
+   id = позиция (1-based).
+   ============================================================ */
+const M_BASE = [
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ","млн. р","Контролер"],
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ","млн. р","Контролер"],
 ["Безопасность","Отдел персонала","Количество нарушений правил охраны труда : Общее","шт","Специалист по охране труда и экологии"],
@@ -282,171 +294,388 @@ const M = [
 ["Производство","Производственный департамент","ПОГ 2026 выработка накопление","a","Директор по производству ПОГ"]
 ];
 
-const CHARTS = [
-{b:"Развитие",t:"Выручка ПОФ с накоплением",s:[[1,"bar",0],[56,"target",0],[64,"line",1]]},
-{b:"Развитие",t:"Выручка ПОГ с накоплением",s:[[2,"bar",0],[57,"target",0],[65,"line",1]]},
-{b:"Безопасность",t:"Нарушения правил охраны труда",s:[[3,"line",0],[75,"bar",0],[76,"bar",0],[77,"bar",0]]},
-{b:"Качество",t:"Забракованное сырье на карантине ПОФ",s:[[5,"bar",0]]},
-{b:"Качество",t:"Забракованное сырье на карантине ПОГ",s:[[4,"bar",0]]},
-{b:"Качество",t:"Жалобы и рекламации ПОГ",s:[[6,"bar",0]]},
-{b:"Производство",t:"Простои по департаментам ПОФ",s:[[7,"line",0],[8,"line",0],[9,"line",0]]},
-{b:"Производство",t:"Приладки по департаментам ПОФ",s:[[10,"line",0],[11,"line",0],[12,"line",0]]},
-{b:"Производство",t:"Загрузка Печати (Mach Utilization)",s:[[42,"bar",0],[78,"line",0],[79,"line",0],[80,"line",0]]},
-{b:"Производство",t:"Загрузка Вырубки (Mach Utilization)",s:[[43,"bar",0],[81,"line",0],[82,"line",0],[83,"line",0]]},
-{b:"Производство",t:"Загрузка Склейки (Mach Utilization)",s:[[44,"bar",0],[84,"line",0],[85,"line",0],[86,"line",0]]},
-{b:"Производство",t:"Выпуск Печати и план",s:[[49,"bar",0],[66,"target",0]]},
-{b:"Производство",t:"Простой и приладки ПОГ",s:[[22,"line",0],[23,"line",1]]},
-{b:"Производство",t:"Выпуск листов с накоплением",s:[[114,"line",0]]},
-{b:"Отдел поддержки клиентов",t:"Паллеты ГП: всего и сроком более 60 и 90 дней",s:[[25,"bar",0],[26,"line",0],[87,"line",0]]},
-{b:"Планирование производства",t:"Бэклог ПОФ, млн л",s:[[27,"bar",0]]},
-{b:"Планирование производства",t:"Запасы сырья ПОФ, т",s:[[28,"line",0],[29,"bar",0],[30,"bar",0]]},
-{b:"Закупки",t:"Открытые заказы сырья ПОФ, т",s:[[31,"line",0]]},
-{b:"Закупки",t:"Акты на несоответствие ПОФ и ПОГ",s:[[33,"bar",0],[34,"bar",0]]},
-{b:"Экономика/Затраты",t:"Дебиторская задолженность ПОФ",s:[[35,"bar",0],[37,"line",1]]},
-{b:"ДПиПП",t:"Соответствие запрошенной дате",s:[[109,"bar",0],[110,"line",1]]}
+/* Доп. метрики под графики из PPTX (id 116-124) */
+const M_EXTRA = [
+["Развитие","Отдел продаж","Цель нарастающим итогом ПОФ","млн. р","Контролер"],
+["Развитие","Отдел продаж","Выручка ПОФ 2025 (накопление)","млн. р","Контролер"],
+["Развитие","Отдел продаж","Цель нарастающим итогом ПОГ","млн. р","Контролер"],
+["Развитие","Отдел продаж","Выручка ПОГ 2025 (накопление)","млн. р","Контролер"],
+["Безопасность","Отдел персонала","Нарушения ОТ: Другое","шт","Специалист по охране труда и экологии"],
+["Безопасность","Отдел персонала","Нарушения ОТ: Ношение СИЗов","шт","Специалист по охране труда и экологии"],
+["Безопасность","Отдел персонала","Нарушения ОТ: Пожарная безопасность","шт","Специалист по охране труда и экологии"],
+["Безопасность","Отдел персонала","Нарушения ОТ: Охрана труда","шт","Специалист по охране труда и экологии"],
+["Безопасность","Отдел персонала","% выполнения КД по охране труда","%","Специалист по охране труда и экологии"]
 ];
 
-const MS = M.map((m,i)=>({n:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4]}));
-const byN = n => MS[n-1];
-const YEAR=2027, WEEKS=52, KEY='ic27_data', KEYC='ic27_custom';
-const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F'];
+const ALL_M_BASE = M_BASE.concat(M_EXTRA);
+
+/* ============================================================
+   ХРАНИЛИЩЕ
+   ============================================================ */
+const YEAR=2027, WEEKS=52;
+const KEY_DATA='ic27_data', KEY_CUSTOM='ic27_custom', KEY_METRICS='ic27_metrics';
+const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F','#C25B2E','#4B7F52'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const jload = (k,d) => { try { const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; } catch(e) { return d; } };
-let DB = jload(KEY,{}), CUSTOM = jload(KEYC,[]);
-let UI = {tab:'charts', end:1, block:'', dept:'', owner:'', q:'', draft:[], title:''};
+const jsave = (k,v) => localStorage.setItem(k, JSON.stringify(v));
+
+let DB     = jload(KEY_DATA, {});
+let CUSTOM = jload(KEY_CUSTOM, []);
+let METRICS = jload(KEY_METRICS, null);
+if (!Array.isArray(METRICS) || !METRICS.length) {
+  METRICS = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
+  jsave(KEY_METRICS, METRICS);
+}
+const byN   = id => METRICS.find(m=>m.id===id);
+const saveM = () => jsave(KEY_METRICS, METRICS);
+const saveC = () => jsave(KEY_CUSTOM, CUSTOM);
+const nextId= () => METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1;
+
+/* ============================================================
+   UI STATE
+   ============================================================ */
+let UI = {tab:'input', end:1, block:'', dept:'', owner:'', q:'', draft:[], title:''};
 { const n=new Date(); if(n.getFullYear()===YEAR) UI.end=Math.min(WEEKS,Math.max(1,Math.floor((n-new Date(YEAR,0,1))/864e5/7)+1)); }
 
 const get = (n,w) => (DB[n] && DB[n][w]!=null) ? DB[n][w] : null;
-function setV(n,w,v){ if(v==null){ if(DB[n]) delete DB[n][w]; } else { if(!DB[n]) DB[n]={}; DB[n][w]=v; } localStorage.setItem(KEY,JSON.stringify(DB)); }
-function saveC(){ localStorage.setItem(KEYC,JSON.stringify(CUSTOM)); }
-const fmt = v => v==null?'':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:Math.abs(v)>=100?0:2});
+function setV(n,w,v){
+  if(v==null){ if(DB[n]) delete DB[n][w]; }
+  else { if(!DB[n]) DB[n]={}; DB[n][w]=v; }
+  jsave(KEY_DATA, DB);
+}
+const fmt   = v => v==null?'':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:Math.abs(v)>=100?0:2});
 const short = v => { const a=Math.abs(v); return a>=1e6?(v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн':a>=1e4?(v/1e3).toLocaleString('ru-RU',{maximumFractionDigits:1})+' тыс':fmt(v); };
 const pad = n => String(n).padStart(2,'0');
-const dm = d => pad(d.getDate())+'.'+pad(d.getMonth()+1);
+const dm  = d => pad(d.getDate())+'.'+pad(d.getMonth()+1);
 const wStart = w => new Date(YEAR,0,1+(w-1)*7);
 const wEnd = w => { const e=new Date(YEAR,0,7+(w-1)*7); return e>new Date(YEAR,11,31)?new Date(YEAR,11,31):e; };
 const wRange = w => dm(wStart(w))+'–'+dm(wEnd(w));
 function win(){ const s=Math.max(1,Math.min(UI.end-7,WEEKS-7)), a=[]; for(let w=s;w<=s+7;w++) a.push(w); return a; }
 function parse(s){ s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%',''); if(s==='') return null; const n=Number(s); return isFinite(n)?n:NaN; }
 
+/* ============================================================
+   ГРАФИКИ (по PPTX)
+   Формат: [metric_id, type, axis, ...]
+   type: "bar" | "stack" | "line" | "target"
+   axis: 0 = левая, 1 = правая
+   ============================================================ */
+const CHARTS = [
+  // стр.2 — Выручка ПОФ с накоплением
+  {b:"Развитие", t:"Выручка ПОФ с накоплением",
+   s:[[56,"bar",0],[116,"line",0],[58,"line",0],[117,"line",0]]},
+  // стр.4 — Выручка ПОГ с накоплением
+  {b:"Развитие", t:"Выручка ПОГ с накоплением",
+   s:[[57,"bar",0],[118,"line",0],[59,"line",0],[119,"line",0]]},
+  // стр.6 — Дебиторская задолженность ПОФ
+  {b:"Экономика/Затраты", t:"Дебиторская задолженность ПОФ",
+   s:[[35,"bar",0],[36,"bar",0],[37,"line",1]]},
+  // стр.7 — Количество нарушений правил охраны труда (stacked)
+  {b:"Безопасность", t:"Количество нарушений правил охраны труда",
+   s:[[120,"stack",0],[121,"stack",0],[122,"stack",0],[123,"stack",0],[3,"line",0],[124,"line",1]]},
+  // стр.8-10 — Качество
+  {b:"Качество", t:"Забракованное сырье на карантине ПОФ", s:[[5,"bar",0]]},
+  {b:"Качество", t:"Забракованное сырье на карантине ПОГ", s:[[4,"bar",0]]},
+  {b:"Качество", t:"Количество поступивших жалоб и рекламаций ПОГ", s:[[6,"bar",0]]},
+  // стр.11 — Кол-во снятых нарядов (stacked + 2 линии)
+  {b:"Производство", t:"Кол-во снятых нарядов на производстве ПОФ",
+   s:[[46,"stack",0],[47,"stack",0],[45,"line",0],[100,"line",1],[101,"line",1]]},
+  // стр.12 — Простои
+  {b:"Производство", t:"Простои по департаментам ПОФ",
+   s:[[7,"line",0],[8,"line",0],[9,"line",0]]},
+  // стр.13 — Приладки
+  {b:"Производство", t:"Приладки по департаментам ПОФ",
+   s:[[10,"line",0],[11,"line",0],[12,"line",0]]},
+  // стр.14 — Скорости 1
+  {b:"Производство", t:"Скорости 1 по департаментам ПОФ",
+   s:[[13,"bar",0],[14,"bar",0],[15,"line",1]]},
+  // стр.15 — Приладки + Средняя тиражность (Печать)
+  {b:"Производство", t:"Количество приладок. Средняя тиражность. Департамент Печати",
+   s:[[97,"bar",0],[94,"line",1]]}
+];
+
+/* ============================================================
+   SCALE / CHART SVG
+   ============================================================ */
 function niceStep(x){ const p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
-function scale(S,weeks){
-  const vals=[]; let bar=false;
-  S.forEach(s=>{ if(s.t==='bar') bar=true; weeks.forEach(w=>{ const v=get(s.n,w); if(v!=null) vals.push(v); }); });
+
+function scale(S, weeks){
+  if (!S.length) return null;
+  const vals = [];
+  let hasBar = false;
+  S.forEach(s=>{ if(s.t==='bar'||s.t==='stack') hasBar=true; });
+
+  // Не стековые серии — берём значения как есть
+  S.forEach(s=>{
+    if(s.t==='stack') return;
+    weeks.forEach(w=>{ const v=get(s.n,w); if(v!=null) vals.push(v); });
+  });
+  // Стековые — суммируем по неделе
+  const stackS = S.filter(s=>s.t==='stack');
+  if(stackS.length){
+    weeks.forEach(w=>{
+      let tot=0, any=false;
+      stackS.forEach(s=>{ const v=get(s.n,w); if(v!=null){ tot+=v; any=true; } });
+      if(any) vals.push(tot);
+    });
+  }
   if(!vals.length) return null;
   let lo=Math.min(...vals), hi=Math.max(...vals);
-  if(bar || (lo>0 && lo<hi*0.5)) lo=Math.min(0,lo);
+  if(hasBar || (lo>0 && lo<hi*0.5)) lo=Math.min(0,lo);
   if(hi===lo) hi=lo+1;
   const st=niceStep((hi-lo)*1.05/4);
   return {lo:Math.floor(lo/st)*st, hi:Math.ceil(hi*1.05/st)*st, st};
 }
-function chartSVG(S,weeks){
-  const W=640,H=280,L=56,R=56,T=14,B=28,pw=W-L-R,ph=H-T-B,n=weeks.length,bw=pw/n;
-  const sc=[0,1].map(a=>scale(S.filter(s=>s.a===a),weeks));
-  const bs=sc[0]||sc[1];
-  if(!bs) return '<p class="hint">Нет данных за выбранный период. Заполните значения во вкладке «Ввод данных».</p>';
-  const Y=(a,v)=>{ const s=sc[a]||bs; return T+ph-(v-s.lo)/(s.hi-s.lo)*ph; };
-  const col=s=>PAL[S.indexOf(s)%PAL.length];
-  let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+function chartSVG(S, weeks){
+  S = S.filter(s=>byN(s.n));  // убираем битые ссылки
+  if (!S.length) return '<p class="hint">Нет метрик для отображения</p>';
+
+  const W=680,H=320,L=60,R=60,T=18,B=32, pw=W-L-R, ph=H-T-B, n=weeks.length, bw=pw/n;
+  const sc = [0,1].map(a=>scale(S.filter(s=>s.a===a), weeks));
+  const bs = sc[0] || sc[1];
+  if (!bs) return '<p class="hint">Нет данных за выбранный период. Заполните значения во вкладке «Ввод данных».</p>';
+  const Y = (a,v)=>{ const s=sc[a]||bs; return T+ph-(v-s.lo)/(s.hi-s.lo)*ph; };
+  const col = s => PAL[S.indexOf(s)%PAL.length];
+
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+  // сетка + левая ось
   for(let v=bs.lo; v<=bs.hi+bs.st/2; v+=bs.st){
-    const y=Y(sc[0]?0:1,v);
-    g+=`<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="#edf1f1"/><text class="ax" x="${L-6}" y="${y+3}" text-anchor="end">${short(+v.toFixed(6))}</text>`;
+    const y = Y(sc[0]?0:1, v);
+    g += `<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="#edf1f1"/>`
+       + `<text class="ax" x="${L-6}" y="${y+3}" text-anchor="end">${short(+v.toFixed(6))}</text>`;
   }
-  if(sc[0]&&sc[1]){
-    for(let v=sc[1].lo; v<=sc[1].hi+sc[1].st/2; v+=sc[1].st) g+=`<text class="ax" x="${L+pw+6}" y="${Y(1,v)+3}">${short(+v.toFixed(6))}</text>`;
+  // правая ось
+  if(sc[0] && sc[1]){
+    for(let v=sc[1].lo; v<=sc[1].hi+sc[1].st/2; v+=sc[1].st)
+      g += `<text class="ax" x="${L+pw+6}" y="${Y(1,v)+3}">${short(+v.toFixed(6))}</text>`;
   }
+  // подписи осей
   const units=[0,1].map(a=>[...new Set(S.filter(s=>s.a===a).map(s=>byN(s.n).u))].join(', '));
-  g+=`<text class="ax" x="4" y="10">${esc(sc[0]?units[0]:units[1])}</text>`;
-  if(sc[0]&&sc[1]) g+=`<text class="ax" x="${W-4}" y="10" text-anchor="end">${esc(units[1])}</text>`;
-  const st=n>26?4:n>13?2:1;
-  weeks.forEach((w,i)=>{ if(w%st===0||i===n-1) g+=`<text class="ax" x="${(L+bw*(i+0.5)).toFixed(1)}" y="${H-8}" text-anchor="middle">${w}</text>`; });
-  const bars=S.filter(s=>s.t==='bar'), lines=S.filter(s=>s.t!=='bar');
-  const each=bars.length?bw*0.7/bars.length:0;
-  bars.forEach((s,k)=>weeks.forEach((w,i)=>{
-    const v=get(s.n,w); if(v==null) return;
-    const lo=(sc[s.a]||bs).lo, y0=Y(s.a,Math.max(0,lo)), y1=Y(s.a,v), x=L+bw*i+bw*0.15+each*k;
-    g+=`<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${Math.max(1,each-2).toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
-  }));
-  lines.forEach(s=>{
-    let d='', pen=false, dots=''; const c=col(s);
-    weeks.forEach((w,i)=>{
-      const v=get(s.n,w); if(v==null){ pen=false; return; }
-      const x=L+bw*(i+0.5), y=Y(s.a,v);
-      d+=(pen?' L':' M')+x.toFixed(1)+' '+y.toFixed(1); pen=true;
-      if(s.t==='line') dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></circle>`;
-    });
-    g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"${s.t==='target'?' stroke-dasharray="6 4"':''}/>`+dots;
+  g += `<text class="ax" x="4" y="12">${esc(sc[0]?units[0]:units[1])}</text>`;
+  if(sc[0]&&sc[1]) g += `<text class="ax" x="${W-4}" y="12" text-anchor="end">${esc(units[1])}</text>`;
+
+  // ось X
+  const step = n>26?4:n>13?2:1;
+  weeks.forEach((w,i)=>{
+    if(w%step===0 || i===n-1)
+      g += `<text class="ax" x="${(L+bw*(i+0.5)).toFixed(1)}" y="${H-10}" text-anchor="middle">${w}</text>`;
   });
-  return g+'</svg>';
+
+  const stackS = S.filter(s=>s.t==='stack');
+  const barS   = S.filter(s=>s.t==='bar');
+  const lineS  = S.filter(s=>s.t!=='bar' && s.t!=='stack');
+
+  // STACK bars
+  if (stackS.length) {
+    weeks.forEach((w,i)=>{
+      let cum = 0;
+      stackS.forEach(s=>{
+        const v = get(s.n,w); if(v==null) return;
+        const base = cum; cum += v;
+        const y0 = Y(s.a, base), y1 = Y(s.a, base+v);
+        const x = L + bw*i + bw*0.18;
+        const width = bw*0.64;
+        g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
+        if (Math.abs(y0-y1) > 14)
+          g += `<text x="${(x+width/2).toFixed(1)}" y="${((y0+y1)/2+3).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${short(v)}</text>`;
+      });
+    });
+  }
+
+  // GROUPED bars (side-by-side)
+  if (barS.length) {
+    const each = bw*0.7 / barS.length;
+    barS.forEach((s,k)=>{
+      weeks.forEach((w,i)=>{
+        const v = get(s.n,w); if(v==null) return;
+        const lo=(sc[s.a]||bs).lo;
+        const y0 = Y(s.a, Math.max(0, lo));
+        const y1 = Y(s.a, v);
+        const x = L + bw*i + bw*0.15 + each*k;
+        const width = Math.max(1, each-2);
+        g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
+        if (Math.abs(y0-y1) > 14)
+          g += `<text x="${(x+width/2).toFixed(1)}" y="${(Math.min(y0,y1)-3).toFixed(1)}" text-anchor="middle" font-size="10" fill="${col(s)}" font-weight="700">${short(v)}</text>`;
+      });
+    });
+  }
+
+  // LINES
+  lineS.forEach(s=>{
+    let d='', pen=false, dots='';
+    const c = col(s);
+    weeks.forEach((w,i)=>{
+      const v = get(s.n,w); if(v==null){ pen=false; return; }
+      const x = L + bw*(i+0.5), y = Y(s.a, v);
+      d += (pen ? ' L' : ' M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      pen = true;
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></circle>`;
+    });
+    g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"${s.t==='target'?' stroke-dasharray="6 4"':''}/>` + dots;
+  });
+
+  return g + '</svg>';
 }
-function legend(S){ return S.map((s,i)=>`<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]}"></i> ${esc(byN(s.n).f)} <small>(${esc(byN(s.n).u)})</small></span>`).join(''); }
+
+function legend(S){
+  return S.filter(s=>byN(s.n)).map((s,i)=>{
+    const m = byN(s.n);
+    return `<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]};border-radius:2px"></i> ${esc(m.f)} <small>(${esc(m.u)})</small></span>`;
+  }).join('');
+}
+
 function kpi(S){
-  const s=S.find(x=>x.t!=='target'); if(!s) return '';
-  const w=UI.end; let k=w, v=get(s.n,k);
+  const s = S.find(x=>x.t!=='target' && x.t!=='stack');
+  if(!s) return '';
+  const m = byN(s.n); if(!m) return '';
+  const w = UI.end; let k=w, v=get(s.n,k);
   while(v==null && k>1){ k--; v=get(s.n,k); }
   if(v==null) return '<div class="hint">нет данных</div>';
   let p=null; for(let j=k-1;j>=1;j--){ const x=get(s.n,j); if(x!=null){ p=x; break; } }
-  let d=''; if(p!=null && p!==0){ const c=(v-p)/Math.abs(p)*100; d=`<span class="dl">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</span>`; }
-  return `<div class="kpi"><b>${fmt(v)}</b> <small>${esc(byN(s.n).u)}</small> ${d}${k!==w?` <small>(нед. ${k})</small>`:''}</div>`;
+  let d='';
+  if(p!=null && p!==0){ const c=(v-p)/Math.abs(p)*100; d=`<span class="dl">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</span>`; }
+  return `<div class="kpi"><b>${fmt(v)}</b> <small>${esc(m.u)}</small> ${d}${k!==w?` <small>(нед. ${k})</small>`:''}</div>`;
 }
+
 function allCharts(){
-  const norm=S=>S.map(x=>Array.isArray(x)?{n:x[0],t:x[1],a:x[2]}:x);
-  return CHARTS.map((c,i)=>({id:'p'+i,b:c.b,t:c.t,s:norm(c.s),own:false})).concat(CUSTOM.map(c=>Object.assign({own:true},c,{s:norm(c.s)})));
+  const norm = S => S.map(x => Array.isArray(x) ? {n:x[0], t:x[1], a:x[2]} : x);
+  return CHARTS.map((c,i)=>({id:'p'+i, b:c.b, t:c.t, s:norm(c.s), own:false}))
+    .concat(CUSTOM.map(c=>Object.assign({own:true}, c, {s:norm(c.s)})));
 }
+
+/* ============================================================
+   РЕНДЕР
+   ============================================================ */
 function renderCharts(){
-  const q=UI.q.toLowerCase(), ws=win();
-  const list=allCharts().filter(c=>(!UI.block||c.b===UI.block)&&(!q||c.t.toLowerCase().includes(q)));
-  $('#view').innerHTML='<div class="grid">'+list.map(c=>`<div class="card"><div class="bt">${esc(c.b)}${c.own?' · мой график':''}</div><h3>${esc(c.t)}</h3>${kpi(c.s)}${chartSVG(c.s,ws)}<div class="leg">${legend(c.s)}</div></div>`).join('')+'</div>'+(list.length?'':'<p class="hint">Нет графиков по фильтру</p>');
+  const q = UI.q.toLowerCase(), ws = win();
+  const list = allCharts().filter(c =>
+    (!UI.block || c.b===UI.block) && (!q || c.t.toLowerCase().includes(q))
+  );
+  $('#view').innerHTML = '<div class="grid">' + list.map(c=>`
+    <div class="card">
+      <div class="bt">${esc(c.b)}${c.own?' · мой график':''}</div>
+      <h3>${esc(c.t)}</h3>
+      ${kpi(c.s)}
+      ${chartSVG(c.s, ws)}
+      <div class="leg">${legend(c.s)}</div>
+    </div>`).join('') + '</div>' +
+    (list.length ? '' : '<p class="hint">Нет графиков по фильтру</p>');
 }
+
 function renderInput(){
-  const ws=win(), q=UI.q.toLowerCase();
+  const ws = win(), q = UI.q.toLowerCase();
   const oldTw = document.querySelector('.tw');
   const prevScroll = oldTw ? {top: oldTw.scrollTop, left: oldTw.scrollLeft} : {top:0,left:0};
-  const list=MS.filter(m=>(!UI.block||m.b===UI.block)&&(!UI.dept||m.d===UI.dept)&&(!UI.owner||m.o===UI.owner)&&(!q||m.f.toLowerCase().includes(q)));
-  let h=`<p class="hint">Нажмите на кнопку недели, введите число и нажмите Enter. Пустая кнопка «+» означает «нет данных».</p>
-  <div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}</tr></thead><tbody>`;
+
+  const list = METRICS.filter(m =>
+    (!UI.block || m.b===UI.block) &&
+    (!UI.dept  || m.d===UI.dept)  &&
+    (!UI.owner || m.o===UI.owner) &&
+    (!q || m.f.toLowerCase().includes(q))
+  );
+
+  let h = `
+    <div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+      <button id="addMetric" class="pri" type="button">➕ Добавить метрику</button>
+      <span class="sub">Всего метрик: <b>${METRICS.length}</b> (показано ${list.length})</span>
+    </div>
+    <p class="hint">Нажмите на кнопку недели — введите число и Enter. Пустая кнопка «+» = нет данных. Кнопка ✏️ — редактировать метрику.</p>
+    <div class="tw"><table><thead><tr>
+      <th>Метрика</th><th>Ед.</th>
+      ${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}
+    </tr></thead><tbody>`;
+
   let lb='';
   list.forEach(m=>{
-    if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
-    h+=`<tr><td class="m">${esc(m.f)}<div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>`+
-      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}">${v==null?'+':short(v)}</button></td>`; }).join('')+'</tr>';
+    if(m.b!==lb && !UI.block){ lb = m.b; h += `<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
+    h += `<tr>
+      <td class="m">${esc(m.f)} <button class="editM" type="button" data-edit="${m.id}" title="Редактировать метрику">✏️</button>
+        <div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td>
+      <td class="sub">${esc(m.u)}</td>` +
+      ws.map(w=>{
+        const v = get(m.id, w);
+        return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.id}" data-w="${w}">${v==null?'+':short(v)}</button></td>`;
+      }).join('') + '</tr>';
   });
-  $('#view').innerHTML=h+'</tbody></table></div>';
+
+  $('#view').innerHTML = h + '</tbody></table></div>';
+
+  // восстановить скролл
   const newTw = document.querySelector('.tw');
   if(newTw){ newTw.scrollTop = prevScroll.top; newTw.scrollLeft = prevScroll.left; }
 }
-function renderBuild(){
-  const d=UI.draft;
-  $('#view').innerHTML=`<div class="box"><b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b> <span class="sub">(поиск — в верхней строке)</span>
-   <div class="ml">${MS.filter(m=>!UI.q||m.f.toLowerCase().includes(UI.q.toLowerCase())).map(m=>`<label><input type="checkbox" data-add="${m.n}" ${d.some(x=>x.n===m.n)?'checked':''}> ${esc(m.f)} <small>(${esc(m.u)})</small></label>`).join('')}</div></div>
-   <div class="box"><b>2. Название и вид каждой линии</b>
-   <input type="text" id="bt" value="${esc(UI.title)}" placeholder="Название графика" style="width:100%;margin:8px 0">
-   ${d.map((x,i)=>`<div class="sub" style="margin:4px 0">${esc(byN(x.n).f)} — <select data-ty="${i}">${[['bar','столбцы'],['line','линия'],['target','цель (пунктир)']].map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}</select> <select data-ax="${i}"><option value="0" ${x.a===0?'selected':''}>левая ось</option><option value="1" ${x.a===1?'selected':''}>правая ось</option></select></div>`).join('')}
-   <div style="margin-top:10px">${d.length?`<div class="card">${chartSVG(d,win())}<div class="leg">${legend(d)}</div></div>`:'<p class="hint">Отметьте метрики выше</p>'}</div>
-   <p><button class="pri" id="bsave" type="button">Сохранить график</button> <button id="bclr" type="button">Очистить</button></p>
-   <p class="sub">Мои графики: ${CUSTOM.map(c=>esc(c.t)).join('; ')||'пока нет'} ${CUSTOM.length?'<button id="bdel" type="button">Удалить все мои</button>':''}</p></div>`;
-}
-function render(){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
-  $('#wk').value=UI.end;
-  const filled=MS.filter(m=>get(m.n,UI.end)!=null).length;
-  $('#wkl').innerHTML=`Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${MS.length}`;
-  ({charts:renderCharts,input:renderInput,build:renderBuild})[UI.tab]();
-}
-function toast(s){ const t=$('#toast'); t.textContent=s; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2500); }
 
-/* ---------- Модалка ---------- */
+function renderBuild(){
+  const d = UI.draft;
+  $('#view').innerHTML = `
+    <div class="box">
+      <b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b>
+      <span class="sub">(поиск — в верхней строке)</span>
+      <div class="ml">
+        ${METRICS.filter(m=>!UI.q||m.f.toLowerCase().includes(UI.q.toLowerCase()))
+          .map(m=>`<label><input type="checkbox" data-add="${m.id}" ${d.some(x=>x.n===m.id)?'checked':''}> ${esc(m.f)} <small>(${esc(m.u)})</small></label>`).join('')}
+      </div>
+    </div>
+    <div class="box">
+      <b>2. Название и вид каждой линии</b>
+      <input type="text" id="bt" value="${esc(UI.title)}" placeholder="Название графика" style="width:100%;margin:8px 0">
+      ${d.map((x,i)=>`
+        <div class="sub" style="margin:4px 0">
+          ${esc(byN(x.n).f)} —
+          <select data-ty="${i}">
+            ${[['bar','столбцы'],['stack','столбцы (стек)'],['line','линия'],['target','цель (пунктир)']]
+              .map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}
+          </select>
+          <select data-ax="${i}">
+            <option value="0" ${x.a===0?'selected':''}>левая ось</option>
+            <option value="1" ${x.a===1?'selected':''}>правая ось</option>
+          </select>
+        </div>`).join('')}
+      <div style="margin-top:10px">
+        ${d.length
+          ? `<div class="card">${chartSVG(d, win())}<div class="leg">${legend(d)}</div></div>`
+          : '<p class="hint">Отметьте метрики выше</p>'}
+      </div>
+      <p>
+        <button class="pri" id="bsave" type="button">Сохранить график</button>
+        <button id="bclr" type="button">Очистить</button>
+      </p>
+      <p class="sub">
+        Мои графики: ${CUSTOM.map(c=>esc(c.t)).join('; ')||'пока нет'}
+        ${CUSTOM.length?'<button id="bdel" type="button">Удалить все мои</button>':''}
+      </p>
+    </div>`;
+}
+
+function render(){
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===UI.tab));
+  $('#wk').value = UI.end;
+  const filled = METRICS.filter(m=>get(m.id, UI.end)!=null).length;
+  $('#wkl').innerHTML = `Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${METRICS.length}`;
+  ({charts: renderCharts, input: renderInput, build: renderBuild})[UI.tab]();
+}
+
+function toast(s){
+  const t = $('#toast'); t.textContent = s; t.style.display = 'block';
+  clearTimeout(window._tt); window._tt = setTimeout(()=>t.style.display='none', 2500);
+}
+
+/* ============================================================
+   МОДАЛКА ВВОДА ЗНАЧЕНИЯ
+   ============================================================ */
 (function(){
   const dlg = $('#dlg');
   const inp = () => $('#di');
   let cur = null;
+
   const close = () => { dlg.classList.remove('on'); cur = null; };
   const open = (n,w) => {
     cur = {n,w};
     const m = byN(n), v = get(n,w);
-    $('#dt').textContent = m.f;
-    $('#ds').textContent = 'Неделя ' + w + ' (' + wRange(w) + '), ' + m.u;
+    $('#dt').textContent = m ? m.f : '—';
+    $('#ds').textContent = 'Неделя ' + w + ' (' + wRange(w) + '), ' + (m ? m.u : '');
     inp().value = v==null ? '' : String(v);
     dlg.classList.add('on');
     setTimeout(()=>{ inp().focus(); inp().select(); }, 0);
@@ -458,38 +687,113 @@ function toast(s){ const t=$('#toast'); t.textContent=s; t.style.display='block'
     setV(cur.n, cur.w, v);
     close(); render();
   };
+
   $('#dok').addEventListener('click', save);
   $('#dx').addEventListener('click', close);
   $('#dc').addEventListener('click', ()=>{ if(cur){ setV(cur.n, cur.w, null); close(); render(); } });
-  inp().addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); save(); } if(e.key==='Escape'){ e.preventDefault(); close(); } });
-  dlg.addEventListener('mousedown', e => { if(e.target === dlg) close(); });
+  inp().addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); save(); }
+    if(e.key==='Escape'){ e.preventDefault(); close(); }
+  });
+  dlg.addEventListener('mousedown', e=>{ if(e.target===dlg) close(); });
 
-  /* Единый обработчик клика по кнопкам-ячейкам (делегирование) */
-  $('#view').addEventListener('click', e => {
+  // Клик по кнопке-ячейке
+  $('#view').addEventListener('click', e=>{
     const b = e.target.closest('button.cb');
     if(b){ e.preventDefault(); open(+b.dataset.n, +b.dataset.w); }
   });
 })();
 
-/* ---------- Инициализация ---------- */
+/* ============================================================
+   МОДАЛКА РЕДАКТИРОВАНИЯ МЕТРИКИ
+   ============================================================ */
+(function(){
+  const dlg = $('#mdlg');
+  let cur = null;
+
+  const close = () => { dlg.classList.remove('on'); cur = null; };
+  const open = (id) => {
+    const m = id ? byN(id) : null;
+    cur = m ? {id: m.id, builtin: m.builtin} : {id: null, builtin: false};
+    $('#mTitle').textContent = m ? 'Редактирование метрики' : 'Новая метрика';
+    $('#mSub').textContent = m ? ('ID ' + m.id) : 'Будет добавлена в конец списка';
+    $('#mb').value = m ? m.b : '';
+    $('#md').value = m ? m.d : '';
+    $('#mn').value = m ? m.f : '';
+    $('#mu').value = m ? m.u : '';
+    $('#mo').value = m ? m.o : '';
+    $('#mdel').style.display = (m && !m.builtin) ? '' : 'none';
+    dlg.classList.add('on');
+    setTimeout(()=>$('#mn').focus(), 0);
+  };
+  const save = () => {
+    const b = $('#mb').value.trim(), d = $('#md').value.trim(),
+          n = $('#mn').value.trim(), u = $('#mu').value.trim(),
+          o = $('#mo').value.trim();
+    if(!n){ toast('Введите название'); return; }
+    if(!u){ toast('Введите ед. изм.'); return; }
+    if(cur.id){
+      const m = byN(cur.id);
+      m.b = b; m.d = d; m.f = n; m.u = u; m.o = o;
+      saveM();
+      toast('Метрика сохранена');
+    } else {
+      const id = nextId();
+      METRICS.push({id, b, d, f:n, u, o, builtin:false});
+      saveM();
+      toast('Метрика добавлена (id ' + id + ')');
+    }
+    close(); render();
+  };
+  const del = () => {
+    if(!cur || !cur.id) return;
+    if(!confirm('Удалить метрику и все её данные?')) return;
+    METRICS = METRICS.filter(m=>m.id!==cur.id);
+    delete DB[cur.id];
+    CUSTOM = CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==cur.id)}))
+                   .filter(c=>c.s.length);
+    saveM(); jsave(KEY_DATA, DB); saveC();
+    toast('Метрика удалена');
+    close(); render();
+  };
+
+  $('#mok').addEventListener('click', save);
+  $('#mx').addEventListener('click', close);
+  $('#mdel').addEventListener('click', del);
+  dlg.addEventListener('mousedown', e=>{ if(e.target===dlg) close(); });
+  dlg.addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); save(); }
+    if(e.key==='Escape'){ e.preventDefault(); close(); }
+  });
+  // Делегирование кнопок "✏️" и "➕ Добавить метрику"
+  $('#view').addEventListener('click', e=>{
+    if(e.target.id === 'addMetric'){ e.preventDefault(); open(null); return; }
+    const ed = e.target.closest && e.target.closest('button.editM');
+    if(ed){ e.preventDefault(); open(+ed.dataset.edit); }
+  });
+})();
+
+/* ============================================================
+   ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
 function init(){
   const uniq = a => [...new Set(a)];
   const opt = (a,all) => `<option value="">${all}</option>` + a.map(v=>`<option>${esc(v)}</option>`).join('');
-  $('#fb').innerHTML = opt(uniq(MS.map(m=>m.b)),'Все блоки');
-  $('#fd').innerHTML = opt(uniq(MS.map(m=>m.d)),'Все департаменты');
-  $('#fo').innerHTML = opt(uniq(MS.map(m=>m.o)),'Все ответственные');
+  $('#fb').innerHTML = opt(uniq(METRICS.map(m=>m.b)), 'Все блоки');
+  $('#fd').innerHTML = opt(uniq(METRICS.map(m=>m.d)), 'Все департаменты');
+  $('#fo').innerHTML = opt(uniq(METRICS.map(m=>m.o)), 'Все ответственные');
 
   $('#wk').oninput = e => { UI.end = +e.target.value; render(); };
   $('#prev').onclick = () => { UI.end = Math.max(1, UI.end-1); render(); };
   $('#next').onclick = () => { UI.end = Math.min(WEEKS, UI.end+1); render(); };
   document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { UI.tab = b.dataset.tab; render(); });
   $('#fb').onchange = e => { UI.block = e.target.value; render(); };
-  $('#fd').onchange = e => { UI.dept = e.target.value; render(); };
+  $('#fd').onchange = e => { UI.dept  = e.target.value; render(); };
   $('#fo').onchange = e => { UI.owner = e.target.value; render(); };
-  $('#fq').oninput = e => { UI.q = e.target.value; render(); };
+  $('#fq').oninput  = e => { UI.q     = e.target.value; render(); };
 
   $('#exp').onclick = () => {
-    const b = new Blob([JSON.stringify({data:DB, charts:CUSTOM}, null, 1)], {type:'application/json'});
+    const b = new Blob([JSON.stringify({data:DB, charts:CUSTOM, metrics:METRICS}, null, 1)], {type:'application/json'});
     const a = document.createElement('a');
     a.href = URL.createObjectURL(b);
     a.download = 'infocenter_2027.json';
@@ -503,28 +807,31 @@ function init(){
         const o = JSON.parse(r.result);
         const d = o.data || {};
         Object.keys(d).forEach(n => { DB[n] = Object.assign(DB[n]||{}, d[n]); });
-        if(Array.isArray(o.charts)) CUSTOM = CUSTOM.concat(o.charts);
-        localStorage.setItem(KEY, JSON.stringify(DB)); saveC(); render();
-        toast('Импорт выполнен');
+        if(Array.isArray(o.charts))  CUSTOM  = CUSTOM.concat(o.charts);
+        if(Array.isArray(o.metrics)) METRICS = o.metrics;
+        jsave(KEY_DATA, DB); saveC(); saveM();
+        render(); toast('Импорт выполнен');
       } catch(err) { toast('Файл не прочитан'); }
     };
     r.readAsText(f); e.target.value = '';
   };
 
-  /* Кнопки во вкладке "Свой график" */
-  $('#view').addEventListener('click', e => {
+  // Кнопки вкладки "Свой график"
+  $('#view').addEventListener('click', e=>{
     const t = e.target;
     if(t.id === 'bsave'){
       if(!UI.draft.length){ toast('Добавьте метрики'); return; }
-      CUSTOM.push({id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft});
+      CUSTOM.push({id:'u'+Date.now(), b:'Мои графики',
+        t:UI.title.trim() || UI.draft.map(x=>byN(x.n).f).join(' + '),
+        s:UI.draft});
       saveC(); UI.draft = []; UI.title = ''; UI.tab = 'charts';
       toast('График сохранён'); render(); return;
     }
     if(t.id === 'bclr'){ UI.draft = []; UI.title = ''; render(); return; }
     if(t.id === 'bdel' && confirm('Удалить все свои графики?')){ CUSTOM = []; saveC(); render(); }
   });
-  $('#view').addEventListener('input', e => { if(e.target.id === 'bt') UI.title = e.target.value; });
-  $('#view').addEventListener('change', e => {
+  $('#view').addEventListener('input', e=>{ if(e.target.id === 'bt') UI.title = e.target.value; });
+  $('#view').addEventListener('change', e=>{
     const t = e.target;
     if(t.dataset.add){
       const n = +t.dataset.add;
@@ -532,8 +839,8 @@ function init(){
         if(UI.draft.length >= 4){ toast('Не больше 4 метрик'); t.checked = false; return; }
         const u = byN(n).u, units = uniq(UI.draft.map(x=>byN(x.n).u));
         if(!units.includes(u) && units.length >= 2){ toast('Не больше 2 единиц измерения'); t.checked = false; return; }
-        UI.draft.push({n, t: UI.draft.length?'line':'bar', a:(!UI.draft.length || byN(UI.draft[0].n).u === u)?0:1});
-      } else UI.draft = UI.draft.filter(x=>x.n !== n);
+        UI.draft.push({n, t: UI.draft.length?'line':'bar', a: (!UI.draft.length || byN(UI.draft[0].n).u===u)?0:1});
+      } else UI.draft = UI.draft.filter(x=>x.n!==n);
       render(); return;
     }
     if(t.dataset.ty){ UI.draft[+t.dataset.ty].t = t.value; render(); return; }

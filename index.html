@@ -54,6 +54,12 @@ button.cb{width:100%;min-width:64px;padding:2px 6px;font-size:12px;font-weight:6
 button.cb:hover{border-color:#3E5C59;background:#eef5f4}
 button.cb.empty{color:#aaa;border-style:dashed}
 td.m{min-width:240px;max-width:320px;font-size:13px}
+  button.cb{background:#E9F1F0;border:1px solid #3E5C59;color:#3E5C59;font-weight:700}
+button.cb.empty{background:#fff;border:1px dashed #b8c4c4;color:#aaa;font-weight:400}
+button.cb:hover{background:#D5E6E3}
+td.c.cur{background:#FBE9EF}
+td.c.cur button.cb.empty{border-color:#AC0B3D;color:#AC0B3D}
+th.cur{background:#AC0B3D}
 </style>
 </head>
 <body>
@@ -362,14 +368,16 @@ function init(){
   $('#fq').oninput=e=>{ UI.q=e.target.value; render(); };
   $('#exp').onclick=()=>{ const b=new Blob([JSON.stringify({data:DB,charts:CUSTOM},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='infocenter_2027.json'; a.click(); };
   $('#imp').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=()=>{ try{ const o=JSON.parse(r.result); const d=o.data||{}; Object.keys(d).forEach(n=>{ DB[n]=Object.assign(DB[n]||{},d[n]); });
-      if(Array.isArray(o.charts)) CUSTOM=CUSTOM.concat(o.charts); localStorage.setItem(KEY,JSON.stringify(DB)); saveC(); render(); toast('Импорт выполнен'); }
+    r.onload=()=>{ try{ const o=JSON.parse(r.result); const d=o.data||{};
+        Object.keys(d).forEach(n=>{ DB[n]=Object.assign(DB[n]||{},d[n]); });
+        if(Array.isArray(o.charts)) CUSTOM=CUSTOM.concat(o.charts);
+        localStorage.setItem(KEY,JSON.stringify(DB)); saveC(); render(); toast('Импорт выполнен'); }
       catch(err){ toast('Файл не прочитан'); } };
     r.readAsText(f); e.target.value=''; };
+
   const view=$('#view');
-  view.addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.dataset && e.target.dataset.n) e.target.blur(); });
-  view.addEventListener('change',e=>{
-        const b=e.target.closest('button.cb');
+  view.addEventListener('click',e=>{
+    const b=e.target.closest('button.cb');
     if(b){
       const n=+b.dataset.n, w=+b.dataset.w, cur=get(n,w);
       const s=prompt(byN(n).f+'\nнеделя '+w+' ('+wRange(w)+'), '+byN(n).u, cur==null?'':String(cur));
@@ -379,7 +387,17 @@ function init(){
       setV(n,w,v); render(); return;
     }
     const t=e.target;
-    if(t.dataset.n){ const v=parse(t.value); if(Number.isNaN(v)){ toast('Введите число'); render(); return; } setV(+t.dataset.n,+t.dataset.w,v); render(); return; }
+    if(t.id==='bsave'){
+      if(!UI.draft.length){ toast('Добавьте метрики'); return; }
+      CUSTOM.push({id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft});
+      saveC(); UI.draft=[]; UI.title=''; UI.tab='charts'; toast('График сохранён'); render(); return;
+    }
+    if(t.id==='bclr'){ UI.draft=[]; UI.title=''; render(); return; }
+    if(t.id==='bdel' && confirm('Удалить все свои графики?')){ CUSTOM=[]; saveC(); render(); }
+  });
+  view.addEventListener('input',e=>{ if(e.target.id==='bt') UI.title=e.target.value; });
+  view.addEventListener('change',e=>{
+    const t=e.target;
     if(t.dataset.add){
       const n=+t.dataset.add;
       if(t.checked){
@@ -392,18 +410,6 @@ function init(){
     }
     if(t.dataset.ty){ UI.draft[+t.dataset.ty].t=t.value; render(); return; }
     if(t.dataset.ax){ UI.draft[+t.dataset.ax].a=+t.value; render(); return; }
-    if(t.id==='bt'){ UI.title=t.value; }
-  });
-  view.addEventListener('input',e=>{ if(e.target.id==='bt') UI.title=e.target.value; });
-  view.addEventListener('click',e=>{
-    const t=e.target;
-    if(t.id==='bsave'){
-      if(!UI.draft.length){ toast('Добавьте метрики'); return; }
-      CUSTOM.push({id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft});
-      saveC(); UI.draft=[]; UI.title=''; toast('График сохранён, он есть на вкладке «Графики»'); UI.tab='charts'; render();
-    }
-    if(t.id==='bclr'){ UI.draft=[]; UI.title=''; render(); }
-    if(t.id==='bdel' && confirm('Удалить все свои графики?')){ CUSTOM=[]; saveC(); render(); }
   });
   render();
 }

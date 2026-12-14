@@ -127,7 +127,7 @@ svg{width:100%;height:auto;display:block}
 </head>
 <body>
 <header>
-  <div><h1>Инфоцентр генерального директора</h1><div style="font-size:12px;opacity:.85">Еженедельные показатели · 52 недели</div></div>
+  <div><h1>Инфоцентр генерального директора</h1><div style="font-size:12px;opacity:.85">Еженедельные показатели · 53 недели</div></div>
   <div class="yr">2027</div>
 </header>
 <div class="bar">
@@ -137,7 +137,7 @@ svg{width:100%;height:auto;display:block}
     <button data-tab="build" type="button">➕ Свой график</button>
   </div>
   <button id="prev" type="button">‹</button>
-  <input type="range" id="wk" min="1" max="52">
+  <input type="range" id="wk" min="1" max="53">
   <button id="next" type="button">›</button>
   <span id="wkl"></span>
   <select id="fb"></select>
@@ -308,7 +308,7 @@ const CHARTS = [
 
 const MS = M.map((m,i)=>({n:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4]}));
 const byN = n => MS[n-1];
-const YEAR=2027, WEEKS=52, KEY='ic27_data', KEYC='ic27_custom';
+const YEAR=2027, WEEKS=53, KEY='ic27_data', KEYC='ic27_custom';
 const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F'];
 const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

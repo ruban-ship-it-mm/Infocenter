@@ -5,36 +5,85 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Инфоцентр генерального директора 2027</title>
 <style>
-:root{--pri:#3E5C59;--acc:#AC0B3D;--bg:#EFF3F3;--line:#dde5e5}
+:root{
+  --pri:#3E5C59;
+  --green:#2E7D5B;
+  --green-d:#1F5F42;
+  --green-l:#E8F5EE;
+  --green-l2:#D5E6E3;
+  --acc:#AC0B3D;
+  --bg:#EFF3F3;
+  --line:#dde5e5;
+}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#404040;font:14px/1.4 'Segoe UI',Arial,sans-serif}
 header{background:var(--acc);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 header h1{margin:0;font-size:20px}
 .yr{background:#fff;color:var(--acc);font-weight:800;padding:4px 12px;border-radius:6px;font-size:20px}
+
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.bar input[type=range]{flex:1;min-width:220px;accent-color:var(--pri)}
+.bar input[type=range]{flex:1;min-width:220px;accent-color:var(--green)}
 #wkl{color:var(--pri);font-weight:600;min-width:200px}
 button,select,input[type=text],.btn{font:inherit;border:1px solid #cbd5d5;border-radius:6px;background:#fff;padding:6px 10px}
-button,.btn{cursor:pointer}button:hover,.btn:hover{border-color:var(--pri)}
-button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}
+button,.btn{cursor:pointer;transition:all .15s ease}
+button:hover,.btn:hover{border-color:var(--green)}
+button.pri{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+button.pri:hover{background:var(--green-d);border-color:var(--green-d)}
+#exp{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
+#exp:hover{background:var(--green-d)}
+#prev,#next{min-width:32px;font-weight:700;color:var(--green)}
+#prev:hover,#next:hover{background:var(--green-l)}
+
 .tabs{display:flex;gap:4px}
-.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;color:#777}
-.tabs button.on{color:var(--pri);border-bottom-color:var(--pri)}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;color:#777;padding:6px 12px}
+.tabs button:hover{background:var(--green-l);color:var(--green)}
+.tabs button.on{color:var(--green);border-bottom-color:var(--green);background:transparent}
+
 main{padding:14px 20px}
 .hint{font-size:12px;color:#777;margin:4px 0 10px}
 .sub{font-size:11px;color:#999}
+
 .tw{overflow:auto;max-height:calc(100vh - 170px);background:#fff;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
 th{position:sticky;top:0;background:var(--pri);color:#fff;font-size:12px;padding:6px 8px;text-align:left;z-index:2}
 th.wc{text-align:center;min-width:90px}th small{display:block;font-weight:400;opacity:.8}
 th.cur{background:var(--acc)}
-td{border-bottom:1px solid #eef2f2;padding:5px 8px;background:#fff;vertical-align:middle}
-td.m{position:sticky;left:0;z-index:1;min-width:320px;max-width:380px}
-td.c{text-align:right;min-width:90px;padding:0}
-td.c.cur{background:#fff7f9}
-td.c input{width:100%;border:0;text-align:right;font:inherit;font-weight:600;padding:6px 8px;background:transparent}
-td.c input:focus{outline:2px solid var(--acc);background:#fff}
+td{border-bottom:1px solid #eef2f2;padding:5px 8px;background:#fff;vertical-align:middle;transition:background .12s}
+tbody tr:hover td{background:#f8fbfb}
+tbody tr:hover td.m{background:#f8fbfb}
+td.m{position:sticky;left:0;z-index:1;min-width:240px;max-width:320px;font-size:13px}
+td.c{text-align:right;width:72px;min-width:0;padding:2px}
+td.c.cur{background:#FBE9EF}
 .grp td{background:#f5f8f8;color:var(--pri);font-weight:700;font-size:12px;text-transform:uppercase}
+
+/* Зелёные кнопки-ячейки */
+button.cb{
+  display:block;margin:0 auto;
+  width:68px;height:28px;padding:0 6px;
+  font-size:12px;font-weight:700;
+  border:1.5px solid var(--green);
+  border-radius:6px;
+  background:var(--green);
+  color:#fff;
+  cursor:pointer;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(46,125,91,.18);
+  transition:all .15s ease;
+}
+button.cb:hover{background:var(--green-d);border-color:var(--green-d);box-shadow:0 3px 8px rgba(46,125,91,.3);transform:translateY(-1px)}
+button.cb:active{transform:translateY(0);box-shadow:0 1px 2px rgba(46,125,91,.18)}
+button.cb:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+button.cb.empty{
+  background:transparent;
+  border:1.5px dashed var(--green);
+  color:var(--green);
+  font-weight:600;
+  box-shadow:none;
+}
+button.cb.empty:hover{background:var(--green-l);border-style:solid;color:var(--green-d)}
+td.c.cur button.cb.empty{border-color:var(--acc);color:var(--acc)}
+td.c.cur button.cb.empty:hover{background:#FBE9EF}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
 .card h3{margin:0 0 4px;font-size:15px;color:var(--pri)}
@@ -46,37 +95,34 @@ svg{width:100%;height:auto;display:block}
 .leg{font-size:12px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
 .ml{max-height:380px;overflow:auto}
-.ml label{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid #f1f4f4;font-size:13px}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:9}
-  td.c{min-width:70px;padding:3px}
-td.c.cur{background:#fff7f9}
-button.cb{width:100%;min-width:64px;padding:2px 6px;font-size:12px;font-weight:600;border:1px solid #cbd5d5;border-radius:4px;background:#fff;color:#404040;cursor:pointer}
-button.cb:hover{border-color:#3E5C59;background:#eef5f4}
-button.cb.empty{color:#aaa;border-style:dashed}
-td.m{min-width:240px;max-width:320px;font-size:13px}
-  button.cb{background:#E9F1F0;border:1px solid #3E5C59;color:#3E5C59;font-weight:700}
-button.cb.empty{background:#fff;border:1px dashed #b8c4c4;color:#aaa;font-weight:400}
-button.cb:hover{background:#D5E6E3}
-td.c.cur{background:#FBE9EF}
-td.c.cur button.cb.empty{border-color:#AC0B3D;color:#AC0B3D}
-th.cur{background:#AC0B3D}
-  input.cb{width:100%;min-width:70px;padding:3px 6px;font-size:12px;font-weight:700;text-align:center;border:1px solid #3E5C59;border-radius:4px;background:#E9F1F0;color:#3E5C59}
-input.cb.empty{background:#fff;border:1px dashed #b8c4c4;color:#777;font-weight:400}
-input.cb:focus{outline:2px solid #AC0B3D;background:#fff}
-  td.c{width:72px;min-width:0;padding:2px}
-button.cb{display:block;margin:0 auto;width:64px;height:26px;padding:0 4px;font-size:12px;font-weight:700;border:1px solid #3E5C59;border-radius:4px;background:#E9F1F0;color:#3E5C59;cursor:pointer}
-button.cb:hover{background:#D5E6E3}
-button.cb.empty{background:#fff;border:1px dashed #b8c4c4;color:#aaa;font-weight:400}
-td.c.cur button.cb.empty{border-color:#AC0B3D;color:#AC0B3D}
-#dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:99}
+.ml label{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid #f1f4f4;font-size:13px;cursor:pointer}
+.ml label:hover{background:#f8fbfb}
+
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+
+/* Модалка */
+#dlg{position:fixed;inset:0;background:rgba(20,30,30,.45);display:none;align-items:center;justify-content:center;z-index:99}
 #dlg.on{display:flex}
-#dlg .bx{background:#fff;border-radius:10px;padding:18px;width:340px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
-#dlg h4{margin:0 0 4px;color:#3E5C59;font-size:15px}
-#dlg .sub2{font-size:12px;color:#777;margin-bottom:10px}
-#dlg input{width:100%;font-size:18px;padding:8px;border:1px solid #3E5C59;border-radius:6px;text-align:center}
-#dlg .r{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
-#dlg button{padding:7px 12px;border-radius:6px;border:1px solid #cbd5d5;background:#fff;cursor:pointer}
-#dlg button.ok{background:#3E5C59;color:#fff;border-color:#3E5C59}
+#dlg .bx{
+  background:#fff;border-radius:14px;padding:22px;width:380px;max-width:90vw;
+  box-shadow:0 12px 40px rgba(0,0,0,.28);
+  animation:pop .16s ease-out;
+}
+@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+#dlg h4{margin:0 0 4px;color:var(--green);font-size:16px}
+#dlg .sub2{font-size:12px;color:#888;margin-bottom:14px}
+#dlg input{
+  width:100%;font-size:22px;padding:10px 12px;
+  border:2px solid #cbd5d5;border-radius:8px;
+  text-align:center;font-weight:700;
+  transition:border-color .15s,box-shadow .15s;
+}
+#dlg input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,91,.15)}
+#dlg .r{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+#dlg button{padding:8px 14px;border-radius:8px;border:1.5px solid #d0d8d8;background:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:all .15s}
+#dlg button:hover{border-color:var(--green);background:#f5f9f7}
+#dlg button.ok{background:var(--green);color:#fff;border-color:var(--green)}
+#dlg button.ok:hover{background:var(--green-d);border-color:var(--green-d)}
 </style>
 </head>
 <body>
@@ -86,25 +132,38 @@ td.c.cur button.cb.empty{border-color:#AC0B3D;color:#AC0B3D}
 </header>
 <div class="bar">
   <div class="tabs">
-    <button data-tab="charts">📊 Графики</button>
-    <button data-tab="input">✏️ Ввод данных</button>
-    <button data-tab="build">➕ Свой график</button>
+    <button data-tab="charts" type="button">📊 Графики</button>
+    <button data-tab="input" type="button">✏️ Ввод данных</button>
+    <button data-tab="build" type="button">➕ Свой график</button>
   </div>
-  <button id="prev">‹</button>
-  <input type="range" id="wk" min="1" max="53">
-  <button id="next">›</button>
+  <button id="prev" type="button">‹</button>
+  <input type="range" id="wk" min="1" max="52">
+  <button id="next" type="button">›</button>
   <span id="wkl"></span>
   <select id="fb"></select>
   <select id="fd"></select>
   <select id="fo"></select>
   <input type="text" id="fq" placeholder="Поиск">
-  <button id="exp">Экспорт JSON</button>
+  <button id="exp" type="button">Экспорт JSON</button>
   <label class="btn">Импорт JSON<input type="file" id="imp" accept=".json" hidden></label>
 </div>
 <main id="view"></main>
+
+<div id="dlg" role="dialog" aria-modal="true">
+  <div class="bx">
+    <h4 id="dt"></h4>
+    <div class="sub2" id="ds"></div>
+    <input id="di" inputmode="decimal" autocomplete="off">
+    <div class="r">
+      <button id="dc" type="button">Очистить</button>
+      <button id="dx" type="button">Отмена</button>
+      <button class="ok" id="dok" type="button">Сохранить</button>
+    </div>
+  </div>
+</div>
 <div id="toast"></div>
+
 <script>
-  // Метрики из Excel, по порядку строк: [блок, департамент, название, ед. изм., ответственный]
 const M = [
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ","млн. р","Контролер"],
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ","млн. р","Контролер"],
@@ -222,7 +281,7 @@ const M = [
 ["Производство","Производственный департамент","Общее кол-во отпечатанных листов 2026","л","Директор по производству ПОФ"],
 ["Производство","Производственный департамент","ПОГ 2026 выработка накопление","a","Директор по производству ПОГ"]
 ];
-// Графики: [номер метрики по порядку из M, вид (bar/line/target), ось (0 левая, 1 правая)]
+
 const CHARTS = [
 {b:"Развитие",t:"Выручка ПОФ с накоплением",s:[[1,"bar",0],[56,"target",0],[64,"line",1]]},
 {b:"Развитие",t:"Выручка ПОГ с накоплением",s:[[2,"bar",0],[57,"target",0],[65,"line",1]]},
@@ -246,7 +305,8 @@ const CHARTS = [
 {b:"Экономика/Затраты",t:"Дебиторская задолженность ПОФ",s:[[35,"bar",0],[37,"line",1]]},
 {b:"ДПиПП",t:"Соответствие запрошенной дате",s:[[109,"bar",0],[110,"line",1]]}
 ];
-  const MS = M.map((m,i)=>({n:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4]}));
+
+const MS = M.map((m,i)=>({n:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4]}));
 const byN = n => MS[n-1];
 const YEAR=2027, WEEKS=52, KEY='ic27_data', KEYC='ic27_custom';
 const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F'];
@@ -254,8 +314,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const jload = (k,d) => { try { const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; } catch(e) { return d; } };
 let DB = jload(KEY,{}), CUSTOM = jload(KEYC,[]);
-let UI = {tab:'charts', end:1, span:13, block:'', dept:'', owner:'', q:'', draft:[], title:''};
+let UI = {tab:'charts', end:1, block:'', dept:'', owner:'', q:'', draft:[], title:''};
 { const n=new Date(); if(n.getFullYear()===YEAR) UI.end=Math.min(WEEKS,Math.max(1,Math.floor((n-new Date(YEAR,0,1))/864e5/7)+1)); }
+
 const get = (n,w) => (DB[n] && DB[n][w]!=null) ? DB[n][w] : null;
 function setV(n,w,v){ if(v==null){ if(DB[n]) delete DB[n][w]; } else { if(!DB[n]) DB[n]={}; DB[n][w]=v; } localStorage.setItem(KEY,JSON.stringify(DB)); }
 function saveC(){ localStorage.setItem(KEYC,JSON.stringify(CUSTOM)); }
@@ -268,6 +329,7 @@ const wEnd = w => { const e=new Date(YEAR,0,7+(w-1)*7); return e>new Date(YEAR,1
 const wRange = w => dm(wStart(w))+'–'+dm(wEnd(w));
 function win(){ const s=Math.max(1,Math.min(UI.end-7,WEEKS-7)), a=[]; for(let w=s;w<=s+7;w++) a.push(w); return a; }
 function parse(s){ s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%',''); if(s==='') return null; const n=Number(s); return isFinite(n)?n:NaN; }
+
 function niceStep(x){ const p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
 function scale(S,weeks){
   const vals=[]; let bar=false;
@@ -339,6 +401,8 @@ function renderCharts(){
 }
 function renderInput(){
   const ws=win(), q=UI.q.toLowerCase();
+  const oldTw = document.querySelector('.tw');
+  const prevScroll = oldTw ? {top: oldTw.scrollTop, left: oldTw.scrollLeft} : {top:0,left:0};
   const list=MS.filter(m=>(!UI.block||m.b===UI.block)&&(!UI.dept||m.d===UI.dept)&&(!UI.owner||m.o===UI.owner)&&(!q||m.f.toLowerCase().includes(q)));
   let h=`<p class="hint">Нажмите на кнопку недели, введите число и нажмите Enter. Пустая кнопка «+» означает «нет данных».</p>
   <div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}</tr></thead><tbody>`;
@@ -346,9 +410,11 @@ function renderInput(){
   list.forEach(m=>{
     if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
     h+=`<tr><td class="m">${esc(m.f)}<div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>`+
-      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><button class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}">${v==null?'+':fmt(v)}</button></td>`; }).join('')+'</tr>';
+      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}">${v==null?'+':short(v)}</button></td>`; }).join('')+'</tr>';
   });
   $('#view').innerHTML=h+'</tbody></table></div>';
+  const newTw = document.querySelector('.tw');
+  if(newTw){ newTw.scrollTop = prevScroll.top; newTw.scrollLeft = prevScroll.left; }
 }
 function renderBuild(){
   const d=UI.draft;
@@ -358,118 +424,124 @@ function renderBuild(){
    <input type="text" id="bt" value="${esc(UI.title)}" placeholder="Название графика" style="width:100%;margin:8px 0">
    ${d.map((x,i)=>`<div class="sub" style="margin:4px 0">${esc(byN(x.n).f)} — <select data-ty="${i}">${[['bar','столбцы'],['line','линия'],['target','цель (пунктир)']].map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}</select> <select data-ax="${i}"><option value="0" ${x.a===0?'selected':''}>левая ось</option><option value="1" ${x.a===1?'selected':''}>правая ось</option></select></div>`).join('')}
    <div style="margin-top:10px">${d.length?`<div class="card">${chartSVG(d,win())}<div class="leg">${legend(d)}</div></div>`:'<p class="hint">Отметьте метрики выше</p>'}</div>
-   <p><button class="pri" id="bsave">Сохранить график</button> <button id="bclr">Очистить</button></p>
-   <p class="sub">Мои графики: ${CUSTOM.map(c=>esc(c.t)).join('; ')||'пока нет'} ${CUSTOM.length?'<button id="bdel">Удалить все мои</button>':''}</p></div>`;
+   <p><button class="pri" id="bsave" type="button">Сохранить график</button> <button id="bclr" type="button">Очистить</button></p>
+   <p class="sub">Мои графики: ${CUSTOM.map(c=>esc(c.t)).join('; ')||'пока нет'} ${CUSTOM.length?'<button id="bdel" type="button">Удалить все мои</button>':''}</p></div>`;
 }
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
- $('#wk').value=UI.end;
+  $('#wk').value=UI.end;
   const filled=MS.filter(m=>get(m.n,UI.end)!=null).length;
-  $('#wkl').innerHTML=`Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из 115`;
+  $('#wkl').innerHTML=`Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${MS.length}`;
   ({charts:renderCharts,input:renderInput,build:renderBuild})[UI.tab]();
 }
 function toast(s){ const t=$('#toast'); t.textContent=s; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2500); }
-function init(){
-  const uniq=a=>[...new Set(a)];
-  const opt=(a,all)=>`<option value="">${all}</option>`+a.map(v=>`<option>${esc(v)}</option>`).join('');
-  $('#fb').innerHTML=opt(uniq(MS.map(m=>m.b)),'Все блоки');
-  $('#fd').innerHTML=opt(uniq(MS.map(m=>m.d)),'Все департаменты');
-  $('#fo').innerHTML=opt(uniq(MS.map(m=>m.o)),'Все ответственные');
-  $('#wk').oninput=e=>{ UI.end=+e.target.value; render(); };
-  $('#prev').onclick=()=>{ UI.end=Math.max(1,UI.end-1); render(); };
-  $('#next').onclick=()=>{ UI.end=Math.min(WEEKS,UI.end+1); render(); };
-  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ UI.tab=b.dataset.tab; render(); });
-  $('#fb').onchange=e=>{ UI.block=e.target.value; render(); };
-  $('#fd').onchange=e=>{ UI.dept=e.target.value; render(); };
-  $('#fo').onchange=e=>{ UI.owner=e.target.value; render(); };
-  $('#fq').oninput=e=>{ UI.q=e.target.value; render(); };
-  $('#exp').onclick=()=>{ const b=new Blob([JSON.stringify({data:DB,charts:CUSTOM},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='infocenter_2027.json'; a.click(); };
-  $('#imp').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=()=>{ try{ const o=JSON.parse(r.result); const d=o.data||{};
-        Object.keys(d).forEach(n=>{ DB[n]=Object.assign(DB[n]||{},d[n]); });
-        if(Array.isArray(o.charts)) CUSTOM=CUSTOM.concat(o.charts);
-        localStorage.setItem(KEY,JSON.stringify(DB)); saveC(); render(); toast('Импорт выполнен'); }
-      catch(err){ toast('Файл не прочитан'); } };
-    r.readAsText(f); e.target.value=''; };
 
-  const view=$('#view');
-  view.addEventListener('click',e=>{
-    const b=e.target.closest('button.cb');
-    if(b){
-      const n=+b.dataset.n, w=+b.dataset.w, cur=get(n,w);
-      const s=prompt(byN(n).f+'\nнеделя '+w+' ('+wRange(w)+'), '+byN(n).u, cur==null?'':String(cur));
-      if(s===null) return;
-      const v=parse(s);
-      if(Number.isNaN(v)){ toast('Введите число'); return; }
-      setV(n,w,v); render(); return;
-    }
-    const t=e.target;
-        if(t.dataset.n && t.dataset.w){
-      const v=parse(t.value);
-      if(Number.isNaN(v)){ toast('Введите число'); render(); return; }
-      setV(+t.dataset.n,+t.dataset.w,v); render(); return;
-    }
-    if(t.id==='bsave'){
+/* ---------- Модалка ---------- */
+(function(){
+  const dlg = $('#dlg');
+  const inp = () => $('#di');
+  let cur = null;
+  const close = () => { dlg.classList.remove('on'); cur = null; };
+  const open = (n,w) => {
+    cur = {n,w};
+    const m = byN(n), v = get(n,w);
+    $('#dt').textContent = m.f;
+    $('#ds').textContent = 'Неделя ' + w + ' (' + wRange(w) + '), ' + m.u;
+    inp().value = v==null ? '' : String(v);
+    dlg.classList.add('on');
+    setTimeout(()=>{ inp().focus(); inp().select(); }, 0);
+  };
+  const save = () => {
+    if(!cur) return;
+    const v = parse(inp().value);
+    if(Number.isNaN(v)){ toast('Введите число'); return; }
+    setV(cur.n, cur.w, v);
+    close(); render();
+  };
+  $('#dok').addEventListener('click', save);
+  $('#dx').addEventListener('click', close);
+  $('#dc').addEventListener('click', ()=>{ if(cur){ setV(cur.n, cur.w, null); close(); render(); } });
+  inp().addEventListener('keydown', e => { if(e.key==='Enter'){ e.preventDefault(); save(); } if(e.key==='Escape'){ e.preventDefault(); close(); } });
+  dlg.addEventListener('mousedown', e => { if(e.target === dlg) close(); });
+
+  /* Единый обработчик клика по кнопкам-ячейкам (делегирование) */
+  $('#view').addEventListener('click', e => {
+    const b = e.target.closest('button.cb');
+    if(b){ e.preventDefault(); open(+b.dataset.n, +b.dataset.w); }
+  });
+})();
+
+/* ---------- Инициализация ---------- */
+function init(){
+  const uniq = a => [...new Set(a)];
+  const opt = (a,all) => `<option value="">${all}</option>` + a.map(v=>`<option>${esc(v)}</option>`).join('');
+  $('#fb').innerHTML = opt(uniq(MS.map(m=>m.b)),'Все блоки');
+  $('#fd').innerHTML = opt(uniq(MS.map(m=>m.d)),'Все департаменты');
+  $('#fo').innerHTML = opt(uniq(MS.map(m=>m.o)),'Все ответственные');
+
+  $('#wk').oninput = e => { UI.end = +e.target.value; render(); };
+  $('#prev').onclick = () => { UI.end = Math.max(1, UI.end-1); render(); };
+  $('#next').onclick = () => { UI.end = Math.min(WEEKS, UI.end+1); render(); };
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { UI.tab = b.dataset.tab; render(); });
+  $('#fb').onchange = e => { UI.block = e.target.value; render(); };
+  $('#fd').onchange = e => { UI.dept = e.target.value; render(); };
+  $('#fo').onchange = e => { UI.owner = e.target.value; render(); };
+  $('#fq').oninput = e => { UI.q = e.target.value; render(); };
+
+  $('#exp').onclick = () => {
+    const b = new Blob([JSON.stringify({data:DB, charts:CUSTOM}, null, 1)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'infocenter_2027.json';
+    a.click();
+  };
+  $('#imp').onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const o = JSON.parse(r.result);
+        const d = o.data || {};
+        Object.keys(d).forEach(n => { DB[n] = Object.assign(DB[n]||{}, d[n]); });
+        if(Array.isArray(o.charts)) CUSTOM = CUSTOM.concat(o.charts);
+        localStorage.setItem(KEY, JSON.stringify(DB)); saveC(); render();
+        toast('Импорт выполнен');
+      } catch(err) { toast('Файл не прочитан'); }
+    };
+    r.readAsText(f); e.target.value = '';
+  };
+
+  /* Кнопки во вкладке "Свой график" */
+  $('#view').addEventListener('click', e => {
+    const t = e.target;
+    if(t.id === 'bsave'){
       if(!UI.draft.length){ toast('Добавьте метрики'); return; }
       CUSTOM.push({id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft});
-      saveC(); UI.draft=[]; UI.title=''; UI.tab='charts'; toast('График сохранён'); render(); return;
+      saveC(); UI.draft = []; UI.title = ''; UI.tab = 'charts';
+      toast('График сохранён'); render(); return;
     }
-    if(t.id==='bclr'){ UI.draft=[]; UI.title=''; render(); return; }
-    if(t.id==='bdel' && confirm('Удалить все свои графики?')){ CUSTOM=[]; saveC(); render(); }
+    if(t.id === 'bclr'){ UI.draft = []; UI.title = ''; render(); return; }
+    if(t.id === 'bdel' && confirm('Удалить все свои графики?')){ CUSTOM = []; saveC(); render(); }
   });
-  view.addEventListener('input',e=>{ if(e.target.id==='bt') UI.title=e.target.value; });
-  view.addEventListener('change',e=>{
-    const t=e.target;
+  $('#view').addEventListener('input', e => { if(e.target.id === 'bt') UI.title = e.target.value; });
+  $('#view').addEventListener('change', e => {
+    const t = e.target;
     if(t.dataset.add){
-      const n=+t.dataset.add;
+      const n = +t.dataset.add;
       if(t.checked){
-        if(UI.draft.length>=4){ toast('Не больше 4 метрик'); t.checked=false; return; }
-        const u=byN(n).u, units=uniq(UI.draft.map(x=>byN(x.n).u));
-        if(!units.includes(u) && units.length>=2){ toast('Не больше 2 единиц измерения'); t.checked=false; return; }
-        UI.draft.push({n, t:UI.draft.length?'line':'bar', a:(!UI.draft.length||byN(UI.draft[0].n).u===u)?0:1});
-      } else UI.draft=UI.draft.filter(x=>x.n!==n);
+        if(UI.draft.length >= 4){ toast('Не больше 4 метрик'); t.checked = false; return; }
+        const u = byN(n).u, units = uniq(UI.draft.map(x=>byN(x.n).u));
+        if(!units.includes(u) && units.length >= 2){ toast('Не больше 2 единиц измерения'); t.checked = false; return; }
+        UI.draft.push({n, t: UI.draft.length?'line':'bar', a:(!UI.draft.length || byN(UI.draft[0].n).u === u)?0:1});
+      } else UI.draft = UI.draft.filter(x=>x.n !== n);
       render(); return;
     }
-    if(t.dataset.ty){ UI.draft[+t.dataset.ty].t=t.value; render(); return; }
-    if(t.dataset.ax){ UI.draft[+t.dataset.ax].a=+t.value; render(); return; }
+    if(t.dataset.ty){ UI.draft[+t.dataset.ty].t = t.value; render(); return; }
+    if(t.dataset.ax){ UI.draft[+t.dataset.ax].a = +t.value; render(); return; }
   });
+
   render();
 }
-  (function(){
-  const dlg=document.createElement('div');
-  dlg.id='dlg';
-  dlg.innerHTML='<div class="bx"><h4 id="dt"></h4><div class="sub2" id="ds"></div><input id="di" inputmode="decimal" autocomplete="off"><div class="r"><button id="dc">Очистить</button><button id="dx">Отмена</button><button class="ok" id="dok">Сохранить</button></div></div>';
-  document.body.appendChild(dlg);
-  let cur=null;
-  const inp=()=>document.getElementById('di');
-  const close=()=>{ dlg.classList.remove('on'); cur=null; };
-  const save=()=>{
-    if(!cur) return;
-    const v=parse(inp().value);
-    if(Number.isNaN(v)){ toast('Введите число'); return; }
-    setV(cur.n,cur.w,v); close(); render();
-  };
-  function open(n,w){
-    cur={n,w};
-    const m=byN(n), v=get(n,w);
-    document.getElementById('dt').textContent=m.f;
-    document.getElementById('ds').textContent='Неделя '+w+' ('+wRange(w)+'), '+m.u;
-    inp().value=v==null?'':String(v);
-    dlg.classList.add('on');
-    setTimeout(()=>{ inp().focus(); inp().select(); },0);
-  }
-  document.getElementById('dok').onclick=save;
-  document.getElementById('dx').onclick=close;
-  document.getElementById('dc').onclick=()=>{ if(cur){ setV(cur.n,cur.w,null); close(); render(); } };
-  inp().addEventListener('keydown',e=>{ if(e.key==='Enter') save(); if(e.key==='Escape') close(); });
-  dlg.addEventListener('click',e=>{ if(e.target===dlg) close(); });
-  document.addEventListener('click',e=>{
-    const b=e.target.closest&&e.target.closest('button.cb');
-    if(!b) return;
-    e.preventDefault(); e.stopPropagation();
-    open(+b.dataset.n,+b.dataset.w);
-  },true);
-})();
 init();
 </script>
 </body>

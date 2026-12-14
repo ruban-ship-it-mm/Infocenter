@@ -291,7 +291,7 @@ function chartSVG(S,weeks){
 }
 function legend(S){ return S.map((s,i)=>`<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]}"></i> ${esc(byN(s.n).f)} <small>(${esc(byN(s.n).u)})</small></span>`).join(''); }
 function kpi(S){
-  const s=S.find(x=>x.t!==='target'); if(!s) return '';
+  const s=S.find(x=>x.t!=='target'); if(!s) return '';
   const w=UI.end; let k=w, v=get(s.n,k);
   while(v==null && k>1){ k--; v=get(s.n,k); }
   if(v==null) return '<div class="hint">нет данных</div>';

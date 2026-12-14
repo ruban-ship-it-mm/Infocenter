@@ -171,10 +171,20 @@ svg{width:100%;height:auto;display:block}
 const SUPABASE_URL  = 'https://qsszbazqsskpbvvtmhzm.supabase.co';
 const SUPABASE_ANON = 'sb_publishable_yLhIQ1kJcaDGH5v2GsQNyw_s5mb9vzp';
 
-const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
-  realtime: { params: { eventsPerSecond: 10 } }
-});
+// Проверяем, что ключи реальные (не заглушки)
+const SB_CONFIGURED =
+  SUPABASE_URL && !SUPABASE_URL.includes('YOUR-PROJECT') &&
+  SUPABASE_ANON && !SUPABASE_ANON.includes('YOUR-ANON-KEY');
 
+const sb = SB_CONFIGURED
+  ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+      realtime: { params: { eventsPerSecond: 10 } }
+    })
+  : null;
+
+// Хелперы localStorage
+const jload = (k,d) => { try { const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; } catch(e){ return d; } };
+const jsave = (k,v) => localStorage.setItem(k, JSON.stringify(v));
 /* ============================================================
    БАЗОВЫЕ МЕТРИКИ (из Excel) + 9 доп. под PPTX
    ============================================================ */
@@ -449,42 +459,72 @@ function showSync(on){ $('#sync').style.display = on?'block':'none'; }
    SUPABASE: ЗАГРУЗКА ДАННЫХ
    ============================================================ */
 async function loadAll(){
+  // 1) Всегда стартуем с базовыми метриками локально
+  if(!METRICS.length){
+    METRICS = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
+  }
+
+  // 2) Подтягиваем локальный кэш (чтобы работало без сети)
+  const cachedM = jload('ic27_metrics', null);
+  const cachedDB = jload('ic27_data', null);
+  const cachedC = jload('ic27_custom', null);
+  if(Array.isArray(cachedM) && cachedM.length) METRICS = cachedM;
+  if(cachedDB) DB = cachedDB;
+  if(Array.isArray(cachedC)) CUSTOM = cachedC;
+
+  // 3) Если Supabase не настроен — работаем чисто локально
+  if(!SB_CONFIGURED){
+    $('#conn').textContent = 'локально (Supabase не настроен)';
+    $('#conn').style.color = '#AC0B3D';
+    refreshFilters();
+    render();
+    return;
+  }
+
+  // 4) Онлайн-режим
   showSync(true);
   try {
-    // Метрики
     const { data: met, error: e1 } = await sb.from('metrics').select('*');
     if(e1) throw e1;
+
     if(met && met.length){
       METRICS = met.sort((a,b)=>a.id-b.id);
     } else {
-      // первичная инициализация: заливаем базовые метрики
+      // первичная заливка
       const rows = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
       const { error: eInit } = await sb.from('metrics').upsert(rows);
       if(eInit) throw eInit;
       METRICS = rows;
     }
 
-    // Значения
     const { data: vals, error: e2 } = await sb.from('values').select('metric_id,week,val');
     if(e2) throw e2;
     DB = {};
-    (vals||[]).forEach(r=>{ if(!DB[r.metric_id]) DB[r.metric_id]={}; DB[r.metric_id][r.week]=r.val; });
+    (vals||[]).forEach(r=>{
+      if(!DB[r.metric_id]) DB[r.metric_id]={};
+      DB[r.metric_id][r.week] = r.val;
+    });
 
-    // Пользовательские графики
     const { data: ch, error: e3 } = await sb.from('charts').select('*');
     if(e3) throw e3;
     CUSTOM = (ch||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
+
+    // кэшируем локально
+    jsave('ic27_metrics', METRICS);
+    jsave('ic27_data', DB);
+    jsave('ic27_custom', CUSTOM);
 
     $('#conn').textContent = 'онлайн';
     $('#conn').style.color = '#2E7D5B';
   } catch(err){
     console.error(err);
-    $('#conn').textContent = 'оффлайн (ошибка)';
+    $('#conn').textContent = 'оффлайн — работаем локально';
     $('#conn').style.color = '#AC0B3D';
-    toast('Нет связи с сервером: '+ (err.message||err));
+    toast('Нет связи с Supabase: ' + (err.message||err) + '. Данные локальные.');
   } finally {
     showSync(false);
   }
+
   refreshFilters();
   render();
 }
@@ -493,11 +533,13 @@ async function loadAll(){
    SUPABASE: ЗАПИСЬ
    ============================================================ */
 async function saveValue(metricId, week, val){
-  // локально сразу
   if(!DB[metricId]) DB[metricId]={};
   if(val==null) delete DB[metricId][week]; else DB[metricId][week]=val;
+  jsave('ic27_data', DB);
   render();
-  // в облако
+
+  if(!SB_CONFIGURED) return;
+
   showSync(true);
   try {
     if(val==null){
@@ -509,11 +551,12 @@ async function saveValue(metricId, week, val){
     }
   } catch(err){
     console.error(err);
-    toast('Не удалось сохранить: '+(err.message||err));
+    toast('Не удалось сохранить: ' + (err.message||err));
   } finally { showSync(false); }
 }
 
 async function saveMetric(metric){
+  if(!SB_CONFIGURED){ jsave('ic27_metrics', METRICS); jsave('ic27_custom', CUSTOM); return; }
   showSync(true);
   try {
     const { error } = await sb.from('metrics').upsert(metric);
@@ -523,6 +566,7 @@ async function saveMetric(metric){
 }
 
 async function deleteMetricCloud(id){
+  if(!SB_CONFIGURED){ jsave('ic27_metrics', METRICS); jsave('ic27_custom', CUSTOM); return; }
   showSync(true);
   try {
     await sb.from('metrics').delete().eq('id', id);
@@ -539,6 +583,7 @@ async function deleteMetricCloud(id){
 }
 
 async function saveCustomChart(c){
+  if(!SB_CONFIGURED){ jsave('ic27_metrics', METRICS); jsave('ic27_custom', CUSTOM); return; }
   showSync(true);
   try {
     const { error } = await sb.from('charts').upsert(c);
@@ -694,7 +739,10 @@ async function init(){
   });
 
   await loadAll();
-  subscribeRealtime();
+if(SB_CONFIGURED) subscribeRealtime();
+else {
+  $('#conn').textContent = 'локально (Supabase не настроен)';
+  $('#conn').style.color = '#AC0B3D';
 }
 init();
 </script>

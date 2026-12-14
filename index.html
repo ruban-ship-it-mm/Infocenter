@@ -349,7 +349,6 @@ function init(){
   $('#wk').oninput=e=>{ UI.end=+e.target.value; render(); };
   $('#prev').onclick=()=>{ UI.end=Math.max(1,UI.end-1); render(); };
   $('#next').onclick=()=>{ UI.end=Math.min(WEEKS,UI.end+1); render(); };
-  $('#span').onchange=e=>{ UI.span=+e.target.value; render(); };
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ UI.tab=b.dataset.tab; render(); });
   $('#fb').onchange=e=>{ UI.block=e.target.value; render(); };
   $('#fd').onchange=e=>{ UI.dept=e.target.value; render(); };

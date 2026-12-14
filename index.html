@@ -63,6 +63,20 @@ th.cur{background:#AC0B3D}
   input.cb{width:100%;min-width:70px;padding:3px 6px;font-size:12px;font-weight:700;text-align:center;border:1px solid #3E5C59;border-radius:4px;background:#E9F1F0;color:#3E5C59}
 input.cb.empty{background:#fff;border:1px dashed #b8c4c4;color:#777;font-weight:400}
 input.cb:focus{outline:2px solid #AC0B3D;background:#fff}
+  td.c{width:72px;min-width:0;padding:2px}
+button.cb{display:block;margin:0 auto;width:64px;height:26px;padding:0 4px;font-size:12px;font-weight:700;border:1px solid #3E5C59;border-radius:4px;background:#E9F1F0;color:#3E5C59;cursor:pointer}
+button.cb:hover{background:#D5E6E3}
+button.cb.empty{background:#fff;border:1px dashed #b8c4c4;color:#aaa;font-weight:400}
+td.c.cur button.cb.empty{border-color:#AC0B3D;color:#AC0B3D}
+#dlg{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;z-index:99}
+#dlg.on{display:flex}
+#dlg .bx{background:#fff;border-radius:10px;padding:18px;width:340px;box-shadow:0 8px 30px rgba(0,0,0,.2)}
+#dlg h4{margin:0 0 4px;color:#3E5C59;font-size:15px}
+#dlg .sub2{font-size:12px;color:#777;margin-bottom:10px}
+#dlg input{width:100%;font-size:18px;padding:8px;border:1px solid #3E5C59;border-radius:6px;text-align:center}
+#dlg .r{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+#dlg button{padding:7px 12px;border-radius:6px;border:1px solid #cbd5d5;background:#fff;cursor:pointer}
+#dlg button.ok{background:#3E5C59;color:#fff;border-color:#3E5C59}
 </style>
 </head>
 <body>
@@ -326,13 +340,13 @@ function renderCharts(){
 function renderInput(){
   const ws=win(), q=UI.q.toLowerCase();
   const list=MS.filter(m=>(!UI.block||m.b===UI.block)&&(!UI.dept||m.d===UI.dept)&&(!UI.owner||m.o===UI.owner)&&(!q||m.f.toLowerCase().includes(q)));
-  let h=`<p class="hint">Кликните в ячейку, введите число и нажмите Enter (или Tab). Пустая ячейка означает «нет данных».</p>
+  let h=`<p class="hint">Нажмите на кнопку недели, введите число и нажмите Enter. Пустая кнопка «+» означает «нет данных».</p>
   <div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}</tr></thead><tbody>`;
   let lb='';
   list.forEach(m=>{
     if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
     h+=`<tr><td class="m">${esc(m.f)}<div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>`+
-      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><input class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}" value="${v==null?'':String(v)}" placeholder="+"></td>`; }).join('')+'</tr>';
+      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><button class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}">${v==null?'+':fmt(v)}</button></td>`; }).join('')+'</tr>';
   });
   $('#view').innerHTML=h+'</tbody></table></div>';
 }
@@ -421,6 +435,41 @@ function init(){
   });
   render();
 }
+  (function(){
+  const dlg=document.createElement('div');
+  dlg.id='dlg';
+  dlg.innerHTML='<div class="bx"><h4 id="dt"></h4><div class="sub2" id="ds"></div><input id="di" inputmode="decimal" autocomplete="off"><div class="r"><button id="dc">Очистить</button><button id="dx">Отмена</button><button class="ok" id="dok">Сохранить</button></div></div>';
+  document.body.appendChild(dlg);
+  let cur=null;
+  const inp=()=>document.getElementById('di');
+  const close=()=>{ dlg.classList.remove('on'); cur=null; };
+  const save=()=>{
+    if(!cur) return;
+    const v=parse(inp().value);
+    if(Number.isNaN(v)){ toast('Введите число'); return; }
+    setV(cur.n,cur.w,v); close(); render();
+  };
+  function open(n,w){
+    cur={n,w};
+    const m=byN(n), v=get(n,w);
+    document.getElementById('dt').textContent=m.f;
+    document.getElementById('ds').textContent='Неделя '+w+' ('+wRange(w)+'), '+m.u;
+    inp().value=v==null?'':String(v);
+    dlg.classList.add('on');
+    setTimeout(()=>{ inp().focus(); inp().select(); },0);
+  }
+  document.getElementById('dok').onclick=save;
+  document.getElementById('dx').onclick=close;
+  document.getElementById('dc').onclick=()=>{ if(cur){ setV(cur.n,cur.w,null); close(); render(); } };
+  inp().addEventListener('keydown',e=>{ if(e.key==='Enter') save(); if(e.key==='Escape') close(); });
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) close(); });
+  document.addEventListener('click',e=>{
+    const b=e.target.closest&&e.target.closest('button.cb');
+    if(!b) return;
+    e.preventDefault(); e.stopPropagation();
+    open(+b.dataset.n,+b.dataset.w);
+  },true);
+})();
 init();
 </script>
 </body>

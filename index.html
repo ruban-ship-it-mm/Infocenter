@@ -3,18 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Инфоцентр генерального директора 2027 · Supabase</title>
+<title>Инфоцентр генерального директора 2027</title>
 <style>
-:root{
-  --pri:#3E5C59;--green:#2E7D5B;--green-d:#1F5F42;--green-l:#E8F5EE;
-  --acc:#AC0B3D;--bg:#EFF3F3;--line:#dde5e5;
-}
+:root{--pri:#3E5C59;--green:#2E7D5B;--green-d:#1F5F42;--green-l:#E8F5EE;--acc:#AC0B3D;--bg:#EFF3F3;--line:#dde5e5}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:#404040;font:14px/1.4 'Segoe UI',Arial,sans-serif}
 header{background:var(--acc);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
 header h1{margin:0;font-size:20px}
 .yr{background:#fff;color:var(--acc);font-weight:800;padding:4px 12px;border-radius:6px;font-size:20px}
-
 .bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .bar input[type=range]{flex:1;min-width:220px;accent-color:var(--green)}
 #wkl{color:var(--pri);font-weight:600;min-width:200px}
@@ -27,16 +23,13 @@ button.pri:hover{background:var(--green-d);border-color:var(--green-d)}
 #exp:hover{background:var(--green-d)}
 #prev,#next{min-width:32px;font-weight:700;color:var(--green)}
 #prev:hover,#next:hover{background:var(--green-l)}
-
 .tabs{display:flex;gap:4px}
 .tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;color:#777;padding:6px 12px}
 .tabs button:hover{background:var(--green-l);color:var(--green)}
 .tabs button.on{color:var(--green);border-bottom-color:var(--green);background:transparent}
-
 main{padding:14px 20px}
 .hint{font-size:12px;color:#777;margin:4px 0 10px}
 .sub{font-size:11px;color:#999}
-
 .tw{overflow:auto;max-height:calc(100vh - 230px);background:#fff;border:1px solid var(--line);border-radius:8px}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
 th{position:sticky;top:0;background:var(--pri);color:#fff;font-size:12px;padding:6px 8px;text-align:left;z-index:2}
@@ -48,27 +41,15 @@ td.m{position:sticky;left:0;z-index:1;min-width:240px;max-width:360px;font-size:
 td.c{text-align:right;width:72px;min-width:0;padding:2px}
 td.c.cur{background:#FBE9EF}
 .grp td{background:#f5f8f8;color:var(--pri);font-weight:700;font-size:12px;text-transform:uppercase}
-
-button.cb{
-  display:block;margin:0 auto;width:68px;height:28px;padding:0 6px;
-  font-size:12px;font-weight:700;border:1.5px solid var(--green);border-radius:6px;
-  background:var(--green);color:#fff;cursor:pointer;
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-  box-shadow:0 1px 2px rgba(46,125,91,.18);transition:all .15s ease;
-}
+button.cb{display:block;margin:0 auto;width:68px;height:28px;padding:0 6px;font-size:12px;font-weight:700;border:1.5px solid var(--green);border-radius:6px;background:var(--green);color:#fff;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 2px rgba(46,125,91,.18);transition:all .15s ease}
 button.cb:hover{background:var(--green-d);border-color:var(--green-d);box-shadow:0 3px 8px rgba(46,125,91,.3);transform:translateY(-1px)}
 button.cb:active{transform:translateY(0);box-shadow:0 1px 2px rgba(46,125,91,.18)}
 button.cb.empty{background:transparent;border:1.5px dashed var(--green);color:var(--green);font-weight:600;box-shadow:none}
 button.cb.empty:hover{background:var(--green-l);border-style:solid;color:var(--green-d)}
 td.c.cur button.cb.empty{border-color:var(--acc);color:var(--acc)}
 td.c.cur button.cb.empty:hover{background:#FBE9EF}
-
-button.editM{
-  background:none;border:none;padding:2px 4px;cursor:pointer;font-size:13px;
-  opacity:.55;transition:opacity .15s;vertical-align:middle;margin-left:2px;
-}
+button.editM{background:none;border:none;padding:2px 4px;cursor:pointer;font-size:13px;opacity:.55;transition:opacity .15s;vertical-align:middle;margin-left:2px}
 button.editM:hover{opacity:1;background:var(--green-l);border-radius:4px}
-
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(460px,1fr));gap:14px}
 .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
 .card h3{margin:0 0 4px;font-size:15px;color:var(--pri)}
@@ -82,16 +63,11 @@ svg{width:100%;height:auto;display:block}
 .ml{max-height:380px;overflow:auto}
 .ml label{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid #f1f4f4;font-size:13px;cursor:pointer}
 .ml label:hover{background:#f8fbfb}
-
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 #sync{position:fixed;top:70px;right:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11px;color:#777;z-index:6;display:none}
-
 .modal{position:fixed;inset:0;background:rgba(20,30,30,.45);display:none;align-items:center;justify-content:center;z-index:99}
 .modal.on{display:flex}
-.modal .bx{
-  background:#fff;border-radius:14px;padding:22px;width:420px;max-width:92vw;max-height:92vh;overflow-y:auto;
-  box-shadow:0 12px 40px rgba(0,0,0,.28);animation:pop .16s ease-out;
-}
+.modal .bx{background:#fff;border-radius:14px;padding:22px;width:420px;max-width:92vw;max-height:92vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.28);animation:pop .16s ease-out}
 @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
 .modal h4{margin:0 0 4px;color:var(--green);font-size:16px}
 .modal .sub2{font-size:12px;color:#888;margin-bottom:14px}
@@ -110,7 +86,7 @@ svg{width:100%;height:auto;display:block}
 </head>
 <body>
 <header>
-  <div><h1>Инфоцентр генерального директора</h1><div style="font-size:12px;opacity:.85">Еженедельные показатели · 52 недели · <span id="conn">подключение…</span></div></div>
+  <div><h1>Инфоцентр генерального директора</h1><div style="font-size:12px;opacity:.85">Еженедельные показатели · 52 недели · <span id="conn">—</span></div></div>
   <div class="yr">2027</div>
 </header>
 <div class="bar">
@@ -166,27 +142,36 @@ svg{width:100%;height:auto;display:block}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ============================================================
-   КОНФИГ SUPABASE — замените на свои значения
+   КОНФИГ
+   Если не хотите/не можете настроить Supabase — оставьте как есть.
+   Файл будет работать в локальном режиме (localStorage).
    ============================================================ */
-const SUPABASE_URL  = 'https://qsszbazqsskpbvvtmhzm.supabase.co';
-const SUPABASE_ANON = 'sb_publishable_yLhIQ1kJcaDGH5v2GsQNyw_s5mb9vzp';
+const SUPABASE_URL  = 'https://YOUR-PROJECT.supabase.co';
+const SUPABASE_ANON = 'YOUR-ANON-KEY';
 
-// Проверяем, что ключи реальные (не заглушки)
-const SB_CONFIGURED =
-  SUPABASE_URL && !SUPABASE_URL.includes('YOUR-PROJECT') &&
-  SUPABASE_ANON && !SUPABASE_ANON.includes('YOUR-ANON-KEY');
+const SB_OK = (() => {
+  try {
+    if (!window.supabase) return false;
+    if (!SUPABASE_URL || SUPABASE_URL.includes('YOUR-PROJECT')) return false;
+    if (!SUPABASE_ANON || SUPABASE_ANON.includes('YOUR-ANON-KEY')) return false;
+    return true;
+  } catch(e) { return false; }
+})();
 
-const sb = SB_CONFIGURED
-  ? supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
+let sb = null;
+if (SB_OK) {
+  try {
+    sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {
       realtime: { params: { eventsPerSecond: 10 } }
-    })
-  : null;
+    });
+  } catch(e) {
+    console.warn('Supabase init failed:', e);
+    sb = null;
+  }
+}
 
-// Хелперы localStorage
-const jload = (k,d) => { try { const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; } catch(e){ return d; } };
-const jsave = (k,v) => localStorage.setItem(k, JSON.stringify(v));
 /* ============================================================
-   БАЗОВЫЕ МЕТРИКИ (из Excel) + 9 доп. под PPTX
+   БАЗОВЫЕ МЕТРИКИ — 115 из Excel + 9 доп. под графики PPTX
    ============================================================ */
 const M_BASE = [
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ","млн. р","Контролер"],
@@ -323,32 +308,58 @@ const ALL_M_BASE = M_BASE.concat(M_EXTRA);
 /* ============================================================
    СОСТОЯНИЕ
    ============================================================ */
-const YEAR=2027, WEEKS=52;
-const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F','#C25B2E','#4B7F52'];
-const $ = s => document.querySelector(s);
+const YEAR = 2027, WEEKS = 52;
+const LS_METRICS = 'ic27_metrics';
+const LS_DATA    = 'ic27_data';
+const LS_CUSTOM  = 'ic27_custom';
+
+const PAL = ['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F','#C25B2E','#4B7F52'];
+const $  = s => document.querySelector(s);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-let DB = {};        // { metric_id: { week: val } }
-let CUSTOM = [];    // пользовательские графики
-let METRICS = [];   // справочник метрик
-const byN = id => METRICS.find(m=>m.id===id);
+function jload(k,d){ try { const v = JSON.parse(localStorage.getItem(k)); return v==null ? d : v; } catch(e){ return d; } }
+function jsave(k,v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){ /* квота/приватный режим */ } }
+
+/* Стартовая инициализация: всегда есть 124 метрики. */
+let METRICS = ALL_M_BASE.map((m,i)=>({id:i+1, b:m[0], d:m[1], f:m[2], u:m[3], o:m[4], builtin:true}));
+
+// если в localStorage есть сохранённый список метрик — берём его
+{
+  const c = jload(LS_METRICS, null);
+  if (Array.isArray(c) && c.length) METRICS = c;
+}
+
+let DB     = jload(LS_DATA, {});
+let CUSTOM = jload(LS_CUSTOM, []);
+if (!DB || typeof DB !== 'object') DB = {};
+if (!Array.isArray(CUSTOM)) CUSTOM = [];
+
+const byN = id => METRICS.find(m => m.id === id);
+const saveM = () => jsave(LS_METRICS, METRICS);
+const saveC = () => jsave(LS_CUSTOM, CUSTOM);
+const saveDB = () => jsave(LS_DATA, DB);
 
 let UI = {tab:'input', end:1, block:'', dept:'', owner:'', q:'', draft:[], title:''};
-{ const n=new Date(); if(n.getFullYear()===YEAR) UI.end=Math.min(WEEKS,Math.max(1,Math.floor((n-new Date(YEAR,0,1))/864e5/7)+1)); }
+{
+  const n = new Date();
+  if (n.getFullYear() === YEAR) UI.end = Math.min(WEEKS, Math.max(1, Math.floor((n - new Date(YEAR,0,1))/864e5/7)+1));
+}
 
-const get = (n,w) => (DB[n] && DB[n][w]!=null) ? DB[n][w] : null;
-const fmt   = v => v==null?'':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:Math.abs(v)>=100?0:2});
-const short = v => { const a=Math.abs(v); return a>=1e6?(v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн':a>=1e4?(v/1e3).toLocaleString('ru-RU',{maximumFractionDigits:1})+' тыс':fmt(v); };
+const get = (n,w) => (DB[n] && DB[n][w] != null) ? DB[n][w] : null;
+const fmt   = v => v==null ? '' : Number(v).toLocaleString('ru-RU',{maximumFractionDigits: Math.abs(v)>=100 ? 0 : 2});
+const short = v => { const a=Math.abs(v); return a>=1e6 ? (v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн' : a>=1e4 ? (v/1e3).toLocaleString('ru-RU',{maximumFractionDigits:1})+' тыс' : fmt(v); };
 const pad = n => String(n).padStart(2,'0');
 const dm  = d => pad(d.getDate())+'.'+pad(d.getMonth()+1);
-const wStart = w => new Date(YEAR,0,1+(w-1)*7);
-const wEnd = w => { const e=new Date(YEAR,0,7+(w-1)*7); return e>new Date(YEAR,11,31)?new Date(YEAR,11,31):e; };
+const wStart = w => new Date(YEAR, 0, 1+(w-1)*7);
+const wEnd   = w => { const e = new Date(YEAR, 0, 7+(w-1)*7); return e > new Date(YEAR,11,31) ? new Date(YEAR,11,31) : e; };
 const wRange = w => dm(wStart(w))+'–'+dm(wEnd(w));
-function win(){ const s=Math.max(1,Math.min(UI.end-7,WEEKS-7)), a=[]; for(let w=s;w<=s+7;w++) a.push(w); return a; }
-function parse(s){ s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%',''); if(s==='') return null; const n=Number(s); return isFinite(n)?n:NaN; }
+function win(){ const s = Math.max(1, Math.min(UI.end-7, WEEKS-7)); const a=[]; for(let w=s; w<=s+7; w++) a.push(w); return a; }
+function parse(s){ s = String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%',''); if(s==='') return null; const n=Number(s); return isFinite(n)?n:NaN; }
 
 /* ============================================================
-   ГРАФИКИ
+   CHARTS — соответствуют PPTX
+   type: bar | stack | line | target
+   axis: 0 = левая, 1 = правая
    ============================================================ */
 const CHARTS = [
   {b:"Развитие", t:"Выручка ПОФ с накоплением", s:[[56,"bar",0],[116,"line",0],[58,"line",0],[117,"line",0]]},
@@ -366,7 +377,7 @@ const CHARTS = [
 ];
 
 /* ============================================================
-   РЕНДЕР ГРАФИКОВ
+   ГРАФИКИ
    ============================================================ */
 function niceStep(x){ const p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
 function scale(S, weeks){
@@ -374,12 +385,12 @@ function scale(S, weeks){
   const vals=[]; let hasBar=false;
   S.forEach(s=>{ if(s.t==='bar'||s.t==='stack') hasBar=true; });
   S.forEach(s=>{ if(s.t==='stack') return; weeks.forEach(w=>{ const v=get(s.n,w); if(v!=null) vals.push(v); }); });
-  const stackS=S.filter(s=>s.t==='stack');
-  if(stackS.length) weeks.forEach(w=>{ let tot=0, any=false; stackS.forEach(s=>{ const v=get(s.n,w); if(v!=null){ tot+=v; any=true; } }); if(any) vals.push(tot); });
-  if(!vals.length) return null;
+  const stackS = S.filter(s=>s.t==='stack');
+  if (stackS.length) weeks.forEach(w=>{ let tot=0, any=false; stackS.forEach(s=>{ const v=get(s.n,w); if(v!=null){ tot+=v; any=true; } }); if(any) vals.push(tot); });
+  if (!vals.length) return null;
   let lo=Math.min(...vals), hi=Math.max(...vals);
-  if(hasBar || (lo>0 && lo<hi*0.5)) lo=Math.min(0,lo);
-  if(hi===lo) hi=lo+1;
+  if (hasBar || (lo>0 && lo<hi*0.5)) lo=Math.min(0,lo);
+  if (hi===lo) hi=lo+1;
   const st=niceStep((hi-lo)*1.05/4);
   return {lo:Math.floor(lo/st)*st, hi:Math.ceil(hi*1.05/st)*st, st};
 }
@@ -389,7 +400,7 @@ function chartSVG(S, weeks){
   const W=680,H=320,L=60,R=60,T=18,B=32, pw=W-L-R, ph=H-T-B, n=weeks.length, bw=pw/n;
   const sc=[0,1].map(a=>scale(S.filter(s=>s.a===a), weeks));
   const bs=sc[0]||sc[1];
-  if(!bs) return '<p class="hint">Нет данных за период</p>';
+  if (!bs) return '<p class="hint">Нет данных за период</p>';
   const Y=(a,v)=>{ const s=sc[a]||bs; return T+ph-(v-s.lo)/(s.hi-s.lo)*ph; };
   const col=s=>PAL[S.indexOf(s)%PAL.length];
   let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
@@ -408,231 +419,224 @@ function chartSVG(S, weeks){
 }
 function legend(S){ return S.filter(s=>byN(s.n)).map((s,i)=>{ const m=byN(s.n); return `<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]};border-radius:2px"></i> ${esc(m.f)} <small>(${esc(m.u)})</small></span>`; }).join(''); }
 function kpi(S){ const s=S.find(x=>x.t!=='target'&&x.t!=='stack'); if(!s) return ''; const m=byN(s.n); if(!m) return ''; const w=UI.end; let k=w, v=get(s.n,k); while(v==null&&k>1){k--;v=get(s.n,k);} if(v==null) return '<div class="hint">нет данных</div>'; let p=null; for(let j=k-1;j>=1;j--){const x=get(s.n,j); if(x!=null){p=x;break;}} let d=''; if(p!=null&&p!==0){const c=(v-p)/Math.abs(p)*100; d=`<span class="dl">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</span>`;} return `<div class="kpi"><b>${fmt(v)}</b> <small>${esc(m.u)}</small> ${d}${k!==w?` <small>(нед. ${k})</small>`:''}</div>`; }
-function allCharts(){ const norm=S=>S.map(x=>Array.isArray(x)?{n:x[0],t:x[1],a:x[2]}:x); return CHARTS.map((c,i)=>({id:'p'+i,b:c.b,t:c.t,s:norm(c.s),own:false})).concat(CUSTOM.map(c=>Object.assign({own:true},c,{s:norm(c.s)}))); }
+function allCharts(){ const norm=S=>S.map(x=>Array.isArray(x)?{n:x[0],t:x[1],a:x[2]}:x); return CHARTS.map((c,i)=>({id:'p'+i, b:c.b, t:c.t, s:norm(c.s), own:false})).concat(CUSTOM.map(c=>Object.assign({own:true}, c, {s:norm(c.s)}))); }
 
 /* ============================================================
    РЕНДЕР
    ============================================================ */
 function renderCharts(){
   const q=UI.q.toLowerCase(), ws=win();
-  const list=allCharts().filter(c=>(!UI.block||c.b===UI.block)&&(!q||c.t.toLowerCase().includes(q)));
-  $('#view').innerHTML='<div class="grid">'+list.map(c=>`<div class="card"><div class="bt">${esc(c.b)}${c.own?' · мой график':''}</div><h3>${esc(c.t)}</h3>${kpi(c.s)}${chartSVG(c.s,ws)}<div class="leg">${legend(c.s)}</div></div>`).join('')+'</div>'+(list.length?'':'<p class="hint">Нет графиков</p>');
+  const list = allCharts().filter(c => (!UI.block||c.b===UI.block) && (!q||c.t.toLowerCase().includes(q)));
+  $('#view').innerHTML = '<div class="grid">' + list.map(c=>`<div class="card"><div class="bt">${esc(c.b)}${c.own?' · мой график':''}</div><h3>${esc(c.t)}</h3>${kpi(c.s)}${chartSVG(c.s,ws)}<div class="leg">${legend(c.s)}</div></div>`).join('') + '</div>' + (list.length?'':'<p class="hint">Нет графиков</p>');
 }
 function renderInput(){
   const ws=win(), q=UI.q.toLowerCase();
-  const oldTw=document.querySelector('.tw'); const prevScroll=oldTw?{top:oldTw.scrollTop,left:oldTw.scrollLeft}:{top:0,left:0};
-  const list=METRICS.filter(m=>(!UI.block||m.b===UI.block)&&(!UI.dept||m.d===UI.dept)&&(!UI.owner||m.o===UI.owner)&&(!q||m.f.toLowerCase().includes(q)));
-  let h=`<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><button id="addMetric" class="pri" type="button">➕ Добавить метрику</button><span class="sub">Всего метрик: <b>${METRICS.length}</b> (показано ${list.length})</span></div>
-  <p class="hint">Нажмите на кнопку недели — введите число и Enter. Пустая кнопка «+» = нет данных. ✏️ — редактировать, 🗑 — удалить метрику.</p>
+  const oldTw = document.querySelector('.tw');
+  const prevScroll = oldTw ? {top: oldTw.scrollTop, left: oldTw.scrollLeft} : {top:0, left:0};
+  const list = METRICS.filter(m => (!UI.block||m.b===UI.block) && (!UI.dept||m.d===UI.dept) && (!UI.owner||m.o===UI.owner) && (!q||m.f.toLowerCase().includes(q)));
+  let h = `<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><button id="addMetric" class="pri" type="button">➕ Добавить метрику</button><span class="sub">Всего метрик: <b>${METRICS.length}</b> (показано ${list.length})</span></div>
+  <p class="hint">Нажмите на кнопку недели — введите число и Enter. Пустая кнопка «+» = нет данных. ✏️ — редактировать, 🗑 — удалить.</p>
   <div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}</tr></thead><tbody>`;
   let lb='';
   list.forEach(m=>{
     if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
-    h+=`<tr><td class="m">${esc(m.f)} <button class="editM" type="button" data-edit="${m.id}" title="Редактировать">✏️</button><button class="editM" type="button" data-del="${m.id}" title="Удалить">🗑</button><div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>`+
+    h+=`<tr><td class="m">${esc(m.f)} <button class="editM" type="button" data-edit="${m.id}" title="Редактировать">✏️</button><button class="editM" type="button" data-del="${m.id}" title="Удалить">🗑</button><div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>` +
       ws.map(w=>{ const v=get(m.id,w); return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.id}" data-w="${w}">${v==null?'+':short(v)}</button></td>`; }).join('')+'</tr>';
   });
-  $('#view').innerHTML=h+'</tbody></table></div>';
-  const newTw=document.querySelector('.tw'); if(newTw){ newTw.scrollTop=prevScroll.top; newTw.scrollLeft=prevScroll.left; }
+  $('#view').innerHTML = h + '</tbody></table></div>';
+  const newTw = document.querySelector('.tw');
+  if(newTw){ newTw.scrollTop = prevScroll.top; newTw.scrollLeft = prevScroll.left; }
 }
 function renderBuild(){
   const d=UI.draft;
-  $('#view').innerHTML=`<div class="box"><b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b>
+  $('#view').innerHTML = `<div class="box"><b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b>
    <div class="ml">${METRICS.filter(m=>!UI.q||m.f.toLowerCase().includes(UI.q.toLowerCase())).map(m=>`<label><input type="checkbox" data-add="${m.id}" ${d.some(x=>x.n===m.id)?'checked':''}> ${esc(m.f)} <small>(${esc(m.u)})</small></label>`).join('')}</div></div>
    <div class="box"><b>2. Название и вид каждой линии</b>
    <input type="text" id="bt" value="${esc(UI.title)}" placeholder="Название графика" style="width:100%;margin:8px 0">
-   ${d.map((x,i)=>`<div class="sub" style="margin:4px 0">${esc(byN(x.n).f)} — <select data-ty="${i}">${[['bar','столбцы'],['stack','столбцы (стек)'],['line','линия'],['target','цель (пунктир)']].map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}</select> <select data-ax="${i}"><option value="0" ${x.a===0?'selected':''}>левая ось</option><option value="1" ${x.a===1?'selected':''}>правая ось</option></select></div>`).join('')}
+   ${d.map((x,i)=>`<div class="sub" style="margin:4px 0">${esc(byN(x.n).f)} — <select data-ty="${i}">${[['bar','столбцы'],['stack','стек'],['line','линия'],['target','цель (пунктир)']].map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}</select> <select data-ax="${i}"><option value="0" ${x.a===0?'selected':''}>левая ось</option><option value="1" ${x.a===1?'selected':''}>правая ось</option></select></div>`).join('')}
    <div style="margin-top:10px">${d.length?`<div class="card">${chartSVG(d,win())}<div class="leg">${legend(d)}</div></div>`:'<p class="hint">Отметьте метрики</p>'}</div>
    <p><button class="pri" id="bsave" type="button">Сохранить график</button> <button id="bclr" type="button">Очистить</button></p>
    <p class="sub">Мои графики: ${CUSTOM.map(c=>esc(c.t)).join('; ')||'пока нет'} ${CUSTOM.length?'<button id="bdel" type="button">Удалить все</button>':''}</p></div>`;
 }
 function render(){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
-  $('#wk').value=UI.end;
-  const filled=METRICS.filter(m=>get(m.id,UI.end)!=null).length;
-  $('#wkl').innerHTML=`Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${METRICS.length}`;
-  ({charts:renderCharts,input:renderInput,build:renderBuild})[UI.tab]();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===UI.tab));
+  $('#wk').value = UI.end;
+  const filled = METRICS.filter(m=>get(m.id, UI.end)!=null).length;
+  $('#wkl').innerHTML = `Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${METRICS.length}`;
+  ({charts:renderCharts, input:renderInput, build:renderBuild})[UI.tab]();
 }
 function toast(s){ const t=$('#toast'); t.textContent=s; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2500); }
-function showSync(on){ $('#sync').style.display = on?'block':'none'; }
+function showSync(on){ const el=$('#sync'); if(el) el.style.display = on ? 'block' : 'none'; }
 
-/* ============================================================
-   SUPABASE: ЗАГРУЗКА ДАННЫХ
-   ============================================================ */
-async function loadAll(){
-  // 1) Всегда стартуем с базовыми метриками локально
-  if(!METRICS.length){
-    METRICS = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
+function refreshFilters(){
+  const uniq = a => [...new Set(a)];
+  const opt  = (a,all) => `<option value="">${all}</option>` + a.map(v=>`<option>${esc(v)}</option>`).join('');
+  const keep = (el, k, v) => {
+    el.innerHTML = v;
+    const cur = UI[k];
+    el.value = [...el.options].some(o=>o.value===cur) ? cur : '';
+  };
+  keep($('#fb'), 'block', opt(uniq(METRICS.map(m=>m.b)), 'Все блоки'));
+  keep($('#fd'), 'dept',  opt(uniq(METRICS.map(m=>m.d)), 'Все департаменты'));
+  keep($('#fo'), 'owner', opt(uniq(METRICS.map(m=>m.o)), 'Все ответственные'));
+}
+
+function updateConnBadge(){
+  const el = $('#conn');
+  if (!el) return;
+  if (!SB_OK){
+    el.textContent = 'локально (Supabase не настроен)';
+    el.style.color = '#FFE7A3';
+  } else {
+    el.textContent = 'онлайн';
+    el.style.color = '#C8F0D8';
   }
-
-  // 2) Подтягиваем локальный кэш (чтобы работало без сети)
-  const cachedM = jload('ic27_metrics', null);
-  const cachedDB = jload('ic27_data', null);
-  const cachedC = jload('ic27_custom', null);
-  if(Array.isArray(cachedM) && cachedM.length) METRICS = cachedM;
-  if(cachedDB) DB = cachedDB;
-  if(Array.isArray(cachedC)) CUSTOM = cachedC;
-
-  // 3) Если Supabase не настроен — работаем чисто локально
-  if(!SB_CONFIGURED){
-    $('#conn').textContent = 'локально (Supabase не настроен)';
-    $('#conn').style.color = '#AC0B3D';
-    refreshFilters();
-    render();
-    return;
-  }
-
-  // 4) Онлайн-режим
-  showSync(true);
-  try {
-    const { data: met, error: e1 } = await sb.from('metrics').select('*');
-    if(e1) throw e1;
-
-    if(met && met.length){
-      METRICS = met.sort((a,b)=>a.id-b.id);
-    } else {
-      // первичная заливка
-      const rows = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
-      const { error: eInit } = await sb.from('metrics').upsert(rows);
-      if(eInit) throw eInit;
-      METRICS = rows;
-    }
-
-    const { data: vals, error: e2 } = await sb.from('values').select('metric_id,week,val');
-    if(e2) throw e2;
-    DB = {};
-    (vals||[]).forEach(r=>{
-      if(!DB[r.metric_id]) DB[r.metric_id]={};
-      DB[r.metric_id][r.week] = r.val;
-    });
-
-    const { data: ch, error: e3 } = await sb.from('charts').select('*');
-    if(e3) throw e3;
-    CUSTOM = (ch||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
-
-    // кэшируем локально
-    jsave('ic27_metrics', METRICS);
-    jsave('ic27_data', DB);
-    jsave('ic27_custom', CUSTOM);
-
-    $('#conn').textContent = 'онлайн';
-    $('#conn').style.color = '#2E7D5B';
-  } catch(err){
-    console.error(err);
-    $('#conn').textContent = 'оффлайн — работаем локально';
-    $('#conn').style.color = '#AC0B3D';
-    toast('Нет связи с Supabase: ' + (err.message||err) + '. Данные локальные.');
-  } finally {
-    showSync(false);
-  }
-
-  refreshFilters();
-  render();
 }
 
 /* ============================================================
-   SUPABASE: ЗАПИСЬ
+   СОХРАНЕНИЕ — всегда локально, + в облако если Supabase включён
    ============================================================ */
 async function saveValue(metricId, week, val){
-  if(!DB[metricId]) DB[metricId]={};
-  if(val==null) delete DB[metricId][week]; else DB[metricId][week]=val;
-  jsave('ic27_data', DB);
+  if(!DB[metricId]) DB[metricId] = {};
+  if(val==null) delete DB[metricId][week]; else DB[metricId][week] = val;
+  saveDB();
   render();
 
-  if(!SB_CONFIGURED) return;
-
+  if (!SB_OK) return;
   showSync(true);
   try {
-    if(val==null){
-      const { error } = await sb.from('values').delete().eq('metric_id',metricId).eq('week',week);
-      if(error) throw error;
+    if (val==null){
+      const { error } = await sb.from('values').delete().eq('metric_id', metricId).eq('week', week);
+      if (error) throw error;
     } else {
-      const { error } = await sb.from('values').upsert({ metric_id:metricId, week, val, updated_at:new Date().toISOString() });
-      if(error) throw error;
+      const { error } = await sb.from('values').upsert({ metric_id: metricId, week, val, updated_at: new Date().toISOString() });
+      if (error) throw error;
     }
   } catch(err){
     console.error(err);
-    toast('Не удалось сохранить: ' + (err.message||err));
+    toast('Не сохранилось в облако: ' + (err.message||err));
   } finally { showSync(false); }
 }
 
-async function saveMetric(metric){
-  if(!SB_CONFIGURED){ jsave('ic27_metrics', METRICS); jsave('ic27_custom', CUSTOM); return; }
+async function saveMetricCloud(metric){
+  saveM();
+  if (!SB_OK) return;
   showSync(true);
   try {
     const { error } = await sb.from('metrics').upsert(metric);
-    if(error) throw error;
-  } catch(err){ console.error(err); toast('Ошибка сохранения метрики: '+err.message); }
+    if (error) throw error;
+  } catch(err){ console.error(err); toast('Ошибка метрики: ' + err.message); }
   finally { showSync(false); }
 }
 
 async function deleteMetricCloud(id){
-  if(!SB_CONFIGURED){ jsave('ic27_metrics', METRICS); jsave('ic27_custom', CUSTOM); return; }
+  if (!SB_OK) return;
   showSync(true);
   try {
     await sb.from('metrics').delete().eq('id', id);
     await sb.from('values').delete().eq('metric_id', id);
-    // чистим графики
-    const toDelete = CUSTOM.filter(c=>c.s.some(x=>(Array.isArray(x)?x[0]:x.n)===id));
-    for(const c of toDelete){
-      const cleaned = {...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)};
-      if(cleaned.s.length) await sb.from('charts').upsert(cleaned);
-      else await sb.from('charts').delete().eq('id', c.id);
+    const cleaned = CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
+    for (const c of cleaned){
+      const orig = CUSTOM.find(o=>o.id===c.id);
+      if (orig && orig.s.length !== c.s.length){
+        await sb.from('charts').upsert({ id:c.id, b:c.b, t:c.t, s:c.s });
+      }
     }
-  } catch(err){ console.error(err); toast('Ошибка удаления: '+err.message); }
+    for (const orig of CUSTOM){
+      if (!cleaned.some(c=>c.id===orig.id)){
+        await sb.from('charts').delete().eq('id', orig.id);
+      }
+    }
+  } catch(err){ console.error(err); }
   finally { showSync(false); }
 }
 
 async function saveCustomChart(c){
-  if(!SB_CONFIGURED){ jsave('ic27_metrics', METRICS); jsave('ic27_custom', CUSTOM); return; }
+  saveC();
+  if (!SB_OK) return;
   showSync(true);
   try {
     const { error } = await sb.from('charts').upsert(c);
-    if(error) throw error;
-  } catch(err){ console.error(err); toast('Ошибка сохранения графика: '+err.message); }
+    if (error) throw error;
+  } catch(err){ console.error(err); toast('Ошибка графика: ' + err.message); }
   finally { showSync(false); }
 }
 
 /* ============================================================
-   REALTIME: подписка на изменения
+   SUPABASE: загрузка
    ============================================================ */
-function subscribeRealtime(){
-  sb.channel('ic27-changes')
-    .on('postgres_changes', { event:'*', schema:'public', table:'values' }, payload=>{
-      const r = payload.new || payload.old;
-      if(!r) return;
-      if(!DB[r.metric_id]) DB[r.metric_id]={};
-      if(payload.eventType==='DELETE') delete DB[r.metric_id][r.week];
-      else DB[r.metric_id][r.week]=r.val;
-      if(UI.tab==='input') render(); // обновляем таблицу
-      else if(UI.tab==='charts') render();
-    })
-    .on('postgres_changes', { event:'*', schema:'public', table:'metrics' }, async payload=>{
-      const { data } = await sb.from('metrics').select('*');
-      if(data) METRICS = data.sort((a,b)=>a.id-b.id);
-      refreshFilters(); render();
-    })
-    .on('postgres_changes', { event:'*', schema:'public', table:'charts' }, async payload=>{
-      const { data } = await sb.from('charts').select('*');
-      if(data) CUSTOM = data.map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
-      if(UI.tab==='charts'||UI.tab==='build') render();
-    })
-    .subscribe(status=>{
-      if(status==='SUBSCRIBED'){ $('#conn').textContent='онлайн (realtime)'; $('#conn').style.color='#2E7D5B'; }
-      if(status==='CHANNEL_ERROR'){ $('#conn').textContent='realtime: ошибка'; $('#conn').style.color='#AC0B3D'; }
+async function loadFromCloud(){
+  if (!SB_OK) return;
+  showSync(true);
+  try {
+    // метрики
+    let { data: met, error: e1 } = await sb.from('metrics').select('*');
+    if (e1) throw e1;
+
+    if (met && met.length){
+      METRICS = met.sort((a,b)=>a.id-b.id);
+    } else {
+      // первичная заливка базовых метрик в облако
+      const rows = ALL_M_BASE.map((m,i)=>({id:i+1, b:m[0], d:m[1], f:m[2], u:m[3], o:m[4], builtin:true}));
+      const { error: eInit } = await sb.from('metrics').upsert(rows);
+      if (eInit) throw eInit;
+      METRICS = rows;
+    }
+    saveM();
+
+    // значения
+    const { data: vals, error: e2 } = await sb.from('values').select('metric_id,week,val');
+    if (e2) throw e2;
+    DB = {};
+    (vals||[]).forEach(r => {
+      if (!DB[r.metric_id]) DB[r.metric_id] = {};
+      DB[r.metric_id][r.week] = r.val;
     });
+    saveDB();
+
+    // графики
+    const { data: ch, error: e3 } = await sb.from('charts').select('*');
+    if (e3) throw e3;
+    CUSTOM = (ch||[]).map(c=>({id:c.id, b:c.b, t:c.t, s:c.s}));
+    saveC();
+
+    updateConnBadge();
+  } catch(err){
+    console.error('loadFromCloud failed:', err);
+    $('#conn').textContent = 'локально (ошибка облака)';
+    $('#conn').style.color = '#FFE7A3';
+    toast('Облако недоступно: ' + (err.message||err) + '. Работаем локально.');
+  } finally { showSync(false); }
 }
 
 /* ============================================================
-   ФИЛЬТРЫ
+   SUPABASE: realtime
    ============================================================ */
-function refreshFilters(){
-  const uniq=a=>[...new Set(a)];
-  const opt=(a,all)=>`<option value="">${all}</option>`+a.map(v=>`<option>${esc(v)}</option>`).join('');
-  const keep=(el,v)=>{ el.innerHTML=v; el.value=[...el.options].some(o=>o.value===UI[el.dataset.k])?UI[el.dataset.k]:''; };
-  $('#fb').dataset.k='block'; $('#fd').dataset.k='dept'; $('#fo').dataset.k='owner';
-  keep($('#fb'), opt(uniq(METRICS.map(m=>m.b)),'Все блоки'));
-  keep($('#fd'), opt(uniq(METRICS.map(m=>m.d)),'Все департаменты'));
-  keep($('#fo'), opt(uniq(METRICS.map(m=>m.o)),'Все ответственные'));
+function subscribeRealtime(){
+  if (!SB_OK) return;
+  sb.channel('ic27-changes')
+    .on('postgres_changes', { event:'*', schema:'public', table:'values' }, payload => {
+      const r = payload.new || payload.old;
+      if (!r) return;
+      if (!DB[r.metric_id]) DB[r.metric_id] = {};
+      if (payload.eventType === 'DELETE') delete DB[r.metric_id][r.week];
+      else DB[r.metric_id][r.week] = r.val;
+      saveDB();
+      if (UI.tab === 'input' || UI.tab === 'charts') render();
+    })
+    .on('postgres_changes', { event:'*', schema:'public', table:'metrics' }, async () => {
+      const { data } = await sb.from('metrics').select('*');
+      if (data) METRICS = data.sort((a,b)=>a.id-b.id);
+      saveM();
+      refreshFilters(); render();
+    })
+    .on('postgres_changes', { event:'*', schema:'public', table:'charts' }, async () => {
+      const { data } = await sb.from('charts').select('*');
+      if (data) CUSTOM = data.map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
+      saveC();
+      if (UI.tab === 'charts' || UI.tab === 'build') render();
+    })
+    .subscribe();
 }
 
 /* ============================================================
@@ -642,13 +646,13 @@ function refreshFilters(){
   const dlg=$('#dlg'), inp=()=>$('#di'); let cur=null;
   const close=()=>{ dlg.classList.remove('on'); cur=null; };
   const open=(n,w)=>{ cur={n,w}; const m=byN(n), v=get(n,w); $('#dt').textContent=m?m.f:'—'; $('#ds').textContent='Неделя '+w+' ('+wRange(w)+'), '+(m?m.u:''); inp().value=v==null?'':String(v); dlg.classList.add('on'); setTimeout(()=>{inp().focus();inp().select();},0); };
-  const save=()=>{ if(!cur) return; const v=parse(inp().value); if(Number.isNaN(v)){toast('Введите число');return;} saveValue(cur.n,cur.w,v); close(); };
-  $('#dok').addEventListener('click',save);
-  $('#dx').addEventListener('click',close);
-  $('#dc').addEventListener('click',()=>{ if(cur){ saveValue(cur.n,cur.w,null); close(); } });
-  inp().addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
-  dlg.addEventListener('mousedown',e=>{ if(e.target===dlg) close(); });
-  $('#view').addEventListener('click',e=>{ const b=e.target.closest('button.cb'); if(b){ e.preventDefault(); open(+b.dataset.n,+b.dataset.w); } });
+  const save=()=>{ if(!cur) return; const v=parse(inp().value); if(Number.isNaN(v)){toast('Введите число'); return;} saveValue(cur.n,cur.w,v); close(); };
+  $('#dok').addEventListener('click', save);
+  $('#dx').addEventListener('click', close);
+  $('#dc').addEventListener('click', ()=>{ if(cur){ saveValue(cur.n, cur.w, null); close(); } });
+  inp().addEventListener('keydown', e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
+  dlg.addEventListener('mousedown', e=>{ if(e.target===dlg) close(); });
+  $('#view').addEventListener('click', e=>{ const b=e.target.closest('button.cb'); if(b){ e.preventDefault(); open(+b.dataset.n, +b.dataset.w); } });
 })();
 
 /* ============================================================
@@ -660,89 +664,149 @@ function refreshFilters(){
   const open=(id)=>{ const m=id?byN(id):null; cur=m?{id:m.id,builtin:m.builtin}:{id:null,builtin:false}; $('#mTitle').textContent=m?'Редактирование метрики':'Новая метрика'; $('#mSub').textContent=m?('ID '+m.id):'Будет добавлена в конец'; $('#mb').value=m?m.b:''; $('#md').value=m?m.d:''; $('#mn').value=m?m.f:''; $('#mu').value=m?m.u:''; $('#mo').value=m?m.o:''; $('#mdel').style.display=m?'':'none'; dlg.classList.add('on'); setTimeout(()=>$('#mn').focus(),0); };
   const save=async()=>{
     const b=$('#mb').value.trim(), d=$('#md').value.trim(), n=$('#mn').value.trim(), u=$('#mu').value.trim(), o=$('#mo').value.trim();
-    if(!n){toast('Введите название');return;} if(!u){toast('Введите ед. изм.');return;}
-    if(cur.id){ const m=byN(cur.id); m.b=b;m.d=d;m.f=n;m.u=u;m.o=o; await saveMetric(m); toast('Метрика сохранена'); }
-    else { const id=METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1; METRICS.push({id,b,d,f:n,u,o,builtin:false}); await saveMetric({id,b,d,f:n,u,o,builtin:false}); toast('Метрика добавлена'); }
+    if(!n){toast('Введите название'); return;}
+    if(!u){toast('Введите ед. изм.'); return;}
+    if(cur.id){
+      const m=byN(cur.id); m.b=b; m.d=d; m.f=n; m.u=u; m.o=o;
+      await saveMetricCloud(m); toast('Метрика сохранена');
+    } else {
+      const id = METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1;
+      const m = {id, b, d, f:n, u, o, builtin:false};
+      METRICS.push(m);
+      await saveMetricCloud(m); toast('Метрика добавлена');
+    }
     close(); refreshFilters(); render();
   };
   const del=async()=>{
     if(!cur||!cur.id) return;
     const m=byN(cur.id);
     if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
-    await deleteMetricCloud(cur.id);
-    METRICS=METRICS.filter(x=>x.id!==cur.id);
-    delete DB[cur.id];
-    CUSTOM=CUSTOM.map(c=>({...c,s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==cur.id)})).filter(c=>c.s.length);
+    const id = cur.id;
+    await deleteMetricCloud(id);
+    METRICS = METRICS.filter(x=>x.id!==id);
+    delete DB[id];
+    CUSTOM = CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
+    saveM(); saveDB(); saveC();
     close(); refreshFilters(); render();
   };
-  $('#mok').addEventListener('click',save);
-  $('#mx').addEventListener('click',close);
-  $('#mdel').addEventListener('click',del);
-  dlg.addEventListener('mousedown',e=>{ if(e.target===dlg) close(); });
-  dlg.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
-  $('#view').addEventListener('click',e=>{
+  $('#mok').addEventListener('click', save);
+  $('#mx').addEventListener('click', close);
+  $('#mdel').addEventListener('click', del);
+  dlg.addEventListener('mousedown', e=>{ if(e.target===dlg) close(); });
+  dlg.addEventListener('keydown', e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
+
+  $('#view').addEventListener('click', e=>{
     if(e.target.id==='addMetric'){ e.preventDefault(); open(null); return; }
-    const ed=e.target.closest&&e.target.closest('button.editM');
-    if(ed){ e.preventDefault(); if(ed.dataset.del){ const id=+ed.dataset.del; const m=byN(id); if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return; deleteMetricCloud(id).then(()=>{ METRICS=METRICS.filter(x=>x.id!==id); delete DB[id]; CUSTOM=CUSTOM.map(c=>({...c,s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length); refreshFilters(); render(); }); } else open(+ed.dataset.edit); }
+    const ed = e.target.closest && e.target.closest('button.editM');
+    if(ed){
+      e.preventDefault();
+      if(ed.dataset.del){
+        const id=+ed.dataset.del, m=byN(id);
+        if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
+        deleteMetricCloud(id).then(()=>{
+          METRICS = METRICS.filter(x=>x.id!==id);
+          delete DB[id];
+          CUSTOM = CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
+          saveM(); saveDB(); saveC();
+          refreshFilters(); render();
+        });
+      } else open(+ed.dataset.edit);
+    }
   });
 })();
 
 /* ============================================================
    INIT
    ============================================================ */
-async function init(){
-  // фильтры
-  const uniq=a=>[...new Set(a)];
-  const opt=(a,all)=>`<option value="">${all}</option>`+a.map(v=>`<option>${esc(v)}</option>`).join('');
-  $('#fb').innerHTML=opt([],'Все блоки'); $('#fd').innerHTML=opt([],'Все департаменты'); $('#fo').innerHTML=opt([],'Все ответственные');
+function init(){
+  // базовые фильтры (пустые)
+  const opt0 = a => `<option value="">${a}</option>`;
+  $('#fb').innerHTML = opt0('Все блоки');
+  $('#fd').innerHTML = opt0('Все департаменты');
+  $('#fo').innerHTML = opt0('Все ответственные');
 
-  $('#wk').oninput=e=>{ UI.end=+e.target.value; render(); };
-  $('#prev').onclick=()=>{ UI.end=Math.max(1,UI.end-1); render(); };
-  $('#next').onclick=()=>{ UI.end=Math.min(WEEKS,UI.end+1); render(); };
-  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ UI.tab=b.dataset.tab; render(); });
-  $('#fb').onchange=e=>{ UI.block=e.target.value; render(); };
-  $('#fd').onchange=e=>{ UI.dept=e.target.value; render(); };
-  $('#fo').onchange=e=>{ UI.owner=e.target.value; render(); };
-  $('#fq').oninput=e=>{ UI.q=e.target.value; render(); };
+  $('#wk').oninput = e => { UI.end = +e.target.value; render(); };
+  $('#prev').onclick = () => { UI.end = Math.max(1, UI.end-1); render(); };
+  $('#next').onclick = () => { UI.end = Math.min(WEEKS, UI.end+1); render(); };
+  document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => { UI.tab = b.dataset.tab; render(); });
+  $('#fb').onchange = e => { UI.block = e.target.value; render(); };
+  $('#fd').onchange = e => { UI.dept  = e.target.value; render(); };
+  $('#fo').onchange = e => { UI.owner = e.target.value; render(); };
+  $('#fq').oninput  = e => { UI.q     = e.target.value; render(); };
 
-  $('#exp').onclick=()=>{ const b=new Blob([JSON.stringify({data:DB,charts:CUSTOM,metrics:METRICS},null,1)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='infocenter_2027.json'; a.click(); };
-  $('#imp').onchange=e=>{
-    const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=async()=>{
-      try{
-        const o=JSON.parse(r.result);
-        // метрики
-        if(Array.isArray(o.metrics)){ METRICS=o.metrics; await sb.from('metrics').upsert(METRICS); }
-        // значения
-        if(o.data){ for(const [mid,wks] of Object.entries(o.data)){ for(const [w,v] of Object.entries(wks)){ await saveValue(+mid,+w,v); } } }
-        // графики
-        if(Array.isArray(o.charts)){ CUSTOM=o.charts; for(const c of CUSTOM) await saveCustomChart(c); }
+  $('#exp').onclick = () => {
+    const b = new Blob([JSON.stringify({data:DB, charts:CUSTOM, metrics:METRICS}, null, 1)], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(b); a.download = 'infocenter_2027.json'; a.click();
+  };
+  $('#imp').onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = async () => {
+      try {
+        const o = JSON.parse(r.result);
+        if (Array.isArray(o.metrics)) { METRICS = o.metrics; saveM(); if(SB_OK) await sb.from('metrics').upsert(METRICS); }
+        if (o.data) {
+          for (const [mid, wks] of Object.entries(o.data)) {
+            if (!DB[mid]) DB[mid] = {};
+            for (const [w, v] of Object.entries(wks)) {
+              DB[mid][w] = v;
+              if (SB_OK) await sb.from('values').upsert({ metric_id:+mid, week:+w, val:v });
+            }
+          }
+          saveDB();
+        }
+        if (Array.isArray(o.charts)) { CUSTOM = o.charts; saveC(); if(SB_OK) for(const c of CUSTOM) await sb.from('charts').upsert(c); }
         refreshFilters(); render(); toast('Импорт выполнен');
-      }catch(err){ toast('Файл не прочитан'); }
+      } catch(err){ toast('Файл не прочитан'); }
     };
-    r.readAsText(f); e.target.value='';
+    r.readAsText(f); e.target.value = '';
   };
 
   // Кнопки вкладки "Свой график"
-  $('#view').addEventListener('click',e=>{
-    const t=e.target;
-    if(t.id==='bsave'){ if(!UI.draft.length){toast('Добавьте метрики');return;} const c={id:'u'+Date.now(),b:'Мои графики',t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '),s:UI.draft}; CUSTOM.push(c); saveCustomChart(c); UI.draft=[];UI.title='';UI.tab='charts'; toast('График сохранён'); render(); return; }
-    if(t.id==='bclr'){ UI.draft=[]; UI.title=''; render(); return; }
-    if(t.id==='bdel' && confirm('Удалить все свои графики?')){ Promise.all(CUSTOM.map(c=>sb.from('charts').delete().eq('id',c.id))).then(()=>{ CUSTOM=[]; render(); }); }
+  $('#view').addEventListener('click', e=>{
+    const t = e.target;
+    if(t.id === 'bsave'){
+      if(!UI.draft.length){ toast('Добавьте метрики'); return; }
+      const c = {id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim() || UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft};
+      CUSTOM.push(c); saveCustomChart(c);
+      UI.draft=[]; UI.title=''; UI.tab='charts'; toast('График сохранён'); render(); return;
+    }
+    if(t.id === 'bclr'){ UI.draft=[]; UI.title=''; render(); return; }
+    if(t.id === 'bdel' && confirm('Удалить все свои графики?')){
+      const ids = CUSTOM.map(c=>c.id);
+      CUSTOM = []; saveC();
+      if (SB_OK) Promise.all(ids.map(id=>sb.from('charts').delete().eq('id', id))).then(()=>render());
+      else render();
+    }
   });
-  $('#view').addEventListener('input',e=>{ if(e.target.id==='bt') UI.title=e.target.value; });
-  $('#view').addEventListener('change',e=>{
+  $('#view').addEventListener('input', e=>{ if(e.target.id === 'bt') UI.title = e.target.value; });
+  $('#view').addEventListener('change', e=>{
     const t=e.target;
-    if(t.dataset.add){ const n=+t.dataset.add; if(t.checked){ if(UI.draft.length>=4){toast('Не больше 4 метрик');t.checked=false;return;} const u=byN(n).u, units=uniq(UI.draft.map(x=>byN(x.n).u)); if(!units.includes(u)&&units.length>=2){toast('Не больше 2 ед. изм.');t.checked=false;return;} UI.draft.push({n,t:UI.draft.length?'line':'bar',a:(!UI.draft.length||byN(UI.draft[0].n).u===u)?0:1}); } else UI.draft=UI.draft.filter(x=>x.n!==n); render(); return; }
-    if(t.dataset.ty){ UI.draft[+t.dataset.ty].t=t.value; render(); return; }
-    if(t.dataset.ax){ UI.draft[+t.dataset.ax].a=+t.value; render(); return; }
+    if(t.dataset.add){
+      const n=+t.dataset.add;
+      if(t.checked){
+        if(UI.draft.length>=4){ toast('Не больше 4 метрик'); t.checked=false; return; }
+        const u=byN(n).u, units=[...new Set(UI.draft.map(x=>byN(x.n).u))];
+        if(!units.includes(u) && units.length>=2){ toast('Не больше 2 ед. изм.'); t.checked=false; return; }
+        UI.draft.push({n, t:UI.draft.length?'line':'bar', a:(!UI.draft.length||byN(UI.draft[0].n).u===u)?0:1});
+      } else UI.draft = UI.draft.filter(x=>x.n!==n);
+      render(); return;
+    }
+    if(t.dataset.ty){ UI.draft[+t.dataset.ty].t = t.value; render(); return; }
+    if(t.dataset.ax){ UI.draft[+t.dataset.ax].a = +t.value; render(); return; }
   });
 
-  await loadAll();
-if(SB_CONFIGURED) subscribeRealtime();
-else {
-  $('#conn').textContent = 'локально (Supabase не настроен)';
-  $('#conn').style.color = '#AC0B3D';
+  // 1) Сразу рисуем локально — метрики уже есть
+  refreshFilters();
+  render();
+  updateConnBadge();
+
+  // 2) Потом в фоне — синхронизация с облаком
+  if (SB_OK){
+    loadFromCloud().then(()=>{ refreshFilters(); render(); });
+    subscribeRealtime();
+  }
 }
 init();
 </script>

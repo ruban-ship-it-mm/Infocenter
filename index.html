@@ -326,13 +326,13 @@ function renderCharts(){
 function renderInput(){
   const ws=win(), q=UI.q.toLowerCase();
   const list=MS.filter(m=>(!UI.block||m.b===UI.block)&&(!UI.dept||m.d===UI.dept)&&(!UI.owner||m.o===UI.owner)&&(!q||m.f.toLowerCase().includes(q)));
-  let h=`<p class="hint">Нажмите на кнопку недели, введите число. Пустая кнопка «+» означает «нет данных».</p>
+  let h=`<p class="hint">Кликните в ячейку, введите число и нажмите Enter (или Tab). Пустая ячейка означает «нет данных».</p>
   <div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}</tr></thead><tbody>`;
   let lb='';
   list.forEach(m=>{
     if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
     h+=`<tr><td class="m">${esc(m.f)}<div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>`+
-      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><button class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}">${v==null?'+':fmt(v)}</button></td>`; }).join('')+'</tr>';
+      ws.map(w=>{ const v=get(m.n,w); return `<td class="c ${w===UI.end?'cur':''}"><input class="cb ${v==null?'empty':''}" data-n="${m.n}" data-w="${w}" value="${v==null?'':String(v)}" placeholder="+"></td>`; }).join('')+'</tr>';
   });
   $('#view').innerHTML=h+'</tbody></table></div>';
 }
@@ -390,6 +390,11 @@ function init(){
       setV(n,w,v); render(); return;
     }
     const t=e.target;
+        if(t.dataset.n && t.dataset.w){
+      const v=parse(t.value);
+      if(Number.isNaN(v)){ toast('Введите число'); render(); return; }
+      setV(+t.dataset.n,+t.dataset.w,v); render(); return;
+    }
     if(t.id==='bsave'){
       if(!UI.draft.length){ toast('Добавьте метрики'); return; }
       CUSTOM.push({id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft});

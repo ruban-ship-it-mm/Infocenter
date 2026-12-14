@@ -65,12 +65,6 @@ svg{width:100%;height:auto;display:block}
   <input type="range" id="wk" min="1" max="52">
   <button id="next">›</button>
   <span id="wkl"></span>
-  <select id="span">
-    <option value="8">8 нед.</option>
-    <option value="13" selected>13 нед.</option>
-    <option value="26">26 нед.</option>
-    <option value="52">52 нед.</option>
-  </select>
   <select id="fb"></select>
   <select id="fd"></select>
   <select id="fo"></select>
@@ -243,7 +237,7 @@ const dm = d => pad(d.getDate())+'.'+pad(d.getMonth()+1);
 const wStart = w => new Date(YEAR,0,1+(w-1)*7);
 const wEnd = w => { const e=new Date(YEAR,0,7+(w-1)*7); return e>new Date(YEAR,11,31)?new Date(YEAR,11,31):e; };
 const wRange = w => dm(wStart(w))+'–'+dm(wEnd(w));
-function win(){ const s=Math.max(1,UI.end-UI.span+1), a=[]; for(let w=s;w<=UI.end;w++) a.push(w); return a; }
+function win(){ const s=Math.max(1,UI.end-9), a=[]; for(let w=s;w<=UI.end;w++) a.push(w); return a; }
 function parse(s){ s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%',''); if(s==='') return null; const n=Number(s); return isFinite(n)?n:NaN; }
 function niceStep(x){ const p=Math.pow(10,Math.floor(Math.log10(x))), f=x/p; return (f<=1?1:f<=2?2:f<=5?5:10)*p; }
 function scale(S,weeks){
@@ -340,7 +334,7 @@ function renderBuild(){
 }
 function render(){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
-  $('#wk').value=UI.end; $('#span').value=UI.span;
+ $('#wk').value=UI.end;
   const filled=MS.filter(m=>get(m.n,UI.end)!=null).length;
   $('#wkl').innerHTML=`Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из 115`;
   ({charts:renderCharts,input:renderInput,build:renderBuild})[UI.tab]();

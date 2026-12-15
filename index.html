@@ -62,8 +62,6 @@ svg{width:100%;height:auto;display:block}
 .ml label:hover{background:#f8fbfb}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 #sync{position:fixed;top:70px;right:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11px;color:#777;z-index:6;display:none}
-
-/* ---------- Слайдшоу ---------- */
 .slide{display:flex;flex-direction:column;height:calc(100vh - 170px)}
 .slide-head{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px;gap:16px}
 .slide-head h2{margin:0;font-size:22px;color:var(--pri);flex:1}
@@ -78,7 +76,6 @@ svg{width:100%;height:auto;display:block}
 .slide-body .ax{font-size:13px}
 .slide-body .leg{margin-top:10px;font-size:13px}
 .slide-hint{font-size:12px;color:#999;margin-top:4px}
-
 .modal{position:fixed;inset:0;background:rgba(20,30,30,.45);display:none;align-items:center;justify-content:center;z-index:99}
 .modal.on{display:flex}
 .modal .bx{background:#fff;border-radius:14px;padding:22px;width:420px;max-width:92vw;max-height:92vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.28);animation:pop .16s ease-out}
@@ -155,10 +152,9 @@ svg{width:100%;height:auto;display:block}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* КОНФИГ */
+/* КОНФИГ — впишите свои URL/ключ или оставьте заглушки (локальный режим) */
 const SUPABASE_URL  = 'https://YOUR-PROJECT.supabase.co';
 const SUPABASE_ANON = 'YOUR-ANON-KEY';
-
 const SB_OK = (() => {
   try {
     if (!window.supabase) return false;
@@ -170,7 +166,7 @@ const SB_OK = (() => {
 let sb = null;
 if (SB_OK){ try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {realtime:{params:{eventsPerSecond:10}}}); } catch(e){ sb=null; } }
 
-/* БАЗОВЫЕ МЕТРИКИ: 115 из Excel + 9 для графиков PPTX */
+/* МЕТРИКИ: 115 базовых + 11 (M_EXTRA) + 21 (M_EXTRA2) = 147 */
 const M_BASE = [
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ","млн. р","Контролер"],
 ["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ","млн. р","Контролер"],
@@ -297,23 +293,56 @@ const M_EXTRA = [
 ["Безопасность","Отдел персонала","Нарушения ОТ: Ношение СИЗов","шт","Специалист по охране труда и экологии"],
 ["Безопасность","Отдел персонала","Нарушения ОТ: Пожарная безопасность","шт","Специалист по охране труда и экологии"],
 ["Безопасность","Отдел персонала","Нарушения ОТ: Охрана труда","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","% выполнения КД по охране труда","%","Специалист по охране труда и экологии"]
+["Безопасность","Отдел персонала","% выполнения КД по охране труда","%","Специалист по охране труда и экологии"],
+["Производство","Производственный департамент","Общее кол-во отпечатанных листов 2025","л","Директор по производству ПОФ"],
+["Производство","Производственный департамент","ПОГ 2025 выработка накопление","м пог","Директор по производству ПОГ"]
 ];
-const ALL_M_BASE = M_BASE.concat(M_EXTRA);
+const M_EXTRA2 = [
+["Производство","Производственный департамент","Норма приладки ПОГ","мин","Директор по производству ПОГ"],
+["Производство","Производственный департамент","Норма скорости 1 ПОГ","м/час","Директор по производству ПОГ"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Паллеты на внутреннем складе","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Вместимость внутреннего склада","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","% заполнения внутреннего склада","%","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Отгружено паллет заказчику ПОФ","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Отгружено паллет заказчику ПОГ","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Машин на отгрузку ПОФ","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Машин на отгрузку ПОГ","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Норма отгрузки ПОФ","шт","Руководитель отдела поддержки клиентов"],
+["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Норма отгрузки ПОГ","шт","Руководитель отдела поддержки клиентов"],
+["Планирование производства","Руководитель ДПиПП","Норма объема ПОФ","млн л","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","Норма объема ПОГ","млн м","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Печать: Офсет","млн л","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Печать: Флексо (Fix)","млн л","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Печать: Ротогравюра (R)","млн л","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Вырубка: Dc","млн листов","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Фольга: Hf","млн листов","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Склейка: G","млн шт","Руководитель ДПиПП"],
+["Планирование производства","Руководитель ДПиПП","План Склейка: W-Tf","млн шт","Руководитель ДПиПП"],
+["Закупки","Департамент закупок","Всего заказано сырья ПОФ","т","Сотрудник департамента закупок"]
+];
+const ALL_M_BASE = M_BASE.concat(M_EXTRA).concat(M_EXTRA2);  // 147
 
-/* Состояние */
+/* СОСТОЯНИЕ */
 const YEAR=2027, WEEKS=52;
 const LS_METRICS='ic27_metrics', LS_DATA='ic27_data', LS_CUSTOM='ic27_custom';
-const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F','#C25B2E','#4B7F52'];
+const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F','#C25B2E','#4B7F52','#9E2B25','#4F8A8B'];
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function jload(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
 function jsave(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 
 let METRICS = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
-{ const c=jload(LS_METRICS,null); if(Array.isArray(c)&&c.length) METRICS=c; }
-let DB=jload(LS_DATA,{}); if(!DB||typeof DB!=='object') DB={};
-let CUSTOM=jload(LS_CUSTOM,[]); if(!Array.isArray(CUSTOM)) CUSTOM=[];
+{
+  const saved = jload(LS_METRICS, null);
+  if(Array.isArray(saved) && saved.length){
+    const byId = new Map(saved.map(m=>[m.id, m]));
+    METRICS = METRICS.map(m => byId.get(m.id) || m);
+    saved.forEach(m => { if(!METRICS.some(x=>x.id===m.id)) METRICS.push(m); });
+    METRICS.sort((a,b)=>a.id-b.id);
+  }
+}
+let DB = jload(LS_DATA, {}); if(!DB||typeof DB!=='object') DB={};
+let CUSTOM = jload(LS_CUSTOM, []); if(!Array.isArray(CUSTOM)) CUSTOM=[];
 
 const byN=id=>METRICS.find(m=>m.id===id);
 const saveM=()=>jsave(LS_METRICS,METRICS);
@@ -322,7 +351,6 @@ const saveDB=()=>jsave(LS_DATA,DB);
 
 let UI={tab:'input', end:1, block:'', dept:'', owner:'', q:'', draft:[], title:''};
 let SLIDE={idx:0, list:[]};
-{ const n=new Date(); if(n.getFullYear()===YEAR) UI.end=Math.min(WEEKS,Math.max(1,Math.floor((n-new Date(YEAR,0,1))/864e5/7)+1)); }
 
 const get=(n,w)=>(DB[n]&&DB[n][w]!=null)?DB[n][w]:null;
 const fmt=v=>v==null?'':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:Math.abs(v)>=100?0:2});
@@ -335,81 +363,281 @@ const wRange=w=>dm(wStart(w))+'–'+dm(wEnd(w));
 function win(){const s=Math.max(1,Math.min(UI.end-7,WEEKS-7));const a=[];for(let w=s;w<=s+7;w++)a.push(w);return a;}
 function parse(s){s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%','');if(s==='')return null;const n=Number(s);return isFinite(n)?n:NaN;}
 
-/* CHARTS */
+/* CHARTS — 34 графика */
 const CHARTS = [
-  {b:"Развитие", t:"Выручка ПОФ с накоплением", s:[[56,"bar",0],[116,"line",0],[58,"line",0],[117,"line",0]]},
-  {b:"Развитие", t:"Выручка ПОГ с накоплением", s:[[57,"bar",0],[118,"line",0],[59,"line",0],[119,"line",0]]},
+  {b:"Развитие", t:"Выручка ПОФ с накоплением", s:[[64,"bar",0],[116,"line",0],[56,"line",0],[117,"line",0]]},
+  {b:"Развитие", t:"Выручка ПОФ. Выпуск с накоплением 2025-26", s:[[125,"bar",0],[114,"bar",0],[117,"line",1],[64,"line",1]]},
+  {b:"Развитие", t:"Выручка ПОГ с накоплением", s:[[65,"bar",0],[118,"line",0],[57,"line",0],[119,"line",0]]},
+  {b:"Развитие", t:"Выручка ПОГ. Выпуск с накоплением 2025-26", s:[[126,"bar",0],[115,"bar",0],[119,"line",1],[65,"line",1]]},
   {b:"Экономика/Затраты", t:"Дебиторская задолженность ПОФ", s:[[35,"bar",0],[36,"bar",0],[37,"line",1]]},
-  {b:"Безопасность", t:"Количество нарушений правил охраны труда", s:[[120,"stack",0],[121,"stack",0],[122,"stack",0],[123,"stack",0],[3,"line",0],[124,"line",1]]},
-  {b:"Качество", t:"Забракованное сырье на карантине ПОФ", s:[[5,"bar",0]]},
-  {b:"Качество", t:"Забракованное сырье на карантине ПОГ", s:[[4,"bar",0]]},
+  {b:"Безопасность", t:"Количество нарушений правил охраны труда", s:[[123,"stack",0],[122,"stack",0],[121,"stack",0],[120,"stack",0],[3,"line",0],[124,"line",1]]},
+  {b:"Качество", t:"Забракованное сырьё на карантине ПОФ", s:[[5,"bar",0]]},
+  {b:"Качество", t:"Забракованное сырьё на карантине ПОГ", s:[[4,"bar",0]]},
   {b:"Качество", t:"Количество поступивших жалоб и рекламаций ПОГ", s:[[6,"bar",0]]},
-  {b:"Производство", t:"Кол-во снятых нарядов на производстве ПОФ", s:[[46,"stack",0],[47,"stack",0],[45,"line",0],[100,"line",1],[101,"line",1]]},
+  {b:"Производство", t:"Кол-во снятых нарядов на производстве ПОФ", s:[[47,"stack",0],[48,"stack",0],[46,"line",0],[99,"line",1],[100,"line",1]]},
   {b:"Производство", t:"Простои по департаментам ПОФ", s:[[7,"line",0],[8,"line",0],[9,"line",0]]},
   {b:"Производство", t:"Приладки по департаментам ПОФ", s:[[10,"line",0],[11,"line",0],[12,"line",0]]},
   {b:"Производство", t:"Скорости 1 по департаментам ПОФ", s:[[13,"bar",0],[14,"bar",0],[15,"line",1]]},
-  {b:"Производство", t:"Количество приладок. Средняя тиражность. Департамент Печати", s:[[97,"bar",0],[94,"line",1]]}
+  {b:"Производство", t:"Приладки. Тиражность. Департамент Печати", s:[[94,"bar",0],[91,"line",1]]},
+  {b:"Производство", t:"Загрузка Печать (Mach Utilization)", s:[[49,"bar",0],[66,"line",0],[42,"line",1],[78,"line",1],[79,"line",1],[80,"line",1]]},
+  {b:"Производство", t:"Приладки. Тиражность. Департамент Вырубки", s:[[95,"bar",0],[92,"line",1]]},
+  {b:"Производство", t:"Загрузка Вырубка (Mach Utilization)", s:[[50,"bar",0],[67,"line",0],[43,"line",1],[81,"line",1],[82,"line",1],[83,"line",1]]},
+  {b:"Производство", t:"Приладки. Тиражность. Департамент Склейки", s:[[96,"bar",0],[93,"line",1]]},
+  {b:"Производство", t:"Загрузка Склейка (Mach Utilization)", s:[[51,"bar",0],[68,"line",0],[44,"line",1],[84,"line",1],[85,"line",1],[86,"line",1]]},
+  {b:"ФЦК", t:"Кол-во проведенных обучений. Кол-во обученных сотрудников", s:[[39,"bar",0],[38,"line",1]]},
+  {b:"Производство", t:"Приладки. Тиражность. Ротогравюра", s:[[98,"bar",0],[97,"line",1]]},
+  {b:"Производство", t:"Простои ПОГ (%)", s:[[22,"bar",0]]},
+  {b:"Производство", t:"Загрузка ПОГ (Mach Utilization)", s:[[58,"bar",0],[45,"line",1]]},
+  // === НОВЫЕ (из Презентация (2).pptx) ===
+  {b:"Производство", t:"Приладки ПОГ (мин)", s:[[23,"bar",0],[127,"target",0]]},
+  {b:"Производство", t:"Скорость 1. ПОГ (м/час)", s:[[24,"bar",0],[128,"target",0]]},
+  {b:"Отдел поддержки клиентов", t:"Кол-во паллет на СГП (общее, >60, >90 дней)", s:[[25,"bar",0],[26,"bar",0],[87,"bar",0]]},
+  {b:"Отдел поддержки клиентов", t:"Распределение паллет по складам. Вместимость", s:[[129,"bar",0],[130,"target",0],[131,"line",1]]},
+  {b:"Отдел поддержки клиентов", t:"Отгружено паллет заказчику. Машины на отгрузку", s:[[132,"bar",0],[133,"bar",0],[134,"line",1],[135,"line",1],[136,"target",0],[137,"target",0]]},
+  {b:"Планирование производства", t:"Планируемый объем производства ПОФ (млн л)", s:[[27,"bar",0],[138,"target",0]]},
+  {b:"Планирование производства", t:"План Печать: Офсет / Флексо / Ротогравюра", s:[[140,"bar",0],[141,"bar",0],[142,"bar",0]]},
+  {b:"Планирование производства", t:"План Вырубка / Фольга (млн листов)", s:[[143,"bar",0],[144,"bar",0]]},
+  {b:"Планирование производства", t:"План Склейка: G / W-Tf (млн шт)", s:[[145,"bar",0],[146,"bar",0]]},
+  {b:"Планирование производства", t:"Планируемый объем производства ПОГ (млн м)", s:[[102,"bar",0],[139,"target",0]]},
+  {b:"Закупки", t:"Кол-во заказанного сырья ПОФ (т)", s:[[101,"stack",0],[103,"stack",0],[104,"stack",0],[105,"stack",0],[147,"line",0]]}
 ];
 
-/* Графики */
-function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
-function scale(S,weeks){
-  if(!S.length)return null;
-  const vals=[];let hasBar=false;
-  S.forEach(s=>{if(s.t==='bar'||s.t==='stack')hasBar=true;});
-  S.forEach(s=>{if(s.t==='stack')return;weeks.forEach(w=>{const v=get(s.n,w);if(v!=null)vals.push(v);});});
-  const stackS=S.filter(s=>s.t==='stack');
-  if(stackS.length)weeks.forEach(w=>{let tot=0,any=false;stackS.forEach(s=>{const v=get(s.n,w);if(v!=null){tot+=v;any=true;}});if(any)vals.push(tot);});
-  if(!vals.length)return null;
-  let lo=Math.min(...vals),hi=Math.max(...vals);
-  if(hasBar||(lo>0&&lo<hi*0.5))lo=Math.min(0,lo);
-  if(hi===lo)hi=lo+1;
-  const st=niceStep((hi-lo)*1.05/4);
-  return {lo:Math.floor(lo/st)*st,hi:Math.ceil(hi*1.05/st)*st,st};
-}
-function chartSVG(S,weeks,W=680,H=320){
-  S=S.filter(s=>byN(s.n));
-  if(!S.length)return '<p class="hint">Нет метрик</p>';
-  const L=60,R=60,T=18,B=32,pw=W-L-R,ph=H-T-B,n=weeks.length,bw=pw/n;
-  const sc=[0,1].map(a=>scale(S.filter(s=>s.a===a),weeks));
-  const bs=sc[0]||sc[1];
-  if(!bs)return '<p class="hint">Нет данных за период</p>';
-  const Y=(a,v)=>{const s=sc[a]||bs;return T+ph-(v-s.lo)/(s.hi-s.lo)*ph;};
-  const col=s=>PAL[S.indexOf(s)%PAL.length];
-  let g=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-  for(let v=bs.lo;v<=bs.hi+bs.st/2;v+=bs.st){const y=Y(sc[0]?0:1,v);g+=`<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="#edf1f1"/><text class="ax" x="${L-6}" y="${y+3}" text-anchor="end">${short(+v.toFixed(6))}</text>`;}
-  if(sc[0]&&sc[1])for(let v=sc[1].lo;v<=sc[1].hi+sc[1].st/2;v+=sc[1].st)g+=`<text class="ax" x="${L+pw+6}" y="${Y(1,v)+3}">${short(+v.toFixed(6))}</text>`;
-  const units=[0,1].map(a=>[...new Set(S.filter(s=>s.a===a).map(s=>byN(s.n).u))].join(', '));
-  g+=`<text class="ax" x="4" y="12">${esc(sc[0]?units[0]:units[1])}</text>`;
-  if(sc[0]&&sc[1])g+=`<text class="ax" x="${W-4}" y="12" text-anchor="end">${esc(units[1])}</text>`;
-  const step=n>26?4:n>13?2:1;
-  weeks.forEach((w,i)=>{if(w%step===0||i===n-1)g+=`<text class="ax" x="${(L+bw*(i+0.5)).toFixed(1)}" y="${H-10}" text-anchor="middle">${w}</text>`;});
-  const stackS=S.filter(s=>s.t==='stack'),barS=S.filter(s=>s.t==='bar'),lineS=S.filter(s=>s.t!=='bar'&&s.t!=='stack');
-  if(stackS.length)weeks.forEach((w,i)=>{let cum=0;stackS.forEach(s=>{const v=get(s.n,w);if(v==null)return;const base=cum;cum+=v;const y0=Y(s.a,base),y1=Y(s.a,base+v),x=L+bw*i+bw*0.18,width=bw*0.64;g+=`<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;if(Math.abs(y0-y1)>14)g+=`<text x="${(x+width/2).toFixed(1)}" y="${((y0+y1)/2+3).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${short(v)}</text>`;});});
-  if(barS.length){const each=bw*0.7/barS.length;barS.forEach((s,k)=>{weeks.forEach((w,i)=>{const v=get(s.n,w);if(v==null)return;const lo=(sc[s.a]||bs).lo,y0=Y(s.a,Math.max(0,lo)),y1=Y(s.a,v),x=L+bw*i+bw*0.15+each*k,width=Math.max(1,each-2);g+=`<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;if(Math.abs(y0-y1)>14)g+=`<text x="${(x+width/2).toFixed(1)}" y="${(Math.min(y0,y1)-3).toFixed(1)}" text-anchor="middle" font-size="10" fill="${col(s)}" font-weight="700">${short(v)}</text>`;});});}
-  lineS.forEach(s=>{let d='',pen=false,dots='';const c=col(s);weeks.forEach((w,i)=>{const v=get(s.n,w);if(v==null){pen=false;return;}const x=L+bw*(i+0.5),y=Y(s.a,v);d+=(pen?' L':' M')+x.toFixed(1)+' '+y.toFixed(1);pen=true;dots+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></circle>`;});g+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"${s.t==='target'?' stroke-dasharray="6 4"':''}/>`+dots;});
-  return g+'</svg>';
-}
-function legend(S){return S.filter(s=>byN(s.n)).map((s,i)=>{const m=byN(s.n);return `<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]};border-radius:2px"></i> ${esc(m.f)} <small>(${esc(m.u)})</small></span>`;}).join('');}
-function kpi(S){const s=S.find(x=>x.t!=='target'&&x.t!=='stack');if(!s)return '';const m=byN(s.n);if(!m)return '';const w=UI.end;let k=w,v=get(s.n,k);while(v==null&&k>1){k--;v=get(s.n,k);}if(v==null)return '<div class="hint">нет данных</div>';let p=null;for(let j=k-1;j>=1;j--){const x=get(s.n,j);if(x!=null){p=x;break;}}let d='';if(p!=null&&p!==0){const c=(v-p)/Math.abs(p)*100;d=`<span class="dl">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</span>`;}return `<div class="kpi"><b>${fmt(v)}</b> <small>${esc(m.u)}</small> ${d}${k!==w?` <small>(нед. ${k})</small>`:''}</div>`;}
-function allCharts(){const norm=S=>S.map(x=>Array.isArray(x)?{n:x[0],t:x[1],a:x[2]}:x);return CHARTS.map((c,i)=>({id:'p'+i,b:c.b,t:c.t,s:norm(c.s),own:false})).concat(CUSTOM.map(c=>Object.assign({own:true},c,{s:norm(c.s)})));}
+/* ДЕМО-данные (недели 1-8), только для пустых метрик */
+const SEED = {
+  // Старые 8 графиков
+  64:[6316,6502,6669,6823,6946,7110,7258,7377],
+  116:[7318.5,7497,7675.5,7854,8032.5,8211,8389.5,8568],
+  56:[183,186,167,154,123,164,148,119],
+  117:[6226,6401,6571,6743,6905,7088,7260,7413],
+  125:[239771183,246189909,251618609,257915011,264715855,270530936,275884892,281291377],
+  114:[258007067,264808860,271911779,278910971,286159860,293273726,300574487,307183731],
+  65:[3121,3156,3181,3259,3305,3348,3427,3467],
+  118:[4658,4771,4885,4998,5112,5226,5339,5453],
+  57:[34.5,35.5,25,40,40,43,55,40],
+  119:[4038,4137,4238,4311,4394,4483,4595,4676],
+  126:[88646000,90346000,92726000,94586000,96586000,99046000,100746000,102746000],
+  115:[72386000,73606000,74656000,76456000,77177000,78407000,79607000,81207000],
+  35:[1781,1902,1957,1961,1831,1838,1828,1813],
+  36:[46.6,78.9,94.8,85.7,70.1,88.2,98.8,103.9],
+  37:[2.62,4.15,4.84,4.37,3.83,4.80,5.40,5.73],
+  123:[47,73,36,19,9,17,48,41],
+  122:[16,9,8,5,5,3,7,16],
+  121:[3,3,2,0,0,5,3,10],
+  120:[1,0,1,0,0,5,2,0],
+  3:[67,85,47,24,14,30,60,67],
+  124:[71,90,96,100,78,83,95,92.5],
+  5:[29.2,34.1,35.2,33.2,33.2,37.8,40.5,42.3],
+  4:[14.3,15.2,15.2,16.6,16.7,16.7,17.5,18.2],
+  // Новые из Презентация (2)
+  23:[106,70,75,80,60,82,80,84],
+  127:[85,85,85,85,85,85,85,85],
+  24:[8700,8900,8950,8900,8550,8700,8400,8230],
+  128:[9200,9200,9200,9200,9200,9200,9200,9200],
+  25:[7587,8040,8336,8636,0,9367,9721,10210],
+  26:[2205,1856,1682,1491,0,1304,1453,1496],
+  87:[1300,1144,1040,996,0,975,971,949],
+  129:[7527,8001,8059,8379,8690,9345,9625,9969],
+  130:[11730,11730,11730,11730,11730,11730,11730,11730],
+  131:[59,63,63,66,68,73,82,85],
+  132:[1523,1902,2140,2046,2027,1868,1834,1976],
+  133:[287,499,528,549,430,281,273,340],
+  134:[53,80,83,65,76,78,89,92],
+  135:[12,18,24,21,18,17,22,15],
+  136:[2500,2500,2500,2500,2500,2500,2500,2500],
+  137:[700,700,700,700,700,700,700,700],
+  27:[36.9,39.0,38.3,35.6,36.1,32.0,29.1,26.1],
+  138:[17,17,17,17,17,17,17,17],
+  140:[35.4,38.3,35.6,36.1,32.0,29.0,26.1,24.8],
+  141:[5.5,7.4,7.2,6.6,5.7,6.2,5.6,5.4],
+  142:[4.2,3.3,3.5,4.1,4.0,3.7,3.8,5.4],
+  143:[46.6,49.3,46.0,47.7,41.4,37.0,34.7,33.0],
+  144:[13.4,14.2,13.2,13.1,11.8,11.0,11.4,10.4],
+  145:[207.7,243.3,234.0,229.1,208.2,220.0,209.6,201.0],
+  146:[25.5,23.8,23.0,21.9,19.8,18.7,17.5,15.6],
+  102:[4.0,4.5,3.3,3.5,4.2,4.0,3.8,3.8],
+  139:[13.8,13.8,13.8,13.8,13.8,13.8,13.8,13.8],
+  101:[3353,5408,5252,5051,4672,5554,5836,5450],
+  103:[3942,3942,3467,3399,3012,2226,2040,1885],
+  104:[1350,1350,1981,1645,1790,1657,2105,2470],
+  105:[643,685,765,1095,768,777,874,880],
+  147:[9288,11385,11465,11190,10242,10214,10855,10685]
+};
 
-/* ---------- СЛАЙДШОУ ГРАФИКОВ ---------- */
+function seedDemoData(){
+  let added = 0;
+  Object.entries(SEED).forEach(([id, vals]) => {
+    const mid = +id;
+    if(!DB[mid] || Object.keys(DB[mid]).length === 0){
+      DB[mid] = {};
+      vals.forEach((v, i) => { DB[mid][i+1] = v; });
+      added++;
+    }
+  });
+  if(added) saveDB();
+}
+
+function findDefaultWeek(){
+  let best = 1, bestCount = 0;
+  for(let w = 1; w <= WEEKS; w++){
+    let c = 0;
+    Object.values(DB).forEach(m => { if(m && m[w] != null) c++; });
+    if(c > bestCount){ bestCount = c; best = w; }
+  }
+  return best;
+}
+
+/* ГРАФИКИ (SVG) */
+function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
+
+function scale(S, weeks){
+  if(!S.length) return null;
+  const vals=[]; let hasBar=false;
+  S.forEach(s=>{ if(s.t==='bar'||s.t==='stack') hasBar=true; });
+  S.forEach(s=>{ if(s.t==='stack') return; weeks.forEach(w=>{ const v=get(s.n,w); if(v!=null) vals.push(v); }); });
+  const stackS=S.filter(s=>s.t==='stack');
+  if(stackS.length) weeks.forEach(w=>{
+    let tot=0, any=false;
+    stackS.forEach(s=>{ const v=get(s.n,w); if(v!=null){ tot+=v; any=true; } });
+    if(any) vals.push(tot);
+  });
+  if(!vals.length) return null;
+  let lo=Math.min(...vals), hi=Math.max(...vals);
+  if(hasBar || (lo>0 && lo<hi*0.5)) lo=Math.min(0, lo);
+  if(hi===lo) hi=lo+1;
+  const st=niceStep((hi-lo)*1.05/4);
+  return {lo:Math.floor(lo/st)*st, hi:Math.ceil(hi*1.05/st)*st, st};
+}
+
+function chartSVG(S, weeks, W, H){
+  W = W || 680; H = H || 320;
+  S = S.filter(s=>byN(s.n));
+  if(!S.length) return '<p class="hint">Нет метрик</p>';
+  const L=60, R=60, T=20, B=34, pw=W-L-R, ph=H-T-B, n=weeks.length, bw=pw/n;
+  const sc=[0,1].map(a=>scale(S.filter(s=>s.a===a), weeks));
+  const bs=sc[0]||sc[1];
+  if(!bs) return '<p class="hint">Нет данных за период. Заполните значения во вкладке «Ввод данных».</p>';
+  const Y=(a,v)=>{ const s=sc[a]||bs; return T+ph-(v-s.lo)/(s.hi-s.lo)*ph; };
+  const col=s=>PAL[S.indexOf(s)%PAL.length];
+
+  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+
+  for(let v=bs.lo; v<=bs.hi+bs.st/2; v+=bs.st){
+    const y = Y(sc[0]?0:1, v);
+    g += `<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="#edf1f1"/>`
+      +  `<text class="ax" x="${L-6}" y="${y+3}" text-anchor="end">${short(+v.toFixed(6))}</text>`;
+  }
+  if(sc[0] && sc[1]){
+    for(let v=sc[1].lo; v<=sc[1].hi+sc[1].st/2; v+=sc[1].st){
+      g += `<text class="ax" x="${L+pw+6}" y="${Y(1,v)+3}">${short(+v.toFixed(6))}</text>`;
+    }
+  }
+  const units=[0,1].map(a=>[...new Set(S.filter(s=>s.a===a).map(s=>byN(s.n).u))].join(', '));
+  g += `<text class="ax" x="4" y="12">${esc(sc[0]?units[0]:units[1])}</text>`;
+  if(sc[0] && sc[1]) g += `<text class="ax" x="${W-4}" y="12" text-anchor="end">${esc(units[1])}</text>`;
+
+  const step = n>26?4 : n>13?2 : 1;
+  weeks.forEach((w,i)=>{
+    if(w%step===0 || i===n-1)
+      g += `<text class="ax" x="${(L+bw*(i+0.5)).toFixed(1)}" y="${H-10}" text-anchor="middle">${w}</text>`;
+  });
+
+  const stackS=S.filter(s=>s.t==='stack');
+  const barS=S.filter(s=>s.t==='bar');
+  const lineS=S.filter(s=>s.t!=='bar' && s.t!=='stack');
+
+  if(stackS.length){
+    weeks.forEach((w,i)=>{
+      let cum = 0;
+      stackS.forEach(s=>{
+        const v = get(s.n,w); if(v==null) return;
+        const base = cum; cum += v;
+        const y0 = Y(s.a, base), y1 = Y(s.a, base+v);
+        const x = L + bw*i + bw*0.18;
+        const width = bw*0.64;
+        g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
+        if(Math.abs(y0-y1) > 14){
+          g += `<text x="${(x+width/2).toFixed(1)}" y="${((y0+y1)/2+3).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${short(v)}</text>`;
+        }
+      });
+    });
+  }
+
+  if(barS.length){
+    const each = bw*0.7 / barS.length;
+    barS.forEach((s,k)=>{
+      weeks.forEach((w,i)=>{
+        const v = get(s.n,w); if(v==null) return;
+        const lo = (sc[s.a]||bs).lo;
+        const y0 = Y(s.a, Math.max(0, lo));
+        const y1 = Y(s.a, v);
+        const x = L + bw*i + bw*0.15 + each*k;
+        const width = Math.max(1, each-2);
+        g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
+        if(Math.abs(y0-y1) > 14){
+          g += `<text x="${(x+width/2).toFixed(1)}" y="${(Math.min(y0,y1)-3).toFixed(1)}" text-anchor="middle" font-size="10" fill="${col(s)}" font-weight="700">${short(v)}</text>`;
+        }
+      });
+    });
+  }
+
+  lineS.forEach(s=>{
+    let d='', pen=false, dots='';
+    const c = col(s);
+    weeks.forEach((w,i)=>{
+      const v = get(s.n,w); if(v==null){ pen=false; return; }
+      const x = L + bw*(i+0.5), y = Y(s.a, v);
+      d += (pen ? ' L' : ' M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      pen = true;
+      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></circle>`;
+    });
+    g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"${s.t==='target'?' stroke-dasharray="6 4"':''}/>` + dots;
+  });
+
+  return g + '</svg>';
+}
+
+function legend(S){
+  return S.filter(s=>byN(s.n)).map((s,i)=>{
+    const m = byN(s.n);
+    return `<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]};border-radius:2px"></i> ${esc(m.f)} <small>(${esc(m.u)})</small></span>`;
+  }).join('');
+}
+
+function kpi(S){
+  const s = S.find(x=>x.t!=='target' && x.t!=='stack'); if(!s) return '';
+  const m = byN(s.n); if(!m) return '';
+  const w = UI.end; let k=w, v=get(s.n,k);
+  while(v==null && k>1){ k--; v=get(s.n,k); }
+  if(v==null) return '<div class="hint">нет данных</div>';
+  let p=null;
+  for(let j=k-1; j>=1; j--){ const x=get(s.n,j); if(x!=null){ p=x; break; } }
+  let d='';
+  if(p!=null && p!==0){ const c=(v-p)/Math.abs(p)*100; d=`<span class="dl">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</span>`; }
+  return `<div class="kpi"><b>${fmt(v)}</b> <small>${esc(m.u)}</small> ${d}${k!==w?` <small>(нед. ${k})</small>`:''}</div>`;
+}
+
+function allCharts(){
+  const norm=S=>S.map(x=>Array.isArray(x)?{n:x[0],t:x[1],a:x[2]}:x);
+  return CHARTS.map((c,i)=>({id:'p'+i, b:c.b, t:c.t, s:norm(c.s), own:false}))
+    .concat(CUSTOM.map(c=>Object.assign({own:true}, c, {s:norm(c.s)})));
+}
+
+/* РЕНДЕР */
 function renderCharts(){
-  const ws=win();
-  const q=UI.q.toLowerCase();
-  let list=allCharts().filter(c=>(!UI.block||c.b===UI.block)&&(!q||c.t.toLowerCase().includes(q)));
-  // фильтруем битые графики (все серии удалены)
-  list=list.filter(c=>c.s.some(s=>byN(s.n)));
-  SLIDE.list=list;
+  const ws = win(), q = UI.q.toLowerCase();
+  let list = allCharts().filter(c=>
+    (!UI.block || c.b===UI.block) && (!q || c.t.toLowerCase().includes(q))
+  );
+  list = list.filter(c=>c.s.some(s=>byN(s.n)));
+  SLIDE.list = list;
   if(!list.length){
-    $('#view').innerHTML='<p class="hint">Нет графиков. Добавьте метрики во вкладке «Ввод данных» или создайте свой во вкладке «Свой график».</p>';
+    $('#view').innerHTML = '<p class="hint">Нет графиков.</p>';
     return;
   }
-  if(SLIDE.idx>=list.length)SLIDE.idx=0;
-  if(SLIDE.idx<0)SLIDE.idx=list.length-1;
-  const c=list[SLIDE.idx];
-  $('#view').innerHTML=`
+  if(SLIDE.idx >= list.length) SLIDE.idx = 0;
+  if(SLIDE.idx < 0) SLIDE.idx = list.length-1;
+  const c = list[SLIDE.idx];
+  $('#view').innerHTML = `
     <div class="slide">
       <div class="slide-head">
         <h2>${esc(c.t)}</h2>
@@ -424,37 +652,56 @@ function renderCharts(){
         ${kpi(c.s)}
         ${chartSVG(c.s, ws, 1200, 560)}
         <div class="leg">${legend(c.s)}</div>
-        <div class="slide-hint">Стрелки ← → на клавиатуре тоже переключают графики</div>
+        <div class="slide-hint">Стрелки ← → на клавиатуре тоже переключают</div>
       </div>
     </div>`;
   const $prev=$('#prevChart'), $next=$('#nextChart');
-  if($prev) $prev.onclick=()=>{SLIDE.idx=(SLIDE.idx-1+list.length)%list.length;renderCharts();};
-  if($next) $next.onclick=()=>{SLIDE.idx=(SLIDE.idx+1)%list.length;renderCharts();};
+  if($prev) $prev.onclick=()=>{ SLIDE.idx=(SLIDE.idx-1+list.length)%list.length; renderCharts(); };
+  if($next) $next.onclick=()=>{ SLIDE.idx=(SLIDE.idx+1)%list.length; renderCharts(); };
 }
 
-/* ---------- ВВОД ДАННЫХ ---------- */
 function renderInput(){
   const ws=win(), q=UI.q.toLowerCase();
   const oldTw=document.querySelector('.tw');
   const prevScroll=oldTw?{top:oldTw.scrollTop,left:oldTw.scrollLeft}:{top:0,left:0};
-  const list=METRICS.filter(m=>(!UI.block||m.b===UI.block)&&(!UI.dept||m.d===UI.dept)&&(!UI.owner||m.o===UI.owner)&&(!q||m.f.toLowerCase().includes(q)));
-  let h=`<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap"><button id="addMetric" class="pri" type="button">➕ Добавить метрику</button><span class="sub">Всего метрик: <b>${METRICS.length}</b> (показано ${list.length})</span></div>
+  const list = METRICS.filter(m =>
+    (!UI.block||m.b===UI.block) &&
+    (!UI.dept||m.d===UI.dept) &&
+    (!UI.owner||m.o===UI.owner) &&
+    (!q||m.f.toLowerCase().includes(q))
+  );
+  let h = `<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
+    <button id="addMetric" class="pri" type="button">➕ Добавить метрику</button>
+    <span class="sub">Всего метрик: <b>${METRICS.length}</b> (показано ${list.length})</span>
+  </div>
   <p class="hint">Нажмите на кнопку недели — введите число и Enter. Пустая кнопка «+» = нет данных. ✏️ — редактировать, 🗑 — удалить.</p>
-  <div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}</tr></thead><tbody>`;
+  <div class="tw"><table><thead><tr>
+    <th>Метрика</th><th>Ед.</th>
+    ${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}
+  </tr></thead><tbody>`;
   let lb='';
   list.forEach(m=>{
-    if(m.b!==lb&&!UI.block){lb=m.b;h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`;}
-    h+=`<tr><td class="m">${esc(m.f)} <button class="editM" type="button" data-edit="${m.id}" title="Редактировать">✏️</button><button class="editM" type="button" data-del="${m.id}" title="Удалить">🗑</button><div class="sub">${esc(m.d)} · ${esc(m.o)}</div></td><td class="sub">${esc(m.u)}</td>`+
-      ws.map(w=>{const v=get(m.id,w);return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.id}" data-w="${w}">${v==null?'+':short(v)}</button></td>`;}).join('')+'</tr>';
+    if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
+    h += `<tr>
+      <td class="m">${esc(m.f)}
+        <button class="editM" type="button" data-edit="${m.id}" title="Редактировать">✏️</button>
+        <button class="editM" type="button" data-del="${m.id}" title="Удалить">🗑</button>
+        <div class="sub">${esc(m.d)} · ${esc(m.o)}</div>
+      </td>
+      <td class="sub">${esc(m.u)}</td>` +
+      ws.map(w=>{
+        const v=get(m.id,w);
+        return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.id}" data-w="${w}">${v==null?'+':short(v)}</button></td>`;
+      }).join('') + '</tr>';
   });
-  $('#view').innerHTML=h+'</tbody></table></div>';
-  const newTw=document.querySelector('.tw');if(newTw){newTw.scrollTop=prevScroll.top;newTw.scrollLeft=prevScroll.left;}
+  $('#view').innerHTML = h + '</tbody></table></div>';
+  const newTw=document.querySelector('.tw');
+  if(newTw){ newTw.scrollTop=prevScroll.top; newTw.scrollLeft=prevScroll.left; }
 }
 
-/* ---------- СВОЙ ГРАФИК ---------- */
 function renderBuild(){
   const d=UI.draft;
-  $('#view').innerHTML=`<div class="box"><b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b>
+  $('#view').innerHTML = `<div class="box"><b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b>
    <div class="ml">${METRICS.filter(m=>!UI.q||m.f.toLowerCase().includes(UI.q.toLowerCase())).map(m=>`<label><input type="checkbox" data-add="${m.id}" ${d.some(x=>x.n===m.id)?'checked':''}> ${esc(m.f)} <small>(${esc(m.u)})</small></label>`).join('')}</div></div>
    <div class="box"><b>2. Название и вид каждой линии</b>
    <input type="text" id="bt" value="${esc(UI.title)}" placeholder="Название графика" style="width:100%;margin:8px 0">
@@ -465,237 +712,315 @@ function renderBuild(){
 }
 
 function render(){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===UI.tab));
-  $('#wk').value=UI.end;
-  const filled=METRICS.filter(m=>get(m.id,UI.end)!=null).length;
-  $('#wkl').innerHTML=`Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${METRICS.length}`;
-  ({charts:renderCharts,input:renderInput,build:renderBuild})[UI.tab]();
+  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===UI.tab));
+  $('#wk').value = UI.end;
+  const filled = METRICS.filter(m=>get(m.id, UI.end)!=null).length;
+  $('#wkl').innerHTML = `Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${METRICS.length}`;
+  ({charts: renderCharts, input: renderInput, build: renderBuild})[UI.tab]();
 }
-function toast(s){const t=$('#toast');t.textContent=s;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2500);}
-function showSync(on){const el=$('#sync');if(el)el.style.display=on?'block':'none';}
+
+function toast(s){ const t=$('#toast'); t.textContent=s; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2500); }
+function showSync(on){ const el=$('#sync'); if(el) el.style.display = on ? 'block' : 'none'; }
 
 function refreshFilters(){
   const uniq=a=>[...new Set(a)];
   const opt=(a,all)=>`<option value="">${all}</option>`+a.map(v=>`<option>${esc(v)}</option>`).join('');
-  const keep=(el,k,v)=>{el.innerHTML=v;const cur=UI[k];el.value=[...el.options].some(o=>o.value===cur)?cur:'';};
+  const keep=(el,k,v)=>{ el.innerHTML=v; const cur=UI[k]; el.value=[...el.options].some(o=>o.value===cur)?cur:''; };
   keep($('#fb'),'block',opt(uniq(METRICS.map(m=>m.b)),'Все блоки'));
   keep($('#fd'),'dept',opt(uniq(METRICS.map(m=>m.d)),'Все департаменты'));
   keep($('#fo'),'owner',opt(uniq(METRICS.map(m=>m.o)),'Все ответственные'));
 }
+
 function updateConnBadge(){
-  const el=$('#conn');if(!el)return;
-  if(!SB_OK){el.textContent='локально (Supabase не настроен)';el.style.color='#FFE7A3';}
-  else{el.textContent='онлайн';el.style.color='#C8F0D8';}
+  const el=$('#conn'); if(!el) return;
+  if(!SB_OK){ el.textContent='локально (Supabase не настроен)'; el.style.color='#FFE7A3'; }
+  else{ el.textContent='онлайн'; el.style.color='#C8F0D8'; }
 }
 
-/* ---------- СОХРАНЕНИЕ ---------- */
-async function saveValue(metricId,week,val){
-  if(!DB[metricId])DB[metricId]={};
-  if(val==null)delete DB[metricId][week];else DB[metricId][week]=val;
-  saveDB();render();
-  if(!SB_OK)return;
+/* СОХРАНЕНИЕ */
+async function saveValue(metricId, week, val){
+  if(!DB[metricId]) DB[metricId]={};
+  if(val==null) delete DB[metricId][week]; else DB[metricId][week]=val;
+  saveDB(); render();
+  if(!SB_OK) return;
   showSync(true);
-  try{
-    if(val==null){const {error}=await sb.from('values').delete().eq('metric_id',metricId).eq('week',week);if(error)throw error;}
-    else{const {error}=await sb.from('values').upsert({metric_id:metricId,week,val,updated_at:new Date().toISOString()});if(error)throw error;}
-  }catch(err){console.error(err);toast('Не сохранилось в облако: '+(err.message||err));}
-  finally{showSync(false);}
-}
-async function saveMetricCloud(m){saveM();if(!SB_OK)return;showSync(true);try{const {error}=await sb.from('metrics').upsert(m);if(error)throw error;}catch(err){console.error(err);toast('Ошибка метрики: '+err.message);}finally{showSync(false);}}
-async function deleteMetricCloud(id){if(!SB_OK)return;showSync(true);try{await sb.from('metrics').delete().eq('id',id);await sb.from('values').delete().eq('metric_id',id);}catch(err){console.error(err);}finally{showSync(false);}}
-async function saveCustomChart(c){saveC();if(!SB_OK)return;showSync(true);try{const {error}=await sb.from('charts').upsert(c);if(error)throw error;}catch(err){console.error(err);toast('Ошибка графика: '+err.message);}finally{showSync(false);}}
-
-/* ---------- ЗАГРУЗКА ИЗ ОБЛАКА (с дозаливкой недостающих метрик) ---------- */
-async function loadFromCloud(){
-  if(!SB_OK)return;
-  showSync(true);
-  try{
-    let {data:met,error:e1}=await sb.from('metrics').select('*');
-    if(e1)throw e1;
-
-    if(!met||!met.length){
-      const rows=ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
-      const {error:eInit}=await sb.from('metrics').upsert(rows);
-      if(eInit)throw eInit;
-      METRICS=rows;
+  try {
+    if(val==null){
+      const {error} = await sb.from('values').delete().eq('metric_id',metricId).eq('week',week);
+      if(error) throw error;
     } else {
-      METRICS=met.sort((a,b)=>a.id-b.id);
-      // дозаливаем недостающие из ALL_M_BASE (116-124 и любые другие)
-      const have=new Set(METRICS.map(m=>m.id));
-      const need=[];
+      const {error} = await sb.from('values').upsert({metric_id:metricId, week, val, updated_at:new Date().toISOString()});
+      if(error) throw error;
+    }
+  } catch(err){ console.error(err); toast('Не сохранилось в облако: '+(err.message||err)); }
+  finally { showSync(false); }
+}
+async function saveMetricCloud(m){ saveM(); if(!SB_OK) return; showSync(true); try { const {error}=await sb.from('metrics').upsert(m); if(error) throw error; } catch(err){ console.error(err); toast('Ошибка метрики: '+err.message); } finally { showSync(false); } }
+async function deleteMetricCloud(id){ if(!SB_OK) return; showSync(true); try { await sb.from('metrics').delete().eq('id',id); await sb.from('values').delete().eq('metric_id',id); } catch(err){ console.error(err); } finally { showSync(false); } }
+async function saveCustomChart(c){ saveC(); if(!SB_OK) return; showSync(true); try { const {error}=await sb.from('charts').upsert(c); if(error) throw error; } catch(err){ console.error(err); toast('Ошибка графика: '+err.message); } finally { showSync(false); } }
+
+/* CLOUD LOAD */
+async function loadFromCloud(){
+  if(!SB_OK) return;
+  showSync(true);
+  try {
+    let {data: met, error: e1} = await sb.from('metrics').select('*');
+    if(e1) throw e1;
+    if(!met || !met.length){
+      const rows = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
+      const {error: eInit} = await sb.from('metrics').upsert(rows);
+      if(eInit) throw eInit;
+      METRICS = rows;
+    } else {
+      METRICS = met.sort((a,b)=>a.id-b.id);
+      const have = new Set(METRICS.map(m=>m.id));
+      const need = [];
       ALL_M_BASE.forEach((m,i)=>{
-        const id=i+1;
+        const id = i+1;
         if(!have.has(id)) need.push({id,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true});
       });
       if(need.length){
-        const {error:eAdd}=await sb.from('metrics').upsert(need);
-        if(eAdd)throw eAdd;
-        METRICS=METRICS.concat(need).sort((a,b)=>a.id-b.id);
+        const {error: eAdd} = await sb.from('metrics').upsert(need);
+        if(eAdd) throw eAdd;
+        METRICS = METRICS.concat(need).sort((a,b)=>a.id-b.id);
       }
     }
     saveM();
 
-    const {data:vals,error:e2}=await sb.from('values').select('metric_id,week,val');
-    if(e2)throw e2;
-    DB={};
-    (vals||[]).forEach(r=>{if(!DB[r.metric_id])DB[r.metric_id]={};DB[r.metric_id][r.week]=r.val;});
+    const {data: vals, error: e2} = await sb.from('values').select('metric_id,week,val');
+    if(e2) throw e2;
+    DB = {};
+    (vals||[]).forEach(r=>{ if(!DB[r.metric_id]) DB[r.metric_id]={}; DB[r.metric_id][r.week]=r.val; });
     saveDB();
 
-    const {data:ch,error:e3}=await sb.from('charts').select('*');
-    if(e3)throw e3;
-    CUSTOM=(ch||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
+    const {data: ch, error: e3} = await sb.from('charts').select('*');
+    if(e3) throw e3;
+    CUSTOM = (ch||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
     saveC();
 
     updateConnBadge();
-  }catch(err){
-    console.error('loadFromCloud failed:',err);
+  } catch(err){
+    console.error('loadFromCloud failed:', err);
     $('#conn').textContent='локально (ошибка облака)';
     $('#conn').style.color='#FFE7A3';
     toast('Облако недоступно: '+(err.message||err)+'. Работаем локально.');
-  }finally{showSync(false);}
+  } finally { showSync(false); }
 }
 
-/* ---------- REALTIME ---------- */
 function subscribeRealtime(){
-  if(!SB_OK)return;
+  if(!SB_OK) return;
   sb.channel('ic27-changes')
     .on('postgres_changes',{event:'*',schema:'public',table:'values'},payload=>{
-      const r=payload.new||payload.old;if(!r)return;
-      if(!DB[r.metric_id])DB[r.metric_id]={};
-      if(payload.eventType==='DELETE')delete DB[r.metric_id][r.week];else DB[r.metric_id][r.week]=r.val;
+      const r=payload.new||payload.old; if(!r) return;
+      if(!DB[r.metric_id]) DB[r.metric_id]={};
+      if(payload.eventType==='DELETE') delete DB[r.metric_id][r.week]; else DB[r.metric_id][r.week]=r.val;
       saveDB();
-      if(UI.tab==='input'||UI.tab==='charts')render();
+      if(UI.tab==='input'||UI.tab==='charts') render();
     })
     .on('postgres_changes',{event:'*',schema:'public',table:'metrics'},async()=>{
-      const {data}=await sb.from('metrics').select('*');
-      if(data)METRICS=data.sort((a,b)=>a.id-b.id);
-      saveM();refreshFilters();render();
+      const {data} = await sb.from('metrics').select('*');
+      if(data) METRICS = data.sort((a,b)=>a.id-b.id);
+      saveM(); refreshFilters(); render();
     })
     .on('postgres_changes',{event:'*',schema:'public',table:'charts'},async()=>{
-      const {data}=await sb.from('charts').select('*');
-      if(data)CUSTOM=data.map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
+      const {data} = await sb.from('charts').select('*');
+      if(data) CUSTOM = data.map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
       saveC();
-      if(UI.tab==='charts'||UI.tab==='build')render();
+      if(UI.tab==='charts'||UI.tab==='build') render();
     })
     .subscribe();
 }
 
-/* ---------- МОДАЛКА ЗНАЧЕНИЯ ---------- */
+/* МОДАЛКА ЗНАЧЕНИЯ */
 (function(){
-  const dlg=$('#dlg'),inp=()=>$('#di');let cur=null;
-  const close=()=>{dlg.classList.remove('on');cur=null;};
-  const open=(n,w)=>{cur={n,w};const m=byN(n),v=get(n,w);$('#dt').textContent=m?m.f:'—';$('#ds').textContent='Неделя '+w+' ('+wRange(w)+'), '+(m?m.u:'');inp().value=v==null?'':String(v);dlg.classList.add('on');setTimeout(()=>{inp().focus();inp().select();},0);};
-  const save=()=>{if(!cur)return;const v=parse(inp().value);if(Number.isNaN(v)){toast('Введите число');return;}saveValue(cur.n,cur.w,v);close();};
+  const dlg=$('#dlg'), inp=()=>$('#di'); let cur=null;
+  const close=()=>{ dlg.classList.remove('on'); cur=null; };
+  const open=(n,w)=>{
+    cur={n,w}; const m=byN(n), v=get(n,w);
+    $('#dt').textContent=m?m.f:'—';
+    $('#ds').textContent='Неделя '+w+' ('+wRange(w)+'), '+(m?m.u:'');
+    inp().value=v==null?'':String(v);
+    dlg.classList.add('on'); setTimeout(()=>{inp().focus();inp().select();},0);
+  };
+  const save=()=>{
+    if(!cur) return;
+    const v=parse(inp().value);
+    if(Number.isNaN(v)){ toast('Введите число'); return; }
+    saveValue(cur.n,cur.w,v); close();
+  };
   $('#dok').addEventListener('click',save);
   $('#dx').addEventListener('click',close);
-  $('#dc').addEventListener('click',()=>{if(cur){saveValue(cur.n,cur.w,null);close();}});
-  inp().addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save();}if(e.key==='Escape'){e.preventDefault();close();}});
-  dlg.addEventListener('mousedown',e=>{if(e.target===dlg)close();});
-  $('#view').addEventListener('click',e=>{const b=e.target.closest('button.cb');if(b){e.preventDefault();open(+b.dataset.n,+b.dataset.w);}});
+  $('#dc').addEventListener('click',()=>{ if(cur){ saveValue(cur.n,cur.w,null); close(); } });
+  inp().addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
+  dlg.addEventListener('mousedown',e=>{ if(e.target===dlg) close(); });
+  $('#view').addEventListener('click',e=>{
+    const b=e.target.closest('button.cb');
+    if(b){ e.preventDefault(); open(+b.dataset.n, +b.dataset.w); }
+  });
 })();
 
-/* ---------- МОДАЛКА МЕТРИКИ ---------- */
+/* МОДАЛКА МЕТРИКИ */
 (function(){
-  const dlg=$('#mdlg');let cur=null;
-  const close=()=>{dlg.classList.remove('on');cur=null;};
-  const open=id=>{const m=id?byN(id):null;cur=m?{id:m.id,builtin:m.builtin}:{id:null,builtin:false};$('#mTitle').textContent=m?'Редактирование метрики':'Новая метрика';$('#mSub').textContent=m?('ID '+m.id):'Будет добавлена в конец';$('#mb').value=m?m.b:'';$('#md').value=m?m.d:'';$('#mn').value=m?m.f:'';$('#mu').value=m?m.u:'';$('#mo').value=m?m.o:'';$('#mdel').style.display=m?'':'none';dlg.classList.add('on');setTimeout(()=>$('#mn').focus(),0);};
+  const dlg=$('#mdlg'); let cur=null;
+  const close=()=>{ dlg.classList.remove('on'); cur=null; };
+  const open=id=>{
+    const m=id?byN(id):null;
+    cur=m?{id:m.id,builtin:m.builtin}:{id:null,builtin:false};
+    $('#mTitle').textContent=m?'Редактирование метрики':'Новая метрика';
+    $('#mSub').textContent=m?('ID '+m.id):'Будет добавлена в конец';
+    $('#mb').value=m?m.b:''; $('#md').value=m?m.d:''; $('#mn').value=m?m.f:'';
+    $('#mu').value=m?m.u:''; $('#mo').value=m?m.o:'';
+    $('#mdel').style.display=m?'':'none';
+    dlg.classList.add('on'); setTimeout(()=>$('#mn').focus(),0);
+  };
   const save=async()=>{
-    const b=$('#mb').value.trim(),d=$('#md').value.trim(),n=$('#mn').value.trim(),u=$('#mu').value.trim(),o=$('#mo').value.trim();
-    if(!n){toast('Введите название');return;}if(!u){toast('Введите ед. изм.');return;}
-    if(cur.id){const m=byN(cur.id);m.b=b;m.d=d;m.f=n;m.u=u;m.o=o;await saveMetricCloud(m);toast('Метрика сохранена');}
-    else{const id=METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1;const m={id,b,d,f:n,u,o,builtin:false};METRICS.push(m);await saveMetricCloud(m);toast('Метрика добавлена');}
-    close();refreshFilters();render();
+    const b=$('#mb').value.trim(), d=$('#md').value.trim(), n=$('#mn').value.trim(), u=$('#mu').value.trim(), o=$('#mo').value.trim();
+    if(!n){ toast('Введите название'); return; }
+    if(!u){ toast('Введите ед. изм.'); return; }
+    if(cur.id){
+      const m=byN(cur.id); m.b=b; m.d=d; m.f=n; m.u=u; m.o=o;
+      await saveMetricCloud(m); toast('Метрика сохранена');
+    } else {
+      const id=METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1;
+      const m={id,b,d,f:n,u,o,builtin:false}; METRICS.push(m);
+      await saveMetricCloud(m); toast('Метрика добавлена');
+    }
+    close(); refreshFilters(); render();
   };
   const del=async()=>{
-    if(!cur||!cur.id)return;const m=byN(cur.id);
-    if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?'))return;
-    const id=cur.id;await deleteMetricCloud(id);
-    METRICS=METRICS.filter(x=>x.id!==id);delete DB[id];
-    CUSTOM=CUSTOM.map(c=>({...c,s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
-    saveM();saveDB();saveC();close();refreshFilters();render();
+    if(!cur||!cur.id) return;
+    const m=byN(cur.id);
+    if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
+    const id=cur.id;
+    await deleteMetricCloud(id);
+    METRICS=METRICS.filter(x=>x.id!==id); delete DB[id];
+    CUSTOM=CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
+    saveM(); saveDB(); saveC();
+    close(); refreshFilters(); render();
   };
   $('#mok').addEventListener('click',save);
   $('#mx').addEventListener('click',close);
   $('#mdel').addEventListener('click',del);
-  dlg.addEventListener('mousedown',e=>{if(e.target===dlg)close();});
-  dlg.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();save();}if(e.key==='Escape'){e.preventDefault();close();}});
+  dlg.addEventListener('mousedown',e=>{ if(e.target===dlg) close(); });
+  dlg.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
   $('#view').addEventListener('click',e=>{
-    if(e.target.id==='addMetric'){e.preventDefault();open(null);return;}
-    const ed=e.target.closest&&e.target.closest('button.editM');
+    if(e.target.id==='addMetric'){ e.preventDefault(); open(null); return; }
+    const ed = e.target.closest && e.target.closest('button.editM');
     if(ed){
       e.preventDefault();
       if(ed.dataset.del){
-        const id=+ed.dataset.del,m=byN(id);
-        if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?'))return;
+        const id=+ed.dataset.del, m=byN(id);
+        if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
         deleteMetricCloud(id).then(()=>{
-          METRICS=METRICS.filter(x=>x.id!==id);delete DB[id];
-          CUSTOM=CUSTOM.map(c=>({...c,s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
-          saveM();saveDB();saveC();refreshFilters();render();
+          METRICS=METRICS.filter(x=>x.id!==id); delete DB[id];
+          CUSTOM=CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
+          saveM(); saveDB(); saveC(); refreshFilters(); render();
         });
-      }else open(+ed.dataset.edit);
+      } else open(+ed.dataset.edit);
     }
   });
 })();
 
-/* ---------- INIT ---------- */
-function init(){
+/* INIT */
+async function init(){
   const opt0=a=>`<option value="">${a}</option>`;
-  $('#fb').innerHTML=opt0('Все блоки');$('#fd').innerHTML=opt0('Все департаменты');$('#fo').innerHTML=opt0('Все ответственные');
+  $('#fb').innerHTML=opt0('Все блоки'); $('#fd').innerHTML=opt0('Все департаменты'); $('#fo').innerHTML=opt0('Все ответственные');
 
-  $('#wk').oninput=e=>{UI.end=+e.target.value;render();};
-  $('#prev').onclick=()=>{UI.end=Math.max(1,UI.end-1);render();};
-  $('#next').onclick=()=>{UI.end=Math.min(WEEKS,UI.end+1);render();};
+  $('#wk').oninput=e=>{ UI.end=+e.target.value; render(); };
+  $('#prev').onclick=()=>{ UI.end=Math.max(1,UI.end-1); render(); };
+  $('#next').onclick=()=>{ UI.end=Math.min(WEEKS,UI.end+1); render(); };
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-    UI.tab=b.dataset.tab;
-    if(UI.tab==='charts')SLIDE.idx=0;
-    render();
+    UI.tab=b.dataset.tab; if(UI.tab==='charts') SLIDE.idx=0; render();
   });
-  $('#fb').onchange=e=>{UI.block=e.target.value;SLIDE.idx=0;render();};
-  $('#fd').onchange=e=>{UI.dept=e.target.value;render();};
-  $('#fo').onchange=e=>{UI.owner=e.target.value;render();};
-  $('#fq').oninput=e=>{UI.q=e.target.value;SLIDE.idx=0;render();};
+  $('#fb').onchange=e=>{ UI.block=e.target.value; SLIDE.idx=0; render(); };
+  $('#fd').onchange=e=>{ UI.dept=e.target.value; render(); };
+  $('#fo').onchange=e=>{ UI.owner=e.target.value; render(); };
+  $('#fq').oninput=e=>{ UI.q=e.target.value; SLIDE.idx=0; render(); };
 
-  $('#exp').onclick=()=>{const b=new Blob([JSON.stringify({data:DB,charts:CUSTOM,metrics:METRICS},null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='infocenter_2027.json';a.click();};
+  $('#exp').onclick=()=>{
+    const b=new Blob([JSON.stringify({data:DB,charts:CUSTOM,metrics:METRICS},null,1)],{type:'application/json'});
+    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='infocenter_2027.json'; a.click();
+  };
   $('#imp').onchange=e=>{
-    const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    const f=e.target.files[0]; if(!f) return; const r=new FileReader();
     r.onload=async()=>{
       try{
         const o=JSON.parse(r.result);
-        if(Array.isArray(o.metrics)){METRICS=o.metrics;saveM();if(SB_OK)await sb.from('metrics').upsert(METRICS);}
-        if(o.data){for(const [mid,wks] of Object.entries(o.data)){if(!DB[mid])DB[mid]={};for(const [w,v] of Object.entries(wks)){DB[mid][w]=v;if(SB_OK)await sb.from('values').upsert({metric_id:+mid,week:+w,val:v});}}saveDB();}
-        if(Array.isArray(o.charts)){CUSTOM=o.charts;saveC();if(SB_OK)for(const c of CUSTOM)await sb.from('charts').upsert(c);}
-        refreshFilters();render();toast('Импорт выполнен');
-      }catch(err){toast('Файл не прочитан');}
+        if(Array.isArray(o.metrics)){ METRICS=o.metrics; saveM(); if(SB_OK) await sb.from('metrics').upsert(METRICS); }
+        if(o.data){
+          for(const [mid,wks] of Object.entries(o.data)){
+            if(!DB[mid]) DB[mid]={};
+            for(const [w,v] of Object.entries(wks)){
+              DB[mid][w]=v;
+              if(SB_OK) await sb.from('values').upsert({metric_id:+mid, week:+w, val:v});
+            }
+          }
+          saveDB();
+        }
+        if(Array.isArray(o.charts)){ CUSTOM=o.charts; saveC(); if(SB_OK) for(const c of CUSTOM) await sb.from('charts').upsert(c); }
+        refreshFilters(); render(); toast('Импорт выполнен');
+      } catch(err){ toast('Файл не прочитан'); }
     };
-    r.readAsText(f);e.target.value='';
+    r.readAsText(f); e.target.value='';
   };
 
   $('#view').addEventListener('click',e=>{
     const t=e.target;
-    if(t.id==='bsave'){if(!UI.draft.length){toast('Добавьте метрики');return;}const c={id:'u'+Date.now(),b:'Мои графики',t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '),s:UI.draft};CUSTOM.push(c);saveCustomChart(c);UI.draft=[];UI.title='';UI.tab='charts';SLIDE.idx=0;toast('График сохранён');render();return;}
-    if(t.id==='bclr'){UI.draft=[];UI.title='';render();return;}
-    if(t.id==='bdel'&&confirm('Удалить все свои графики?')){const ids=CUSTOM.map(c=>c.id);CUSTOM=[];saveC();if(SB_OK)Promise.all(ids.map(id=>sb.from('charts').delete().eq('id',id))).then(()=>render());else render();}
+    if(t.id==='bsave'){
+      if(!UI.draft.length){ toast('Добавьте метрики'); return; }
+      const c={id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft};
+      CUSTOM.push(c); saveCustomChart(c);
+      UI.draft=[]; UI.title=''; UI.tab='charts'; SLIDE.idx=0; toast('График сохранён'); render(); return;
+    }
+    if(t.id==='bclr'){ UI.draft=[]; UI.title=''; render(); return; }
+    if(t.id==='bdel' && confirm('Удалить все свои графики?')){
+      const ids=CUSTOM.map(c=>c.id); CUSTOM=[]; saveC();
+      if(SB_OK) Promise.all(ids.map(id=>sb.from('charts').delete().eq('id',id))).then(()=>render());
+      else render();
+    }
   });
-  $('#view').addEventListener('input',e=>{if(e.target.id==='bt')UI.title=e.target.value;});
+  $('#view').addEventListener('input',e=>{ if(e.target.id==='bt') UI.title=e.target.value; });
   $('#view').addEventListener('change',e=>{
     const t=e.target;
-    if(t.dataset.add){const n=+t.dataset.add;if(t.checked){if(UI.draft.length>=4){toast('Не больше 4 метрик');t.checked=false;return;}const u=byN(n).u,units=[...new Set(UI.draft.map(x=>byN(x.n).u))];if(!units.includes(u)&&units.length>=2){toast('Не больше 2 ед. изм.');t.checked=false;return;}UI.draft.push({n,t:UI.draft.length?'line':'bar',a:(!UI.draft.length||byN(UI.draft[0].n).u===u)?0:1});}else UI.draft=UI.draft.filter(x=>x.n!==n);render();return;}
-    if(t.dataset.ty){UI.draft[+t.dataset.ty].t=t.value;render();return;}
-    if(t.dataset.ax){UI.draft[+t.dataset.ax].a=+t.value;render();return;}
+    if(t.dataset.add){
+      const n=+t.dataset.add;
+      if(t.checked){
+        if(UI.draft.length>=4){ toast('Не больше 4 метрик'); t.checked=false; return; }
+        const u=byN(n).u, units=[...new Set(UI.draft.map(x=>byN(x.n).u))];
+        if(!units.includes(u) && units.length>=2){ toast('Не больше 2 ед. изм.'); t.checked=false; return; }
+        UI.draft.push({n, t:UI.draft.length?'line':'bar', a:(!UI.draft.length||byN(UI.draft[0].n).u===u)?0:1});
+      } else UI.draft = UI.draft.filter(x=>x.n!==n);
+      render(); return;
+    }
+    if(t.dataset.ty){ UI.draft[+t.dataset.ty].t=t.value; render(); return; }
+    if(t.dataset.ax){ UI.draft[+t.dataset.ax].a=+t.value; render(); return; }
   });
 
-  // Клавиатура: ← → для слайдшоу
   document.addEventListener('keydown',e=>{
-    if(UI.tab!=='charts')return;
+    if(UI.tab!=='charts') return;
     const tag=(e.target&&e.target.tagName)||'';
-    if(['INPUT','TEXTAREA','SELECT'].includes(tag))return;
-    if(!SLIDE.list.length)return;
-    if(e.key==='ArrowRight'){e.preventDefault();SLIDE.idx=(SLIDE.idx+1)%SLIDE.list.length;renderCharts();}
-    if(e.key==='ArrowLeft'){e.preventDefault();SLIDE.idx=(SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length;renderCharts();}
+    if(['INPUT','TEXTAREA','SELECT'].includes(tag)) return;
+    if(!SLIDE.list.length) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); SLIDE.idx=(SLIDE.idx+1)%SLIDE.list.length; renderCharts(); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); SLIDE.idx=(SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length; renderCharts(); }
   });
 
-  refreshFilters();render();updateConnBadge();
-  if(SB_OK){loadFromCloud().then(()=>{refreshFilters();render();});subscribeRealtime();}
+  // 1) Сначала локально
+  refreshFilters(); render(); updateConnBadge();
+
+  // 2) Облако
+  if(SB_OK){
+    try { await loadFromCloud(); } catch(e){}
+  }
+
+  // 3) Демо-данные для пустых метрик (не перезатрёт то, что уже есть)
+  seedDemoData();
+
+  // 4) Авто-выбор недели с данными
+  UI.end = findDefaultWeek();
+  refreshFilters(); render();
+
+  if(SB_OK) subscribeRealtime();
 }
 init();
 </script>

@@ -3,129 +3,190 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Инфоцентр генерального директора 2027</title>
+<title>Инфоцентр генерального директора · 2027</title>
 <style>
-:root{--pri:#3E5C59;--green:#2E7D5B;--green-d:#1F5F42;--green-l:#E8F5EE;--acc:#AC0B3D;--bg:#EFF3F3;--line:#dde5e5}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:#404040;font:14px/1.4 'Segoe UI',Arial,sans-serif}
-header{background:var(--acc);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
-header h1{margin:0;font-size:20px}
-.yr{background:#fff;color:var(--acc);font-weight:800;padding:4px 12px;border-radius:6px;font-size:20px}
-.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.bar input[type=range]{flex:1;min-width:220px;accent-color:var(--green)}
-#wkl{color:var(--pri);font-weight:600;min-width:200px}
-button,select,input[type=text],.btn{font:inherit;border:1px solid #cbd5d5;border-radius:6px;background:#fff;padding:6px 10px}
-button,.btn{cursor:pointer;transition:all .15s ease}
-button:hover,.btn:hover{border-color:var(--green)}
-button.pri{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
-button.pri:hover{background:var(--green-d);border-color:var(--green-d)}
-#exp{background:var(--green);color:#fff;border-color:var(--green);font-weight:600}
-#exp:hover{background:var(--green-d)}
-#prev,#next{min-width:32px;font-weight:700;color:var(--green)}
-#prev:hover,#next:hover{background:var(--green-l)}
-.tabs{display:flex;gap:4px}
-.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;font-weight:600;color:#777;padding:6px 12px}
-.tabs button:hover{background:var(--green-l);color:var(--green)}
-.tabs button.on{color:var(--green);border-bottom-color:var(--green);background:transparent}
-main{padding:14px 20px}
-.hint{font-size:12px;color:#777;margin:4px 0 10px}
-.sub{font-size:11px;color:#999}
-.tw{overflow:auto;max-height:calc(100vh - 230px);background:#fff;border:1px solid var(--line);border-radius:8px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+--bg:#F5F5F7;--card:#fff;--ink:#1D1D1F;--ink2:#6E6E73;--ink3:#98989D;
+--sep:rgba(0,0,0,.07);--hair:rgba(0,0,0,.045);
+--green:#2E7D5B;--green-d:#25684A;--acc:#AC0B3D;--pri:#3E5C59;
+--fill:#F2F2F7;--fill2:#E9E9EB;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06);--r:18px;
+}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Inter,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;letter-spacing:-.022em}
+.sub{font-size:12px;color:var(--ink3)}
+.hint{font-size:12.5px;color:var(--ink3);margin:6px 0 14px}
+.topbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.76);backdrop-filter:saturate(180%) blur(22px);-webkit-backdrop-filter:saturate(180%) blur(22px);border-bottom:1px solid var(--sep)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:11px 22px 0}
+.brand h1{font-size:16.5px;font-weight:700}
+.brand .sub{margin-top:1px}
+.yr{background:var(--acc);color:#fff;font-weight:700;font-size:13.5px;padding:5px 13px;border-radius:10px;letter-spacing:.03em}
+.controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:9px 22px 11px}
+.seg{display:inline-flex;background:var(--fill2);border-radius:12px;padding:3px;gap:1px}
+.seg button{border:0;background:transparent;border-radius:9px;padding:6px 13px;font-size:13px;font-weight:600;color:#48484A;transition:background .2s,box-shadow .2s,color .2s;box-shadow:none}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14);color:var(--ink)}
+button{font:inherit;cursor:pointer;border:1px solid rgba(0,0,0,.09);background:#fff;color:var(--ink);border-radius:11px;padding:7px 13px;font-size:13px;font-weight:500;transition:background .16s,box-shadow .16s,transform .07s,border-color .16s}
+button:hover{background:var(--fill)}
+button:active{transform:scale(.975)}
+button.pri{background:var(--green);border-color:transparent;color:#fff;font-weight:600;box-shadow:0 2px 10px rgba(46,125,91,.28)}
+button.pri:hover{background:var(--green-d)}
+button.ghost{background:rgba(255,255,255,.9)}
+.wkctl{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--sep);border-radius:12px;padding:3px 9px 3px 4px}
+.wkctl button{border:0;background:transparent;padding:3px 8px;font-size:17px;font-weight:700;color:var(--green);border-radius:8px;line-height:1}
+.wkctl button:hover{background:rgba(46,125,91,.1)}
+.wkctl .wk-l{font-size:12.5px;font-weight:600;color:var(--ink2);white-space:nowrap;padding:0 4px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:170px;height:4px;border-radius:3px;background:var(--fill2);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3),0 0 0 .5px rgba(0,0,0,.06);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+select,input[type=text]{font:inherit;font-size:13px;border:1px solid rgba(0,0,0,.09);border-radius:11px;background:#fff;padding:7px 10px;color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;max-width:100%}
+select:focus,input[type=text]:focus{border-color:var(--green);box-shadow:0 0 0 3.5px rgba(46,125,91,.14)}
+main{padding:18px 22px 34px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+.page-head h2{font-size:24px;font-weight:700}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.card.empty{padding:34px;text-align:center;color:var(--ink3);font-size:14px}
+.tw{overflow:auto;max-height:calc(100vh - 250px);background:#fff;border-radius:var(--r);box-shadow:var(--shadow)}
 table{border-collapse:separate;border-spacing:0;width:max-content;min-width:100%}
-th{position:sticky;top:0;background:var(--pri);color:#fff;font-size:12px;padding:6px 8px;text-align:left;z-index:2}
-th.wc{text-align:center;min-width:90px}th small{display:block;font-weight:400;opacity:.8}
-th.cur{background:var(--acc)}
-td{border-bottom:1px solid #eef2f2;padding:5px 8px;background:#fff;vertical-align:middle;transition:background .12s}
-tbody tr:hover td{background:#f8fbfb}
-td.m{position:sticky;left:0;z-index:1;min-width:240px;max-width:360px;font-size:13px}
-td.c{text-align:right;width:72px;min-width:0;padding:2px}
-td.c.cur{background:#FBE9EF}
-.grp td{background:#f5f8f8;color:var(--pri);font-weight:700;font-size:12px;text-transform:uppercase}
-button.cb{display:block;margin:0 auto;width:68px;height:28px;padding:0 6px;font-size:12px;font-weight:700;border:1.5px solid var(--green);border-radius:6px;background:var(--green);color:#fff;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 2px rgba(46,125,91,.18);transition:all .15s ease}
-button.cb:hover{background:var(--green-d);border-color:var(--green-d);box-shadow:0 3px 8px rgba(46,125,91,.3);transform:translateY(-1px)}
-button.cb:active{transform:translateY(0);box-shadow:0 1px 2px rgba(46,125,91,.18)}
-button.cb.empty{background:transparent;border:1.5px dashed var(--green);color:var(--green);font-weight:600;box-shadow:none}
-button.cb.empty:hover{background:var(--green-l);border-style:solid;color:var(--green-d)}
-td.c.cur button.cb.empty{border-color:var(--acc);color:var(--acc)}
-td.c.cur button.cb.empty:hover{background:#FBE9EF}
-button.editM{background:none;border:none;padding:2px 4px;cursor:pointer;font-size:13px;opacity:.55;transition:opacity .15s;vertical-align:middle;margin-left:2px}
-button.editM:hover{opacity:1;background:var(--green-l);border-radius:4px}
-.bt{font-size:11px;color:#999;text-transform:uppercase}
-.kpi{margin:4px 0}.kpi b{font-size:20px}.kpi small{color:#777}
-.dl{font-size:12px;font-weight:600;margin-left:4px;color:#777}
-svg{width:100%;height:auto;display:block}
-.ax{font-size:10px;fill:#888}
-.leg{font-size:12px;display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
-.box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.ml{max-height:380px;overflow:auto}
-.ml label{display:flex;gap:6px;padding:4px 0;border-bottom:1px solid #f1f4f4;font-size:13px;cursor:pointer}
-.ml label:hover{background:#f8fbfb}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:8px 14px;border-radius:8px;display:none;z-index:999;box-shadow:0 4px 12px rgba(0,0,0,.2)}
-#sync{position:fixed;top:70px;right:16px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11px;color:#777;z-index:6;display:none}
-.slide{display:flex;flex-direction:column;height:calc(100vh - 170px)}
-.slide-head{display:flex;justify-content:space-between;align-items:center;padding:6px 0 12px;gap:16px}
-.slide-head h2{margin:0;font-size:22px;color:var(--pri);flex:1}
-.slide-nav{display:flex;gap:10px;align-items:center}
-.slide-nav button{width:48px;height:48px;font-size:24px;font-weight:700;border-radius:50%;background:#fff;color:var(--green);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;padding:0;line-height:1}
-.slide-nav button:hover{background:var(--green);color:#fff}
-.counter{font-size:15px;color:#777;min-width:70px;text-align:center;font-weight:600}
-.slide-body{flex:1;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;min-height:0;overflow:hidden}
-.slide-body .kpi{margin:0 0 6px}
-.slide-body .kpi b{font-size:26px}
-.slide-body svg{flex:1;min-height:0;width:100%;height:100%}
-.slide-body .ax{font-size:13px}
-.slide-body .leg{margin-top:10px;font-size:13px}
-.slide-hint{font-size:12px;color:#999;margin-top:4px}
-.modal{position:fixed;inset:0;background:rgba(20,30,30,.45);display:none;align-items:center;justify-content:center;z-index:99}
+th{position:sticky;top:0;background:rgba(252,252,253,.94);backdrop-filter:blur(10px);color:var(--ink2);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:9px 8px;text-align:left;border-bottom:1px solid var(--sep);z-index:3}
+th.wc{text-align:center;min-width:86px}
+th small{display:block;font-weight:500;opacity:.75;text-transform:none;letter-spacing:0;margin-top:1px;font-size:10px}
+th.cur{background:#FDEDF1;color:var(--acc)}
+td{border-bottom:1px solid var(--hair);padding:5px 8px;background:#fff;vertical-align:middle;transition:background .12s}
+tbody tr:hover td{background:#FAFAFC}
+td.m{position:sticky;left:0;z-index:2;min-width:250px;max-width:400px;font-size:13.5px;font-weight:500;background:#fff}
+tbody tr:hover td.m{background:#FAFAFC}
+td.m .sub{font-size:11px;font-weight:400;margin-top:1px}
+td.u{font-size:11.5px;color:var(--ink3);white-space:nowrap}
+td.c{text-align:right;width:80px;padding:3px}
+td.c.cur{background:#FDF2F5}
+.grp td{background:#F7F7F9;color:var(--pri);font-weight:700;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;padding:7px 10px}
+button.cb{display:block;margin:0 auto;width:74px;height:29px;padding:0 6px;font-size:12.5px;font-weight:600;border:1px solid transparent;border-radius:9px;background:var(--fill);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;transition:background .15s,transform .07s;box-shadow:none}
+button.cb:hover{background:#E6E6EC}
+button.cb.empty{background:transparent;border:1.5px dashed rgba(0,0,0,.15);color:#B4B4BB;font-weight:500}
+button.cb.empty:hover{background:rgba(46,125,91,.08);border-color:rgba(46,125,91,.5);color:var(--green)}
+td.c.cur button.cb{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+td.c.cur button.cb.empty{border-color:rgba(172,11,61,.35);color:rgba(172,11,61,.65)}
+button.editM{background:none;border:none;padding:2px 4px;font-size:12px;opacity:.4;transition:opacity .15s,background .15s;border-radius:6px;vertical-align:middle}
+button.editM:hover{opacity:1;background:var(--fill)}
+.slide{display:flex;flex-direction:column;height:calc(100vh - 205px);gap:12px}
+.slide-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.crumb{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:2px}
+.slide-head h2{font-size:25px;font-weight:700}
+.sh-r{display:flex;align-items:center;gap:10px}
+.rnd{width:42px;height:42px;border-radius:50%;padding:0;font-size:19px;font-weight:700;color:var(--green);display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(46,125,91,.35);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.rnd:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.counter{font-size:13px;color:var(--ink3);font-weight:600;min-width:56px;text-align:center}
+.slide-body{flex:1;display:flex;flex-direction:column;background:#fff;border-radius:20px;box-shadow:var(--shadow);padding:20px 24px 16px;min-height:0}
+.canvas{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+svg.chart{width:100%;height:100%;display:block;overflow:visible}
+.ax{font-size:11px;fill:#98989D;font-variant-numeric:tabular-nums}
+.axu{fill:#C0C0C6;font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.empty{padding:40px;text-align:center;color:var(--ink3);font-size:14px}
+.kpis{display:flex;gap:34px;flex-wrap:wrap;padding-bottom:6px}
+.kpi{min-width:120px}
+.kpi .k-l{font-size:11.5px;color:var(--ink2);font-weight:600;display:flex;align-items:center;gap:6px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .k-l i{width:8px;height:8px;border-radius:50%;flex:none}
+.kpi .k-v{font-size:29px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:1px}
+.kpi .k-u{font-size:12px;color:var(--ink3);font-weight:600;margin-left:5px;letter-spacing:0}
+.kpi .k-d{display:flex;align-items:center;gap:8px;margin-top:1px}
+.delta{font-size:11.5px;font-weight:700;padding:1.5px 7px;border-radius:7px}
+.delta.up{color:#1F6B4C;background:rgba(48,209,88,.13)}
+.delta.down{color:#B3261E;background:rgba(255,55,95,.12)}
+.k-w{font-size:11px;color:var(--ink3)}
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.lg{display:inline-flex;align-items:center;gap:7px;background:var(--fill);border-radius:999px;padding:4.5px 11px;font-size:12px;color:#3C3C43;font-weight:500}
+.lg i{width:8px;height:8px;border-radius:50%;flex:none}
+.lg em{font-style:normal;color:var(--ink3);font-size:11px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px}
+.chart-card{padding:16px;display:flex;flex-direction:column;gap:8px}
+.cc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cc-head b{font-size:14px;font-weight:650;letter-spacing:-.01em;line-height:1.25}
+.cc-prev{height:170px}
+.cc-prev svg{width:100%;height:100%}
+.mini{width:28px;height:28px;padding:0;font-size:12px;border-radius:8px;background:var(--fill);border:0}
+.mini:hover{background:#E6E6EC}
+.modal{position:fixed;inset:0;background:rgba(20,25,30,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;z-index:99;padding:16px}
 .modal.on{display:flex}
-.modal .bx{background:#fff;border-radius:14px;padding:22px;width:420px;max-width:92vw;max-height:92vh;overflow-y:auto;box-shadow:0 12px 40px rgba(0,0,0,.28);animation:pop .16s ease-out}
-@keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
-.modal h4{margin:0 0 4px;color:var(--green);font-size:16px}
-.modal .sub2{font-size:12px;color:#888;margin-bottom:14px}
-.modal input[type=text],.modal input[type=number]{width:100%;font-size:14px;padding:8px 10px;border:1.5px solid #cbd5d5;border-radius:8px;font-family:inherit;transition:border-color .15s,box-shadow .15s}
-.modal input:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(46,125,91,.15)}
-.modal label{display:block;font-size:12px;color:#666;margin:8px 0 2px;font-weight:600}
-.modal .r{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
-.modal button{padding:8px 14px;border-radius:8px;border:1.5px solid #d0d8d8;background:#fff;cursor:pointer;font-weight:600;font-size:13px;transition:all .15s}
-.modal button:hover{border-color:var(--green);background:#f5f9f7}
-.modal button.ok{background:var(--green);color:#fff;border-color:var(--green)}
-.modal button.ok:hover{background:var(--green-d);border-color:var(--green-d)}
-.modal button.danger{color:var(--acc);border-color:#e5c5cd}
-.modal button.danger:hover{background:#FBE9EF;border-color:var(--acc)}
-#dlg input{font-size:22px;padding:10px 12px;text-align:center;font-weight:700}
+.modal .bx{background:#fff;border-radius:20px;padding:22px;width:420px;max-width:100%;max-height:92vh;overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.3);animation:pop .18s cubic-bezier(.2,.8,.3,1)}
+.modal .bx.wide{width:760px}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h4{font-size:17px;font-weight:700;margin-bottom:2px}
+.modal .sub2{font-size:12px;color:var(--ink3);margin-bottom:14px}
+.modal label{display:block;font-size:11.5px;color:var(--ink2);font-weight:600;margin:10px 0 3px}
+.modal input[type=text],.modal input[type=number],.modal .tin{width:100%;font-size:14px;padding:9px 11px;border:1.5px solid rgba(0,0,0,.1);border-radius:11px}
+.modal .r{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+.modal .r button{padding:8px 15px;font-size:13.5px}
+.modal button.ok{background:var(--green);color:#fff;border-color:transparent;font-weight:600}
+.modal button.ok:hover{background:var(--green-d)}
+.modal button.danger{color:var(--acc);border-color:rgba(172,11,61,.25)}
+.modal button.danger:hover{background:#FDF2F5;border-color:var(--acc)}
+#di{font-size:30px;padding:12px;text-align:center;font-weight:700;letter-spacing:-.02em}
+.ed-prev{background:#FCFCFD;border-radius:14px;height:230px;padding:6px;margin-bottom:12px}
+.ed-prev svg{width:100%;height:100%}
+.ed-rows{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.ed-row{display:flex;align-items:center;gap:9px;background:var(--fill);border-radius:11px;padding:7px 10px}
+.ed-row i{width:9px;height:9px;border-radius:50%;flex:none}
+.ed-row .ed-n{flex:1;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ed-row .ed-n small{color:var(--ink3);font-weight:400}
+.ed-row select{font-size:12px;padding:4px 7px;border-radius:8px}
+.ed-row button.x{border:0;background:transparent;color:var(--ink3);width:26px;height:26px;padding:0;border-radius:8px;font-size:13px}
+.ed-row button.x:hover{background:rgba(172,11,61,.1);color:var(--acc)}
+.ml{max-height:210px;overflow:auto;border:1px solid var(--sep);border-radius:12px;padding:4px 8px}
+.ml label{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--hair);font-size:13px;cursor:pointer;font-weight:400;color:var(--ink);margin:0}
+.ml label:last-child{border-bottom:0}
+.ml label:hover{color:var(--green)}
+.ml label small{color:var(--ink3);margin-left:auto;font-size:11px}
+.ml input[type=checkbox]{accent-color:var(--green);width:15px;height:15px;flex:none}
+#toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:rgba(29,29,31,.94);color:#fff;padding:10px 18px;border-radius:12px;font-size:13px;font-weight:500;display:none;z-index:999;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:.2s}
+#toast.on{display:block;transform:translate(-50%,0)}
+#sync{position:fixed;top:86px;right:18px;background:#fff;border-radius:10px;box-shadow:var(--shadow);padding:6px 11px;font-size:11.5px;color:var(--ink2);z-index:40;display:none}
+@media(max-width:760px){.slide{height:auto}.canvas{height:320px}.kpis{gap:20px}.kpi .k-v{font-size:24px}.controls{gap:7px}.brand h1{font-size:15px}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1>Инфоцентр генерального директора</h1><div style="font-size:12px;opacity:.85">Еженедельные показатели · 52 недели · <span id="conn">—</span></div></div>
-  <div class="yr">2027</div>
-</header>
-<div class="bar">
-  <div class="tabs">
-    <button data-tab="input" type="button">✏️ Ввод данных</button>
-    <button data-tab="charts" type="button">📊 Графики</button>
-    <button data-tab="build" type="button">➕ Свой график</button>
+
+<div class="topbar">
+  <div class="brand">
+    <div>
+      <h1>Инфоцентр генерального директора</h1>
+      <div class="sub">Еженедельные показатели · 52 недели · <span id="conn">—</span></div>
+    </div>
+    <div class="yr">2027</div>
   </div>
-  <button id="prev" type="button">‹</button>
-  <input type="range" id="wk" min="1" max="52">
-  <button id="next" type="button">›</button>
-  <span id="wkl"></span>
-  <select id="fb"></select>
-  <select id="fd"></select>
-  <select id="fo"></select>
-  <input type="text" id="fq" placeholder="Поиск">
-  <button id="exp" type="button">Экспорт JSON</button>
-  <label class="btn">Импорт JSON<input type="file" id="imp" accept=".json" hidden></label>
+  <div class="controls">
+    <div class="seg" id="tabs">
+      <button data-tab="input" type="button">✏️ Ввод данных</button>
+      <button data-tab="charts" type="button">📊 Графики</button>
+      <button data-tab="build" type="button">✨ Мои графики</button>
+    </div>
+    <div class="wkctl">
+      <button id="prev" type="button">‹</button>
+      <input type="range" id="wk" min="1" max="52" value="1">
+      <button id="next" type="button">›</button>
+      <span class="wk-l" id="wkl"></span>
+    </div>
+    <select id="fb"></select>
+    <select id="fd"></select>
+    <select id="fo"></select>
+    <input type="text" id="fq" placeholder="Поиск" style="width:150px">
+    <button id="exp" type="button">Экспорт</button>
+    <button type="button" onclick="document.getElementById('imp').click()">Импорт</button>
+    <input type="file" id="imp" accept=".json" hidden>
+  </div>
 </div>
+
 <div id="sync">🔄 синхронизация…</div>
 <main id="view"></main>
 
 <div id="dlg" class="modal" role="dialog" aria-modal="true">
   <div class="bx">
     <h4 id="dt"></h4><div class="sub2" id="ds"></div>
-    <input id="di" inputmode="decimal" autocomplete="off">
+    <input id="di" inputmode="decimal" autocomplete="off" type="text">
     <div class="r">
-      <button id="dc" type="button">Очистить</button>
+      <button id="dc" type="button" class="danger">Очистить</button>
       <button id="dx" type="button">Отмена</button>
       <button class="ok" id="dok" type="button">Сохранить</button>
     </div>
@@ -148,13 +209,28 @@ svg{width:100%;height:auto;display:block}
   </div>
 </div>
 
+<div id="edlg" class="modal" role="dialog" aria-modal="true">
+  <div class="bx wide">
+    <h4 id="edHead">Метрики графика</h4>
+    <div class="sub2">До 10 метрик. Для каждой выберите вид и ось.</div>
+    <input id="edTitle" class="tin" type="text" placeholder="Название графика" autocomplete="off">
+    <div id="edBody"></div>
+    <div class="r">
+      <button id="edReset" type="button">Сбросить</button>
+      <button id="edDel" type="button" class="danger">Удалить график</button>
+      <button id="edCancel" type="button">Отмена</button>
+      <button class="ok" id="edSave" type="button">Сохранить</button>
+    </div>
+  </div>
+</div>
+
 <div id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* КОНФИГ — впишите свои URL/ключ или оставьте заглушки (локальный режим) */
-const SUPABASE_URL  = 'https://qsszbazqsskpbvvtmhzm.supabase.co';
-const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzc3piYXpxc3NrcGJ2dnRtaHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNDkwNTIsImV4cCI6MjExMjgyNTA1Mn0.Cj0FCRpaXQ88VdNhcPoizymAvTVmDu-gxjhU2NelB7U';
+/* ============ КОНФИГ ============ */
+const SUPABASE_URL  = 'https://YOUR-PROJECT.supabase.co';
+const SUPABASE_ANON = 'YOUR-ANON-KEY';
 const SB_OK = (() => {
   try {
     if (!window.supabase) return false;
@@ -164,206 +240,210 @@ const SB_OK = (() => {
   } catch(e){ return false; }
 })();
 let sb = null;
-if (SB_OK){ try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON, {realtime:{params:{eventsPerSecond:10}}}); } catch(e){ sb=null; } }
+if (SB_OK){ try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON); } catch(e){ sb = null; } }
 
-/* МЕТРИКИ: 115 базовых + 11 (M_EXTRA) + 21 (M_EXTRA2) = 147 */
-const M_BASE = [
-["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ","млн. р","Контролер"],
-["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ","млн. р","Контролер"],
-["Безопасность","Отдел персонала","Количество нарушений правил охраны труда : Общее","шт","Специалист по охране труда и экологии"],
-["Качество","Отдел качества","Забракованное сырье на карантине ПОГ","т","Главный инженер-технолог ПОГ"],
-["Качество","Отдел качества","Забракованное сырье на карантине ПОФ","т","Главный инженер-технолог ПОФ"],
-["Качество","Отдел качества","Количество поступивших жалоб и рекламаций ПОГ","шт","Руководитель ОК ПОГ"],
-["Производство","Производственный департамент","Департамент Печати : Простои","% от TMT","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубки : Простои","% от TMT","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Простои","% от TMT","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Печати : Приладки","мин/тираж","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубки : Приладки","мин/тираж","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Приладки","мин/тираж","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Печати : Скорость1","л/час","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубки : Скорость1","л/час","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Скорости","шт/час","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Печати : Shutdown","% от CalTime","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Печати : Shutdown+DT","% от CalTime","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубки : Shutdown","% от CalTime","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубки : Shutdown+DT","% от CalTime","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Shutdown","% от CalTime","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Shutdown+DT","% от CalTime","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Простой ПОГ (Down time)","%","Директор по производству ПОГ"],
-["Производство","Производственный департамент","Приладки ПОГ","мин","Директор по производству ПОГ"],
-["Производство","Производственный департамент","Скорость 1 (фактическая) ПОГ","м/час","Директор по производству ПОГ"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Количество паллет ГП (ПОФ+ПОГ)","пал шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Количество паллет ГП, со сроком хранения более 60 дней (ПОФ + ПОГ)","пал шт","Руководитель отдела поддержки клиентов"],
-["Планирование производства","Руководитель ДПиПП","Планируемый объем производства (загрузка в листах) (Order backlog)","млн л","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Фактический объем запасов сырья ПОФ","т","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Фактический объем запасов сырья ПОФ (внешний склад)","т","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Фактический объем запасов сырья ПОФ (внутренний склад)","т","Руководитель ДПиПП"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Количество актов на несоответствие сырья, материалов и инструментов за прошедшую неделю ПОФ","шт","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Количество актов на несоответствие сырья, материалов и инструментов за прошедшую неделю ПОГ","шт","Сотрудник департамента закупок"],
-["Экономика/Затраты","Отдел продаж","Дебиторская задолженность ПОФ","млн р.","Специалист финансового отдела"],
-["Экономика/Затраты","Отдел продаж","Просроченная дебиторская задолженность (> 10 дней) ПОФ","млн р","Специалист финансового отдела"],
-["Экономика/Затраты","Отдел продаж","% просроченной к общей дебиторской задолженности ПОФ","%","Специалист финансового отдела"],
-["ФЦК","Производственный департамент","Количество проведенных обучений внутренними тренерами","шт","Внутренний тренер"],
-["ФЦК","Производственный департамент","Количество обученных сотрудников","шт","Внутренний тренер"],
-["Техническое обеспечение производства","Служба эксплуатации","Порча оборудования/ имущества. Кол-во инцидентов","шт","Руководитель службы эксплуатации"],
-["Техническое обеспечение производства","Служба эксплуатации","Размер ущерба от порчи имущества в рублях","руб","Руководитель службы эксплуатации"],
-["Производство","Производственный департамент","Департамент Печать : Загрузка( Mach Utilization)","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубка : Загрузка( Mach Utilization)","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Загрузка( Mach Utilization)","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","ПОГ : Загрузка( Mach Utilization)","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Количество снятых нарядов на производстве","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Количество снятых нарядов на производстве: Техсостояние","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Количество снятых нарядов на производстве:Прочее","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Выпуск по департаментам: Печать","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Выпуск по департаментам: Вырубка","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Выпуск по департаментам: Склейка","шт","Директор по производству ПОФ"],
-["Развитие","Отдел продаж","YtD (общее кол-во на дату) ПОФ","млн. р","Контролер"],
-["Развитие","Отдел продаж","% от годового плана ПОФ","%","Контролер"],
-["Развитие","Отдел продаж","YtD (общее кол-во на дату) ПОГ","млн. р","Контролер"],
-["Развитие","Отдел продаж","% от годового плана ПОГ","%","Контролер"],
-["Развитие","Отдел продаж","Цель еженедельная ПОФ","млн. р","Контролер"],
-["Развитие","Отдел продаж","Цель еженедельная ПОГ","млн. р","Контролер"],
-["Производство","Производственный департамент","ПОГ : Выработка","м пог","Директор по производству ПОГ"],
-["Планирование производства","Руководитель ДПиПП","Фактический объем запасов сырья ПОГ","т","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Фактический объем запасов сырья ПОГ (внешний склад)","т","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Фактический объем запасов сырья ПОГ (внутренний склад)","т","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Количество выполненных заданий дизайнерами ДПиПП, шт.","шт","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Процент выполнения заданий дизайнерами ДПиПП в срок до 5 дней.","%","Руководитель ДПиПП"],
-["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ. Накопление","млн. р","Контролер"],
-["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ. Накопление","млн. р","Контролер"],
-["Производство","Производственный департамент","Выпуск по департаментам: Печать План","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Выпуск по департаментам: Вырубка План","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Выпуск по департаментам: Склейка План","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","ПОГ : Загрузка в метрах погонных План","м","Директор по производству ПОГ"],
-["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ. Накопление годовой цели в %","%","Контролер"],
-["Развитие","Отдел продаж","Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ. Накопление годовой цели в %","%","Контролер"],
-["Развитие","Отдел продаж","Картон 2022 г ПОФ","т","Контролер"],
-["Развитие","Отдел продаж","Картон 2023 г ПОФ","т","Контролер"],
-["Развитие","Отдел продаж","Картон 2022-2023 г ПОФ","т","Контролер"],
-["Безопасность","Отдел персонала","Количество нарушений правил охраны труда : заставлены пешеходные переходы","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","Количество нарушений правил охраны труда : работы без нарядов допусков","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","Количество нарушений правил охраны труда : заставлены средства пожаротушения","шт","Специалист по охране труда и экологии"],
-["Производство","Производственный департамент","Департамент Печать : Загрузка(Mach Utilization) ; Runtime of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Печать : Загрузка( Mach Utilization): Make ready time of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Печать : Загрузка( Mach Utilization): Downtime of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубка : Загрузка( Mach Utilization) Runtime of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубка : Загрузка( Mach Utilization) Make ready time of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Вырубка : Загрузка( Mach Utilization) Downtime of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Загрузка( Mach Utilization) Runtime of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Загрузка( Mach Utilization) Make ready time of calendar time","%","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Департамент Склейки : Загрузка( Mach Utilization) Downtime of calendar time","%","Директор по производству ПОФ"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Количество паллет ГП, со сроком хранения более 90 дней (ПОФ + ПОГ)","пал шт","Руководитель отдела поддержки клиентов"],
-["Закупки","Департамент закупок","Сток картона на Каме","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Сток картона на Кнауфе","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","остальные","т","Сотрудник департамента закупок"],
-["Производство","Производственный департамент","Количество приладок : Департамент Печати","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Количество приладок : Департамент Вырубки","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Количество приладок : Департамент Склейки","шт","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Тиражность : Департамент Печати","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Тиражность : Департамент Вырубки","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Тиражность : Департамент Склейки","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","ПОГ : Количество приладок","шт","Директор по производству ПОГ"],
-["Производство","Производственный департамент","ПОГ : Средняя тиражность","м","Директор по производству ПОГ"],
-["Производство","Производственный департамент","Итог время простоев","ч","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Тех.состояние время простоев","ч","Директор по производству ПОФ"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ КАМА","т","Сотрудник департамента закупок"],
-["ДПиПП","Руководитель ДПиПП","Планируемый объем производства ПОГ (загрузка в млн метрах) (Order backlog)","млн м","Руководитель ДПиПП"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов картон ПОФ АРР Китай","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ КНАУФ","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ Прочее (кроме Кнауф, Кама, Китай)","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Китай","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Кама","т","Сотрудник департамента закупок"],
-["Закупки","Департамент закупок","Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Прочее","т","Сотрудник департамента закупок"],
-["ДПиПП","Руководитель ДПиПП","Соответсткие запрошенной дате (наряды)","шт","Руководитель ДПиПП"],
-["ДПиПП","Руководитель ДПиПП","Соответствие запрошенной дате","%","Руководитель ДПиПП"],
-["Производство","Производственный департамент","Флексо выпуск в неделю 2026","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Флексо выпуск накопление на дату 2026","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Офсет накопление 2026","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","Общее кол-во отпечатанных листов 2026","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","ПОГ 2026 выработка накопление","a","Директор по производству ПОГ"]
-];
-const M_EXTRA = [
-["Развитие","Отдел продаж","Цель нарастающим итогом ПОФ","млн. р","Контролер"],
-["Развитие","Отдел продаж","Выручка ПОФ 2025 (накопление)","млн. р","Контролер"],
-["Развитие","Отдел продаж","Цель нарастающим итогом ПОГ","млн. р","Контролер"],
-["Развитие","Отдел продаж","Выручка ПОГ 2025 (накопление)","млн. р","Контролер"],
-["Безопасность","Отдел персонала","Нарушения ОТ: Другое","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","Нарушения ОТ: Ношение СИЗов","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","Нарушения ОТ: Пожарная безопасность","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","Нарушения ОТ: Охрана труда","шт","Специалист по охране труда и экологии"],
-["Безопасность","Отдел персонала","% выполнения КД по охране труда","%","Специалист по охране труда и экологии"],
-["Производство","Производственный департамент","Общее кол-во отпечатанных листов 2025","л","Директор по производству ПОФ"],
-["Производство","Производственный департамент","ПОГ 2025 выработка накопление","м пог","Директор по производству ПОГ"]
-];
-const M_EXTRA2 = [
-["Производство","Производственный департамент","Норма приладки ПОГ","мин","Директор по производству ПОГ"],
-["Производство","Производственный департамент","Норма скорости 1 ПОГ","м/час","Директор по производству ПОГ"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Паллеты на внутреннем складе","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Вместимость внутреннего склада","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","% заполнения внутреннего склада","%","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Отгружено паллет заказчику ПОФ","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Отгружено паллет заказчику ПОГ","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Машин на отгрузку ПОФ","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Машин на отгрузку ПОГ","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Норма отгрузки ПОФ","шт","Руководитель отдела поддержки клиентов"],
-["Отдел поддержки клиентов","Руководитель отдела поддержки клиентов","Норма отгрузки ПОГ","шт","Руководитель отдела поддержки клиентов"],
-["Планирование производства","Руководитель ДПиПП","Норма объема ПОФ","млн л","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","Норма объема ПОГ","млн м","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Печать: Офсет","млн л","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Печать: Флексо (Fix)","млн л","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Печать: Ротогравюра (R)","млн л","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Вырубка: Dc","млн листов","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Фольга: Hf","млн листов","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Склейка: G","млн шт","Руководитель ДПиПП"],
-["Планирование производства","Руководитель ДПиПП","План Склейка: W-Tf","млн шт","Руководитель ДПиПП"],
-["Закупки","Департамент закупок","Всего заказано сырья ПОФ","т","Сотрудник департамента закупок"]
-];
-const ALL_M_BASE = M_BASE.concat(M_EXTRA).concat(M_EXTRA2);  // 147
+/* ============ МЕТРИКИ (блок|департамент|название|ед|ответственный) ============ */
+const RAW_BASE = `Развитие|Отдел продаж|Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ|млн. р|Контролер
+Развитие|Отдел продаж|Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ|млн. р|Контролер
+Безопасность|Отдел персонала|Количество нарушений правил охраны труда : Общее|шт|Специалист по охране труда и экологии
+Качество|Отдел качества|Забракованное сырье на карантине ПОГ|т|Главный инженер-технолог ПОГ
+Качество|Отдел качества|Забракованное сырье на карантине ПОФ|т|Главный инженер-технолог ПОФ
+Качество|Отдел качества|Количество поступивших жалоб и рекламаций ПОГ|шт|Руководитель ОК ПОГ
+Производство|Производственный департамент|Департамент Печати : Простои|% от TMT|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубки : Простои|% от TMT|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Простои|% от TMT|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Печати : Приладки|мин/тираж|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубки : Приладки|мин/тираж|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Приладки|мин/тираж|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Печати : Скорость1|л/час|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубки : Скорость1|л/час|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Скорости|шт/час|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Печати : Shutdown|% от CalTime|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Печати : Shutdown+DT|% от CalTime|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубки : Shutdown|% от CalTime|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубки : Shutdown+DT|% от CalTime|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Shutdown|% от CalTime|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Shutdown+DT|% от CalTime|Директор по производству ПОФ
+Производство|Производственный департамент|Простой ПОГ (Down time)|%|Директор по производству ПОГ
+Производство|Производственный департамент|Приладки ПОГ|мин|Директор по производству ПОГ
+Производство|Производственный департамент|Скорость 1 (фактическая) ПОГ|м/час|Директор по производству ПОГ
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Количество паллет ГП (ПОФ+ПОГ)|пал шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Количество паллет ГП, со сроком хранения более 60 дней (ПОФ + ПОГ)|пал шт|Руководитель отдела поддержки клиентов
+Планирование производства|Руководитель ДПиПП|Планируемый объем производства (загрузка в листах) (Order backlog)|млн л|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Фактический объем запасов сырья ПОФ|т|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Фактический объем запасов сырья ПОФ (внешний склад)|т|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Фактический объем запасов сырья ПОФ (внутренний склад)|т|Руководитель ДПиПП
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Количество актов на несоответствие сырья, материалов и инструментов за прошедшую неделю ПОФ|шт|Сотрудник департамента закупок
+Закупки|Департамент закупок|Количество актов на несоответствие сырья, материалов и инструментов за прошедшую неделю ПОГ|шт|Сотрудник департамента закупок
+Экономика/Затраты|Отдел продаж|Дебиторская задолженность ПОФ|млн р.|Специалист финансового отдела
+Экономика/Затраты|Отдел продаж|Просроченная дебиторская задолженность (> 10 дней) ПОФ|млн р|Специалист финансового отдела
+Экономика/Затраты|Отдел продаж|% просроченной к общей дебиторской задолженности ПОФ|%|Специалист финансового отдела
+ФЦК|Производственный департамент|Количество проведенных обучений внутренними тренерами|шт|Внутренний тренер
+ФЦК|Производственный департамент|Количество обученных сотрудников|шт|Внутренний тренер
+Техническое обеспечение производства|Служба эксплуатации|Порча оборудования/ имущества. Кол-во инцидентов|шт|Руководитель службы эксплуатации
+Техническое обеспечение производства|Служба эксплуатации|Размер ущерба от порчи имущества в рублях|руб|Руководитель службы эксплуатации
+Производство|Производственный департамент|Департамент Печать : Загрузка( Mach Utilization)|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубка : Загрузка( Mach Utilization)|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Загрузка( Mach Utilization)|%|Директор по производству ПОФ
+Производство|Производственный департамент|ПОГ : Загрузка( Mach Utilization)|%|Директор по производству ПОФ
+Производство|Производственный департамент|Количество снятых нарядов на производстве|шт|Директор по производству ПОФ
+Производство|Производственный департамент|Количество снятых нарядов на производстве: Техсостояние|шт|Директор по производству ПОФ
+Производство|Производственный департамент|Количество снятых нарядов на производстве:Прочее|шт|Директор по производству ПОФ
+Производство|Производственный департамент|Выпуск по департаментам: Печать|л|Директор по производству ПОФ
+Производство|Производственный департамент|Выпуск по департаментам: Вырубка|л|Директор по производству ПОФ
+Производство|Производственный департамент|Выпуск по департаментам: Склейка|шт|Директор по производству ПОФ
+Развитие|Отдел продаж|YtD (общее кол-во на дату) ПОФ|млн. р|Контролер
+Развитие|Отдел продаж|% от годового плана ПОФ|%|Контролер
+Развитие|Отдел продаж|YtD (общее кол-во на дату) ПОГ|млн. р|Контролер
+Развитие|Отдел продаж|% от годового плана ПОГ|%|Контролер
+Развитие|Отдел продаж|Цель еженедельная ПОФ|млн. р|Контролер
+Развитие|Отдел продаж|Цель еженедельная ПОГ|млн. р|Контролер
+Производство|Производственный департамент|ПОГ : Выработка|м пог|Директор по производству ПОГ
+Планирование производства|Руководитель ДПиПП|Фактический объем запасов сырья ПОГ|т|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Фактический объем запасов сырья ПОГ (внешний склад)|т|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Фактический объем запасов сырья ПОГ (внутренний склад)|т|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Количество выполненных заданий дизайнерами ДПиПП, шт.|шт|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Процент выполнения заданий дизайнерами ДПиПП в срок до 5 дней.|%|Руководитель ДПиПП
+Развитие|Отдел продаж|Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ. Накопление|млн. р|Контролер
+Развитие|Отдел продаж|Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ. Накопление|млн. р|Контролер
+Производство|Производственный департамент|Выпуск по департаментам: Печать План|л|Директор по производству ПОФ
+Производство|Производственный департамент|Выпуск по департаментам: Вырубка План|л|Директор по производству ПОФ
+Производство|Производственный департамент|Выпуск по департаментам: Склейка План|шт|Директор по производству ПОФ
+Производство|Производственный департамент|ПОГ : Загрузка в метрах погонных План|м|Директор по производству ПОГ
+Развитие|Отдел продаж|Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОФ. Накопление годовой цели в %|%|Контролер
+Развитие|Отдел продаж|Мониторинг выполнения целевых параметров стратегии предприятия: Выручка ПОГ. Накопление годовой цели в %|%|Контролер
+Развитие|Отдел продаж|Картон 2022 г ПОФ|т|Контролер
+Развитие|Отдел продаж|Картон 2023 г ПОФ|т|Контролер
+Развитие|Отдел продаж|Картон 2022-2023 г ПОФ|т|Контролер
+Безопасность|Отдел персонала|Количество нарушений правил охраны труда : заставлены пешеходные переходы|шт|Специалист по охране труда и экологии
+Безопасность|Отдел персонала|Количество нарушений правил охраны труда : работы без нарядов допусков|шт|Специалист по охране труда и экологии
+Безопасность|Отдел персонала|Количество нарушений правил охраны труда : заставлены средства пожаротушения|шт|Специалист по охране труда и экологии
+Производство|Производственный департамент|Департамент Печать : Загрузка(Mach Utilization) ; Runtime of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Печать : Загрузка( Mach Utilization): Make ready time of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Печать : Загрузка( Mach Utilization): Downtime of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубка : Загрузка( Mach Utilization) Runtime of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубка : Загрузка( Mach Utilization) Make ready time of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Вырубка : Загрузка( Mach Utilization) Downtime of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Загрузка( Mach Utilization) Runtime of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Загрузка( Mach Utilization) Make ready time of calendar time|%|Директор по производству ПОФ
+Производство|Производственный департамент|Департамент Склейки : Загрузка( Mach Utilization) Downtime of calendar time|%|Директор по производству ПОФ
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Количество паллет ГП, со сроком хранения более 90 дней (ПОФ + ПОГ)|пал шт|Руководитель отдела поддержки клиентов
+Закупки|Департамент закупок|Сток картона на Каме|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Сток картона на Кнауфе|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|остальные|т|Сотрудник департамента закупок
+Производство|Производственный департамент|Количество приладок : Департамент Печати|шт|Директор по производству ПОФ
+Производство|Производственный департамент|Количество приладок : Департамент Вырубки|шт|Директор по производству ПОФ
+Производство|Производственный департамент|Количество приладок : Департамент Склейки|шт|Директор по производству ПОФ
+Производство|Производственный департамент|Тиражность : Департамент Печати|л|Директор по производству ПОФ
+Производство|Производственный департамент|Тиражность : Департамент Вырубки|л|Директор по производству ПОФ
+Производство|Производственный департамент|Тиражность : Департамент Склейки|л|Директор по производству ПОФ
+Производство|Производственный департамент|ПОГ : Количество приладок|шт|Директор по производству ПОГ
+Производство|Производственный департамент|ПОГ : Средняя тиражность|м|Директор по производству ПОГ
+Производство|Производственный департамент|Итог время простоев|ч|Директор по производству ПОФ
+Производство|Производственный департамент|Тех.состояние время простоев|ч|Директор по производству ПОФ
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ КАМА|т|Сотрудник департамента закупок
+ДПиПП|Руководитель ДПиПП|Планируемый объем производства ПОГ (загрузка в млн метрах) (Order backlog)|млн м|Руководитель ДПиПП
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов картон ПОФ АРР Китай|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ КНАУФ|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОФ Прочее (кроме Кнауф, Кама, Китай)|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Китай|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Кама|т|Сотрудник департамента закупок
+Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Прочее|т|Сотрудник департамента закупок
+ДПиПП|Руководитель ДПиПП|Соответсткие запрошенной дате (наряды)|шт|Руководитель ДПиПП
+ДПиПП|Руководитель ДПиПП|Соответствие запрошенной дате|%|Руководитель ДПиПП
+Производство|Производственный департамент|Флексо выпуск в неделю 2026|л|Директор по производству ПОФ
+Производство|Производственный департамент|Флексо выпуск накопление на дату 2026|л|Директор по производству ПОФ
+Производство|Производственный департамент|Офсет накопление 2026|л|Директор по производству ПОФ
+Производство|Производственный департамент|Общее кол-во отпечатанных листов 2026|л|Директор по производству ПОФ
+Производство|Производственный департамент|ПОГ 2026 выработка накопление|a|Директор по производству ПОГ`;
 
-/* СОСТОЯНИЕ */
-const YEAR=2027, WEEKS=52;
-const LS_METRICS='ic27_metrics', LS_DATA='ic27_data', LS_CUSTOM='ic27_custom';
-const PAL=['#3E5C59','#AC0B3D','#E0A100','#6C8EAD','#8B5E83','#5B9E6F','#C25B2E','#4B7F52','#9E2B25','#4F8A8B'];
-const $=s=>document.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function jload(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
-function jsave(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+const RAW_EXTRA = `Развитие|Отдел продаж|Цель нарастающим итогом ПОФ|млн. р|Контролер
+Развитие|Отдел продаж|Выручка ПОФ 2025 (накопление)|млн. р|Контролер
+Развитие|Отдел продаж|Цель нарастающим итогом ПОГ|млн. р|Контролер
+Развитие|Отдел продаж|Выручка ПОГ 2025 (накопление)|млн. р|Контролер
+Безопасность|Отдел персонала|Нарушения ОТ: Другое|шт|Специалист по охране труда и экологии
+Безопасность|Отдел персонала|Нарушения ОТ: Ношение СИЗов|шт|Специалист по охране труда и экологии
+Безопасность|Отдел персонала|Нарушения ОТ: Пожарная безопасность|шт|Специалист по охране труда и экологии
+Безопасность|Отдел персонала|Нарушения ОТ: Охрана труда|шт|Специалист по охране труда и экологии
+Безопасность|Отдел персонала|% выполнения КД по охране труда|%|Специалист по охране труда и экологии
+Производство|Производственный департамент|Общее кол-во отпечатанных листов 2025|л|Директор по производству ПОФ
+Производство|Производственный департамент|ПОГ 2025 выработка накопление|м пог|Директор по производству ПОГ`;
+
+const RAW_EXTRA2 = `Производство|Производственный департамент|Норма приладки ПОГ|мин|Директор по производству ПОГ
+Производство|Производственный департамент|Норма скорости 1 ПОГ|м/час|Директор по производству ПОГ
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Паллеты на внутреннем складе|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Вместимость внутреннего склада|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|% заполнения внутреннего склада|%|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Отгружено паллет заказчику ПОФ|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Отгружено паллет заказчику ПОГ|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Машин на отгрузку ПОФ|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Машин на отгрузку ПОГ|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Норма отгрузки ПОФ|шт|Руководитель отдела поддержки клиентов
+Отдел поддержки клиентов|Руководитель отдела поддержки клиентов|Норма отгрузки ПОГ|шт|Руководитель отдела поддержки клиентов
+Планирование производства|Руководитель ДПиПП|Норма объема ПОФ|млн л|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|Норма объема ПОГ|млн м|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Печать: Офсет|млн л|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Печать: Флексо (Fix)|млн л|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Печать: Ротогравюра (R)|млн л|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Вырубка: Dc|млн листов|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Фольга: Hf|млн листов|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Склейка: G|млн шт|Руководитель ДПиПП
+Планирование производства|Руководитель ДПиПП|План Склейка: W-Tf|млн шт|Руководитель ДПиПП
+Закупки|Департамент закупок|Всего заказано сырья ПОФ|т|Сотрудник департамента закупок`;
+
+const toRows = s => s.split('\n').map(r=>r.trim()).filter(Boolean).map(r=>r.split('|'));
+const ALL_M_BASE = toRows(RAW_BASE).concat(toRows(RAW_EXTRA)).concat(toRows(RAW_EXTRA2)); // 147
+
+/* ============ СОСТОЯНИЕ ============ */
+const YEAR = 2027, WEEKS = 52, MAX_SERIES = 10;
+const LS = { m:'ic27_metrics', d:'ic27_data', c:'ic27_custom', o:'ic27_overrides' };
+const PAL = ['#0A84FF','#FF375F','#FF9F0A','#30D158','#BF5AF2','#5AC8FA','#FF6482','#5E5CE6','#8E8E93','#A2845E'];
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function jload(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+function jsave(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 
 let METRICS = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
 {
-  const saved = jload(LS_METRICS, null);
+  const saved = jload(LS.m, null);
   if(Array.isArray(saved) && saved.length){
-    const byId = new Map(saved.map(m=>[m.id, m]));
+    const byId = new Map(saved.map(m=>[m.id,m]));
     METRICS = METRICS.map(m => byId.get(m.id) || m);
     saved.forEach(m => { if(!METRICS.some(x=>x.id===m.id)) METRICS.push(m); });
     METRICS.sort((a,b)=>a.id-b.id);
   }
 }
-let DB = jload(LS_DATA, {}); if(!DB||typeof DB!=='object') DB={};
-let CUSTOM = jload(LS_CUSTOM, []); if(!Array.isArray(CUSTOM)) CUSTOM=[];
+let DB = jload(LS.d, {}); if(!DB || typeof DB!=='object') DB = {};
+let CUSTOM = jload(LS.c, []); if(!Array.isArray(CUSTOM)) CUSTOM = [];
+let OVERRIDES = jload(LS.o, {}); if(!OVERRIDES || typeof OVERRIDES!=='object') OVERRIDES = {};
 
-const byN=id=>METRICS.find(m=>m.id===id);
-const saveM=()=>jsave(LS_METRICS,METRICS);
-const saveC=()=>jsave(LS_CUSTOM,CUSTOM);
-const saveDB=()=>jsave(LS_DATA,DB);
+const byN = id => METRICS.find(m => m.id === id);
+const saveM = ()=>jsave(LS.m, METRICS);
+const saveC = ()=>jsave(LS.c, CUSTOM);
+const saveO = ()=>jsave(LS.o, OVERRIDES);
+const saveDB = ()=>jsave(LS.d, DB);
+const parse = s => { s = String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%',''); if(s==='') return null; const n = Number(s); return isFinite(n) ? n : NaN; };
 
-let UI={tab:'input', end:1, block:'', dept:'', owner:'', q:'', draft:[], title:''};
-let SLIDE={idx:0, list:[]};
+let UI = { tab:'input', end:1, block:'', dept:'', owner:'', q:'' };
+let SLIDE = { idx:0, list:[] };
 
-const get=(n,w)=>(DB[n]&&DB[n][w]!=null)?DB[n][w]:null;
-const fmt=v=>v==null?'':Number(v).toLocaleString('ru-RU',{maximumFractionDigits:Math.abs(v)>=100?0:2});
-const short=v=>{const a=Math.abs(v);return a>=1e6?(v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн':a>=1e4?(v/1e3).toLocaleString('ru-RU',{maximumFractionDigits:1})+' тыс':fmt(v);};
-const pad=n=>String(n).padStart(2,'0');
-const dm=d=>pad(d.getDate())+'.'+pad(d.getMonth()+1);
-const wStart=w=>new Date(YEAR,0,1+(w-1)*7);
-const wEnd=w=>{const e=new Date(YEAR,0,7+(w-1)*7);return e>new Date(YEAR,11,31)?new Date(YEAR,11,31):e;};
-const wRange=w=>dm(wStart(w))+'–'+dm(wEnd(w));
-function win(){const s=Math.max(1,Math.min(UI.end-7,WEEKS-7));const a=[];for(let w=s;w<=s+7;w++)a.push(w);return a;}
-function parse(s){s=String(s).replace(/[\s\u00a0]/g,'').replace(',','.').replace('%','');if(s==='')return null;const n=Number(s);return isFinite(n)?n:NaN;}
+/* ============ ФОРМАТ / ДАТЫ ============ */
+const get = (n,w) => (DB[n] && DB[n][w] != null) ? DB[n][w] : null;
+const fmt = v => v==null ? '' : Number(v).toLocaleString('ru-RU',{ maximumFractionDigits: Math.abs(v)>=100?0:(Math.abs(v)>=1?2:3) });
+const short = v => { if(v==null) return ''; const a = Math.abs(v);
+  if(a>=1e6) return (v/1e6).toLocaleString('ru-RU',{maximumFractionDigits:1})+' млн';
+  if(a>=1e4) return (v/1e3).toLocaleString('ru-RU',{maximumFractionDigits:0})+' тыс';
+  return fmt(v); };
+const pad = n => String(n).padStart(2,'0');
+const dm = d => pad(d.getDate())+'.'+pad(d.getMonth()+1);
+const wStart = w => new Date(YEAR,0,1+(w-1)*7);
+const wEnd = w => { const e = new Date(YEAR,0,7+(w-1)*7); return e > new Date(YEAR,11,31) ? new Date(YEAR,11,31) : e; };
+const wRange = w => dm(wStart(w))+'–'+dm(wEnd(w));
+function win(){ const s = Math.max(1, Math.min(UI.end-7, WEEKS-7)); const a=[]; for(let w=s; w<=s+7; w++) a.push(w); return a; }
 
-/* CHARTS — 34 графика */
+/* ============ КОНФИГУРАЦИЯ ГРАФИКОВ ============ */
 const CHARTS = [
   {b:"Развитие", t:"Выручка ПОФ с накоплением", s:[[64,"bar",0],[116,"line",0],[56,"line",0],[117,"line",0]]},
   {b:"Развитие", t:"Выручка ПОФ. Выпуск с накоплением 2025-26", s:[[125,"bar",0],[114,"bar",0],[117,"line",1],[64,"line",1]]},
@@ -388,7 +468,6 @@ const CHARTS = [
   {b:"Производство", t:"Приладки. Тиражность. Ротогравюра", s:[[98,"bar",0],[97,"line",1]]},
   {b:"Производство", t:"Простои ПОГ (%)", s:[[22,"bar",0]]},
   {b:"Производство", t:"Загрузка ПОГ (Mach Utilization)", s:[[58,"bar",0],[45,"line",1]]},
-  // === НОВЫЕ (из Презентация (2).pptx) ===
   {b:"Производство", t:"Приладки ПОГ (мин)", s:[[23,"bar",0],[127,"target",0]]},
   {b:"Производство", t:"Скорость 1. ПОГ (м/час)", s:[[24,"bar",0],[128,"target",0]]},
   {b:"Отдел поддержки клиентов", t:"Кол-во паллет на СГП (общее, >60, >90 дней)", s:[[25,"bar",0],[26,"bar",0],[87,"bar",0]]},
@@ -402,9 +481,8 @@ const CHARTS = [
   {b:"Закупки", t:"Кол-во заказанного сырья ПОФ (т)", s:[[101,"stack",0],[103,"stack",0],[104,"stack",0],[105,"stack",0],[147,"line",0]]}
 ];
 
-/* ДЕМО-данные (недели 1-8), только для пустых метрик */
+/* ============ ДЕМО-ДАННЫЕ ============ */
 const SEED = {
-  // Старые 8 графиков
   64:[6316,6502,6669,6823,6946,7110,7258,7377],
   116:[7318.5,7497,7675.5,7854,8032.5,8211,8389.5,8568],
   56:[183,186,167,154,123,164,148,119],
@@ -428,7 +506,6 @@ const SEED = {
   124:[71,90,96,100,78,83,95,92.5],
   5:[29.2,34.1,35.2,33.2,33.2,37.8,40.5,42.3],
   4:[14.3,15.2,15.2,16.6,16.7,16.7,17.5,18.2],
-  // Новые из Презентация (2)
   23:[106,70,75,80,60,82,80,84],
   127:[85,85,85,85,85,85,85,85],
   24:[8700,8900,8950,8900,8550,8700,8400,8230],
@@ -469,16 +546,15 @@ function seedDemoData(){
     const mid = +id;
     if(!DB[mid] || Object.keys(DB[mid]).length === 0){
       DB[mid] = {};
-      vals.forEach((v, i) => { DB[mid][i+1] = v; });
+      vals.forEach((v,i) => { DB[mid][i+1] = v; });
       added++;
     }
   });
   if(added) saveDB();
 }
-
 function findDefaultWeek(){
   let best = 1, bestCount = 0;
-  for(let w = 1; w <= WEEKS; w++){
+  for(let w=1; w<=WEEKS; w++){
     let c = 0;
     Object.values(DB).forEach(m => { if(m && m[w] != null) c++; });
     if(c > bestCount){ bestCount = c; best = w; }
@@ -486,540 +562,619 @@ function findDefaultWeek(){
   return best;
 }
 
-/* ГРАФИКИ (SVG) */
-function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x))),f=x/p;return (f<=1?1:f<=2?2:f<=5?5:10)*p;}
+/* ============ РЕЕСТР ГРАФИКОВ ============ */
+const prep = arr => (arr||[]).filter(s => s && s.n != null && byN(s.n));
+const norm = arr => arr.map(x => Array.isArray(x) ? {n:x[0], t:x[1], a:x[2]||0} : {n:x.n, t:x.t||'line', a:x.a||0});
+function getCharts(){
+  const presets = CHARTS.map((c,i) => {
+    const id = 'p'+i, edited = !!OVERRIDES[id];
+    return { id, b:c.b, t:c.t, s: edited ? norm(OVERRIDES[id]) : norm(c.s), own:false, edited };
+  });
+  const own = CUSTOM.map(c => ({ id:c.id, b:c.b||'Мои графики', t:c.t, s:norm(c.s), own:true, edited:false }));
+  return presets.concat(own);
+}
 
-function scale(S, weeks){
-  if(!S.length) return null;
-  const vals=[]; let hasBar=false;
-  S.forEach(s=>{ if(s.t==='bar'||s.t==='stack') hasBar=true; });
-  S.forEach(s=>{ if(s.t==='stack') return; weeks.forEach(w=>{ const v=get(s.n,w); if(v!=null) vals.push(v); }); });
-  const stackS=S.filter(s=>s.t==='stack');
-  if(stackS.length) weeks.forEach(w=>{
+/* ============ МАСШТАБ ============ */
+function niceStep(x){
+  const p = Math.pow(10, Math.floor(Math.log10(x))), f = x/p;
+  return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*p;
+}
+function axisScale(series, weeks){
+  const vals = [];
+  series.filter(s=>s.t!=='stack').forEach(s=>{
+    weeks.forEach(w=>{ const v = get(s.n,w); if(v!=null && isFinite(v)) vals.push(v); });
+  });
+  const stacks = series.filter(s=>s.t==='stack');
+  if(stacks.length) weeks.forEach(w=>{
     let tot=0, any=false;
-    stackS.forEach(s=>{ const v=get(s.n,w); if(v!=null){ tot+=v; any=true; } });
+    stacks.forEach(s=>{ const v=get(s.n,w); if(v!=null){ tot+=v; any=true; } });
     if(any) vals.push(tot);
   });
   if(!vals.length) return null;
-  let lo=Math.min(...vals), hi=Math.max(...vals);
-  if(hasBar || (lo>0 && lo<hi*0.5)) lo=Math.min(0, lo);
-  if(hi===lo) hi=lo+1;
-  const st=niceStep((hi-lo)*1.05/4);
-  return {lo:Math.floor(lo/st)*st, hi:Math.ceil(hi*1.05/st)*st, st};
+  let lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  const hasBar = series.some(s=>s.t==='bar'||s.t==='stack');
+  if(hi-lo < 1e-9){ const p = Math.abs(hi)*0.1+1; hi+=p; lo-=p; }
+  if(hasBar && lo > 0) lo = 0;
+  else lo = lo - (hi-lo)*0.12;
+  if(!hasBar && lo < 0 && Math.min.apply(null, vals) >= 0) lo = 0;
+  const st = niceStep((hi-lo)/4);
+  lo = Math.floor(lo/st)*st;
+  hi = Math.ceil((hi + (hi-lo)*0.04)/st)*st;
+  return { lo, hi, st };
 }
 
-function chartSVG(S, weeks, W, H){
-  W = W || 680; H = H || 320;
-  S = S.filter(s=>byN(s.n));
-  if(!S.length) return '<p class="hint">Нет метрик</p>';
-  const L=60, R=60, T=20, B=34, pw=W-L-R, ph=H-T-B, n=weeks.length, bw=pw/n;
-  const sc=[0,1].map(a=>scale(S.filter(s=>s.a===a), weeks));
-  const bs=sc[0]||sc[1];
-  if(!bs) return '<p class="hint">Нет данных за период. Заполните значения во вкладке «Ввод данных».</p>';
-  const Y=(a,v)=>{ const s=sc[a]||bs; return T+ph-(v-s.lo)/(s.hi-s.lo)*ph; };
-  const col=s=>PAL[S.indexOf(s)%PAL.length];
+/* ============ SVG-ГРАФИК ============ */
+function chartSVG(raw, weeks, W, H){
+  W = W||1120; H = H||470;
+  const series = prep(raw);
+  if(!series.length) return '<div class="empty">Метрики не выбраны</div>';
+  const Ls = series.filter(s => +s.a !== 1);
+  const Rs = series.filter(s => +s.a === 1);
+  const scL = axisScale(Ls, weeks), scR = axisScale(Rs, weeks);
+  const base = scL || scR;
+  if(!base) return '<div class="empty">Нет данных за выбранный период</div>';
+  const two = !!(scL && scR);
+  const ML = 66, MR = two ? 64 : 26, MT = 28, MB = 36;
+  const pw = W-ML-MR, ph = H-MT-MB, n = weeks.length, bw = pw/n;
+  const scOf = a => (+a===1 ? (scR||base) : (scL||base));
+  const Y = (a,v) => { const s = scOf(a); return MT + ph - (v-s.lo)/(s.hi-s.lo)*ph; };
+  const X = i => ML + bw*(i+0.5);
+  const colorOf = s => PAL[series.indexOf(s) % PAL.length];
+  const tip = (s,w,v) => esc(byN(s.n).f)+', нед. '+w+': '+fmt(v)+' '+esc(byN(s.n).u);
 
-  let g = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  let g = '<svg class="chart" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">';
 
-  for(let v=bs.lo; v<=bs.hi+bs.st/2; v+=bs.st){
-    const y = Y(sc[0]?0:1, v);
-    g += `<line x1="${L}" x2="${L+pw}" y1="${y}" y2="${y}" stroke="#edf1f1"/>`
-      +  `<text class="ax" x="${L-6}" y="${y+3}" text-anchor="end">${short(+v.toFixed(6))}</text>`;
+  for(let v=base.lo; v<=base.hi+base.st/2; v+=base.st){
+    const y = Y(scL?0:1, v);
+    if(y < MT-1 || y > MT+ph+1) continue;
+    g += '<line x1="'+ML+'" x2="'+(ML+pw)+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#EFEFF4" stroke-width="1"/>';
+    g += '<text class="ax" x="'+(ML-12)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+short(+v.toFixed(6))+'</text>';
   }
-  if(sc[0] && sc[1]){
-    for(let v=sc[1].lo; v<=sc[1].hi+sc[1].st/2; v+=sc[1].st){
-      g += `<text class="ax" x="${L+pw+6}" y="${Y(1,v)+3}">${short(+v.toFixed(6))}</text>`;
+  if(two){
+    for(let v=scR.lo; v<=scR.hi+scR.st/2; v+=scR.st){
+      const y = Y(1,v);
+      if(y < MT-1 || y > MT+ph+1) continue;
+      g += '<text class="ax" x="'+(ML+pw+12)+'" y="'+(y+4).toFixed(1)+'">'+short(+v.toFixed(6))+'</text>';
     }
   }
-  const units=[0,1].map(a=>[...new Set(S.filter(s=>s.a===a).map(s=>byN(s.n).u))].join(', '));
-  g += `<text class="ax" x="4" y="12">${esc(sc[0]?units[0]:units[1])}</text>`;
-  if(sc[0] && sc[1]) g += `<text class="ax" x="${W-4}" y="12" text-anchor="end">${esc(units[1])}</text>`;
 
-  const step = n>26?4 : n>13?2 : 1;
+  const uL = [].concat.apply([], [(scL?Ls:Rs).map(s=>byN(s.n).u)]).filter((v,i,a)=>a.indexOf(v)===i).join(', ');
+  const uR = two ? Rs.map(s=>byN(s.n).u).filter((v,i,a)=>a.indexOf(v)===i).join(', ') : '';
+  if(uL) g += '<text class="ax axu" x="'+ML+'" y="16">'+esc(uL)+'</text>';
+  if(uR) g += '<text class="ax axu" x="'+(ML+pw)+'" y="16" text-anchor="end">'+esc(uR)+'</text>';
+
+  const step = Math.max(1, Math.ceil(n/10));
   weeks.forEach((w,i)=>{
-    if(w%step===0 || i===n-1)
-      g += `<text class="ax" x="${(L+bw*(i+0.5)).toFixed(1)}" y="${H-10}" text-anchor="middle">${w}</text>`;
+    if(i%step===0 || i===n-1)
+      g += '<text class="ax" x="'+X(i).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle">'+w+'</text>';
   });
+  g += '<line x1="'+ML+'" x2="'+(ML+pw)+'" y1="'+(MT+ph)+'" y2="'+(MT+ph)+'" stroke="#E5E5EA" stroke-width="1"/>';
 
-  const stackS=S.filter(s=>s.t==='stack');
-  const barS=S.filter(s=>s.t==='bar');
-  const lineS=S.filter(s=>s.t!=='bar' && s.t!=='stack');
-
-  if(stackS.length){
+  const stacks = series.filter(s=>s.t==='stack');
+  if(stacks.length){
     weeks.forEach((w,i)=>{
-      let cum = 0;
-      stackS.forEach(s=>{
+      const acc = {0:0,1:0};
+      stacks.forEach(s=>{
         const v = get(s.n,w); if(v==null) return;
-        const base = cum; cum += v;
-        const y0 = Y(s.a, base), y1 = Y(s.a, base+v);
-        const x = L + bw*i + bw*0.18;
-        const width = bw*0.64;
-        g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
-        if(Math.abs(y0-y1) > 14){
-          g += `<text x="${(x+width/2).toFixed(1)}" y="${((y0+y1)/2+3).toFixed(1)}" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">${short(v)}</text>`;
-        }
+        const ax = +s.a===1 ? 1 : 0, b0 = acc[ax]; acc[ax] = b0+v;
+        const y0 = Y(ax,b0), y1 = Y(ax,b0+v);
+        const x = ML + bw*i + bw*0.17, wd = bw*0.66;
+        g += '<rect x="'+x.toFixed(1)+'" y="'+Math.min(y0,y1).toFixed(1)+'" width="'+wd.toFixed(1)+'" height="'+Math.max(1,Math.abs(y0-y1)).toFixed(1)+'" rx="3" fill="'+colorOf(s)+'"><title>'+tip(s,w,v)+'</title></rect>';
       });
     });
   }
 
-  if(barS.length){
-    const each = bw*0.7 / barS.length;
-    barS.forEach((s,k)=>{
+  const bars = series.filter(s=>s.t==='bar');
+  if(bars.length){
+    const each = bw*0.66/bars.length;
+    bars.forEach((s,k)=>{
       weeks.forEach((w,i)=>{
         const v = get(s.n,w); if(v==null) return;
-        const lo = (sc[s.a]||bs).lo;
-        const y0 = Y(s.a, Math.max(0, lo));
-        const y1 = Y(s.a, v);
-        const x = L + bw*i + bw*0.15 + each*k;
-        const width = Math.max(1, each-2);
-        g += `<rect x="${x.toFixed(1)}" y="${Math.min(y0,y1).toFixed(1)}" width="${width.toFixed(1)}" height="${Math.abs(y0-y1).toFixed(1)}" fill="${col(s)}"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></rect>`;
-        if(Math.abs(y0-y1) > 14){
-          g += `<text x="${(x+width/2).toFixed(1)}" y="${(Math.min(y0,y1)-3).toFixed(1)}" text-anchor="middle" font-size="10" fill="${col(s)}" font-weight="700">${short(v)}</text>`;
+        const ax = +s.a===1 ? 1 : 0;
+        const y0 = Y(ax, 0), y1 = Y(ax, v);
+        const x = ML + bw*i + bw*0.17 + each*k;
+        const wd = Math.max(1.5, each-2.5);
+        g += '<rect x="'+x.toFixed(1)+'" y="'+Math.min(y0,y1).toFixed(1)+'" width="'+wd.toFixed(1)+'" height="'+Math.max(1,Math.abs(y0-y1)).toFixed(1)+'" rx="'+Math.min(4,wd/2).toFixed(1)+'" fill="'+colorOf(s)+'"><title>'+tip(s,w,v)+'</title></rect>';
+        if(n<=10 && bars.length<=3 && Math.abs(y0-y1)>18){
+          g += '<text x="'+(x+wd/2).toFixed(1)+'" y="'+(Math.min(y0,y1)-6).toFixed(1)+'" text-anchor="middle" font-size="10.5" font-weight="700" fill="'+colorOf(s)+'">'+short(v)+'</text>';
         }
       });
     });
   }
 
-  lineS.forEach(s=>{
-    let d='', pen=false, dots='';
-    const c = col(s);
+  series.filter(s=>s.t!=='bar' && s.t!=='stack').forEach(s=>{
+    const c = colorOf(s);
+    let d = '', pen = false, vis = '', hit = '';
     weeks.forEach((w,i)=>{
-      const v = get(s.n,w); if(v==null){ pen=false; return; }
-      const x = L + bw*(i+0.5), y = Y(s.a, v);
-      d += (pen ? ' L' : ' M') + x.toFixed(1) + ' ' + y.toFixed(1);
-      pen = true;
-      dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="${c}" stroke-width="2"><title>${esc(byN(s.n).f)}, нед. ${w}: ${fmt(v)}</title></circle>`;
+      const v = get(s.n,w);
+      if(v==null){ pen = false; return; }
+      const x = X(i), y = Y(s.a,v);
+      d += (pen?' L':' M') + x.toFixed(1) + ' ' + y.toFixed(1); pen = true;
+      hit += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="9" fill="transparent"><title>'+tip(s,w,v)+'</title></circle>';
+      if(n<=16) vis += '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.6" fill="#fff" stroke="'+c+'" stroke-width="2.4"/>';
     });
-    g += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"${s.t==='target'?' stroke-dasharray="6 4"':''}/>` + dots;
+    if(!d) return;
+    g += '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"'+(s.t==='target'?' stroke-dasharray="7 5" opacity=".85"':'')+'/>';
+    g += vis + hit;
   });
 
-  return g + '</svg>';
+  return g+'</svg>';
 }
 
-function legend(S){
-  return S.filter(s=>byN(s.n)).map((s,i)=>{
+function legend(raw){
+  const series = prep(raw);
+  return series.map((s,i)=>{
     const m = byN(s.n);
-    return `<span><i style="display:inline-block;width:12px;height:10px;background:${PAL[i%PAL.length]};border-radius:2px"></i> ${esc(m.f)} <small>(${esc(m.u)})</small></span>`;
+    return '<span class="lg"><i style="background:'+PAL[i%PAL.length]+'"></i>'+esc(m.f)+'<em>'+esc(m.u)+'</em></span>';
   }).join('');
 }
 
-function kpi(S){
-  const s = S.find(x=>x.t!=='target' && x.t!=='stack'); if(!s) return '';
-  const m = byN(s.n); if(!m) return '';
-  const w = UI.end; let k=w, v=get(s.n,k);
-  while(v==null && k>1){ k--; v=get(s.n,k); }
-  if(v==null) return '<div class="hint">нет данных</div>';
-  let p=null;
-  for(let j=k-1; j>=1; j--){ const x=get(s.n,j); if(x!=null){ p=x; break; } }
-  let d='';
-  if(p!=null && p!==0){ const c=(v-p)/Math.abs(p)*100; d=`<span class="dl">${c>=0?'▲':'▼'} ${Math.abs(c).toFixed(1)}%</span>`; }
-  return `<div class="kpi"><b>${fmt(v)}</b> <small>${esc(m.u)}</small> ${d}${k!==w?` <small>(нед. ${k})</small>`:''}</div>`;
+function kpis(raw){
+  const series = prep(raw);
+  const picks = series.filter(s=>s.t!=='target' && s.t!=='stack').slice(0,4);
+  if(!picks.length) return '';
+  return '<div class="kpis">'+picks.map(s=>{
+    const m = byN(s.n);
+    let k = UI.end, v = get(s.n,k);
+    while(v==null && k>1){ k--; v = get(s.n,k); }
+    if(v==null) return '';
+    let p = null;
+    for(let j=k-1; j>=1; j--){ const x = get(s.n,j); if(x!=null){ p = x; break; } }
+    let d = '';
+    if(p!=null && p!==0){
+      const c = (v-p)/Math.abs(p)*100;
+      d = '<span class="delta '+(c>=0?'up':'down')+'">'+(c>=0?'↑':'↓')+' '+Math.abs(c).toFixed(1)+'%</span>';
+    }
+    const color = PAL[series.indexOf(s)%PAL.length];
+    return '<div class="kpi">'
+      + '<div class="k-l"><i style="background:'+color+'"></i>'+esc(m.f)+'</div>'
+      + '<div class="k-v">'+fmt(v)+'<span class="k-u">'+esc(m.u)+'</span></div>'
+      + '<div class="k-d">'+d+'<span class="k-w">нед. '+k+'</span></div>'
+      + '</div>';
+  }).join('')+'</div>';
 }
 
-function allCharts(){
-  const norm=S=>S.map(x=>Array.isArray(x)?{n:x[0],t:x[1],a:x[2]}:x);
-  return CHARTS.map((c,i)=>({id:'p'+i, b:c.b, t:c.t, s:norm(c.s), own:false}))
-    .concat(CUSTOM.map(c=>Object.assign({own:true}, c, {s:norm(c.s)})));
-}
-
-/* РЕНДЕР */
+/* ============ РЕНДЕР: ГРАФИКИ ============ */
 function renderCharts(){
   const ws = win(), q = UI.q.toLowerCase();
-  let list = allCharts().filter(c=>
-    (!UI.block || c.b===UI.block) && (!q || c.t.toLowerCase().includes(q))
-  );
-  list = list.filter(c=>c.s.some(s=>byN(s.n)));
+  let list = getCharts().filter(c => (!UI.block || c.b===UI.block) && (!q || c.t.toLowerCase().includes(q)));
+  list = list.filter(c => prep(c.s).length);
   SLIDE.list = list;
-  if(!list.length){
-    $('#view').innerHTML = '<p class="hint">Нет графиков.</p>';
-    return;
-  }
+  if(!list.length){ $('#view').innerHTML = '<div class="card empty">Нет графиков по выбранным фильтрам</div>'; return; }
   if(SLIDE.idx >= list.length) SLIDE.idx = 0;
   if(SLIDE.idx < 0) SLIDE.idx = list.length-1;
   const c = list[SLIDE.idx];
-  $('#view').innerHTML = `
-    <div class="slide">
-      <div class="slide-head">
-        <h2>${esc(c.t)}</h2>
-        <div class="slide-nav">
-          <button id="prevChart" type="button" title="Предыдущий (←)">‹</button>
-          <span class="counter">${SLIDE.idx+1} / ${list.length}</span>
-          <button id="nextChart" type="button" title="Следующий (→)">›</button>
-        </div>
-      </div>
-      <div class="slide-body">
-        <div class="bt">${esc(c.b)}${c.own?' · мой график':''}</div>
-        ${kpi(c.s)}
-        ${chartSVG(c.s, ws, 1200, 560)}
-        <div class="leg">${legend(c.s)}</div>
-        <div class="slide-hint">Стрелки ← → на клавиатуре тоже переключают</div>
-      </div>
-    </div>`;
-  const $prev=$('#prevChart'), $next=$('#nextChart');
-  if($prev) $prev.onclick=()=>{ SLIDE.idx=(SLIDE.idx-1+list.length)%list.length; renderCharts(); };
-  if($next) $next.onclick=()=>{ SLIDE.idx=(SLIDE.idx+1)%list.length; renderCharts(); };
+  $('#view').innerHTML =
+   '<div class="slide">'
+   + '<div class="slide-head">'
+   +   '<div><div class="crumb">'+esc(c.b)+(c.own?' · мой график':'')+(c.edited?' · изменён':'')+'</div><h2>'+esc(c.t)+'</h2></div>'
+   +   '<div class="sh-r">'
+   +     '<button class="ghost" id="editSeries" type="button">✏️ Метрики</button>'
+   +     '<button class="rnd" id="prevChart" type="button" title="Предыдущий">‹</button>'
+   +     '<span class="counter">'+(SLIDE.idx+1)+' / '+list.length+'</span>'
+   +     '<button class="rnd" id="nextChart" type="button" title="Следующий">›</button>'
+   +   '</div>'
+   + '</div>'
+   + '<div class="slide-body">'
+   +   kpis(c.s)
+   +   '<div class="canvas">'+chartSVG(c.s, ws, 1120, 470)+'</div>'
+   +   '<div class="leg">'+legend(c.s)+'</div>'
+   + '</div>'
+   + '</div>';
 }
 
+/* ============ РЕНДЕР: ВВОД ============ */
 function renderInput(){
-  const ws=win(), q=UI.q.toLowerCase();
-  const oldTw=document.querySelector('.tw');
-  const prevScroll=oldTw?{top:oldTw.scrollTop,left:oldTw.scrollLeft}:{top:0,left:0};
+  const ws = win(), q = UI.q.toLowerCase();
+  const oldTw = document.querySelector('.tw');
+  const prev = oldTw ? { top: oldTw.scrollTop, left: oldTw.scrollLeft } : { top:0, left:0 };
   const list = METRICS.filter(m =>
-    (!UI.block||m.b===UI.block) &&
-    (!UI.dept||m.d===UI.dept) &&
-    (!UI.owner||m.o===UI.owner) &&
-    (!q||m.f.toLowerCase().includes(q))
+    (!UI.block || m.b===UI.block) && (!UI.dept || m.d===UI.dept) &&
+    (!UI.owner || m.o===UI.owner) && (!q || m.f.toLowerCase().includes(q))
   );
-  let h = `<div style="display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap">
-    <button id="addMetric" class="pri" type="button">➕ Добавить метрику</button>
-    <span class="sub">Всего метрик: <b>${METRICS.length}</b> (показано ${list.length})</span>
-  </div>
-  <p class="hint">Нажмите на кнопку недели — введите число и Enter. Пустая кнопка «+» = нет данных. ✏️ — редактировать, 🗑 — удалить.</p>
-  <div class="tw"><table><thead><tr>
-    <th>Метрика</th><th>Ед.</th>
-    ${ws.map(w=>`<th class="wc ${w===UI.end?'cur':''}">${w}<small>${wRange(w)}</small></th>`).join('')}
-  </tr></thead><tbody>`;
-  let lb='';
+  let h = '<div class="page-head"><div>'
+    + '<h2>Ввод данных</h2>'
+    + '<div class="sub">Неделя '+UI.end+' · '+wRange(UI.end)+' · всего метрик '+METRICS.length+', показано '+list.length+'</div>'
+    + '</div><div><button class="pri" id="addMetric" type="button">➕ Добавить метрику</button></div></div>'
+    + '<p class="hint">Нажмите на значение недели — введите число и Enter. «+» — данных пока нет. ✏️ — редактировать, 🗑 — удалить.</p>'
+    + '<div class="tw"><table><thead><tr><th>Метрика</th><th>Ед.</th>'
+    + ws.map(w=>'<th class="wc '+(w===UI.end?'cur':'')+'">'+w+'<small>'+wRange(w)+'</small></th>').join('')
+    + '</tr></thead><tbody>';
+  let lb = '';
   list.forEach(m=>{
-    if(m.b!==lb && !UI.block){ lb=m.b; h+=`<tr class="grp"><td colspan="${2+ws.length}">${esc(m.b)}</td></tr>`; }
-    h += `<tr>
-      <td class="m">${esc(m.f)}
-        <button class="editM" type="button" data-edit="${m.id}" title="Редактировать">✏️</button>
-        <button class="editM" type="button" data-del="${m.id}" title="Удалить">🗑</button>
-        <div class="sub">${esc(m.d)} · ${esc(m.o)}</div>
-      </td>
-      <td class="sub">${esc(m.u)}</td>` +
-      ws.map(w=>{
-        const v=get(m.id,w);
-        return `<td class="c ${w===UI.end?'cur':''}"><button type="button" class="cb ${v==null?'empty':''}" data-n="${m.id}" data-w="${w}">${v==null?'+':short(v)}</button></td>`;
-      }).join('') + '</tr>';
+    if(m.b !== lb && !UI.block){ lb = m.b; h += '<tr class="grp"><td colspan="'+(2+ws.length)+'">'+esc(m.b)+'</td></tr>'; }
+    h += '<tr><td class="m">'+esc(m.f)
+      + ' <button class="editM" type="button" data-edit="'+m.id+'" title="Редактировать">✏️</button>'
+      + ' <button class="editM" type="button" data-del="'+m.id+'" title="Удалить">🗑</button>'
+      + '<div class="sub">'+esc(m.d)+' · '+esc(m.o)+'</div></td>'
+      + '<td class="u">'+esc(m.u)+'</td>'
+      + ws.map(w=>{
+          const v = get(m.id,w);
+          return '<td class="c '+(w===UI.end?'cur':'')+'"><button type="button" class="cb '+(v==null?'empty':'')+'" data-n="'+m.id+'" data-w="'+w+'">'+(v==null?'+':short(v))+'</button></td>';
+        }).join('')
+      + '</tr>';
   });
   $('#view').innerHTML = h + '</tbody></table></div>';
-  const newTw=document.querySelector('.tw');
-  if(newTw){ newTw.scrollTop=prevScroll.top; newTw.scrollLeft=prevScroll.left; }
+  const newTw = document.querySelector('.tw');
+  if(newTw){ newTw.scrollTop = prev.top; newTw.scrollLeft = prev.left; }
 }
 
+/* ============ РЕНДЕР: МОИ ГРАФИКИ ============ */
 function renderBuild(){
-  const d=UI.draft;
-  $('#view').innerHTML = `<div class="box"><b>1. Метрики: до 4 штук, не больше 2 единиц измерения</b>
-   <div class="ml">${METRICS.filter(m=>!UI.q||m.f.toLowerCase().includes(UI.q.toLowerCase())).map(m=>`<label><input type="checkbox" data-add="${m.id}" ${d.some(x=>x.n===m.id)?'checked':''}> ${esc(m.f)} <small>(${esc(m.u)})</small></label>`).join('')}</div></div>
-   <div class="box"><b>2. Название и вид каждой линии</b>
-   <input type="text" id="bt" value="${esc(UI.title)}" placeholder="Название графика" style="width:100%;margin:8px 0">
-   ${d.map((x,i)=>`<div class="sub" style="margin:4px 0">${esc(byN(x.n).f)} — <select data-ty="${i}">${[['bar','столбцы'],['stack','стек'],['line','линия'],['target','цель (пунктир)']].map(([k,l])=>`<option value="${k}" ${x.t===k?'selected':''}>${l}</option>`).join('')}</select> <select data-ax="${i}"><option value="0" ${x.a===0?'selected':''}>левая ось</option><option value="1" ${x.a===1?'selected':''}>правая ось</option></select></div>`).join('')}
-   <div style="margin-top:10px">${d.length?`<div class="card" style="padding:12px">${chartSVG(d,win(),680,320)}<div class="leg">${legend(d)}</div></div>`:'<p class="hint">Отметьте метрики</p>'}</div>
-   <p><button class="pri" id="bsave" type="button">Сохранить график</button> <button id="bclr" type="button">Очистить</button></p>
-   <p class="sub">Мои графики: ${CUSTOM.map(c=>esc(c.t)).join('; ')||'пока нет'} ${CUSTOM.length?'<button id="bdel" type="button">Удалить все</button>':''}</p></div>`;
+  const ws = win();
+  const cs = getCharts().filter(c=>c.own);
+  let h = '<div class="page-head"><div><h2>Мои графики</h2>'
+    + '<div class="sub">До '+MAX_SERIES+' метрик на графике · сейчас '+cs.length+'</div></div>'
+    + '<div><button class="pri" id="newChart" type="button">➕ Новый график</button></div></div>';
+  if(!cs.length){
+    h += '<div class="card empty">Пока нет своих графиков.<br>Нажмите «Новый график» и выберите до 10 метрик из таблицы.</div>';
+  } else {
+    h += '<div class="grid">' + cs.map(c =>
+      '<div class="card chart-card">'
+      + '<div class="cc-head"><b>'+esc(c.t)+'</b>'
+      + '<div style="display:flex;gap:4px">'
+      + '<button class="mini" data-edit-chart="'+c.id+'" type="button" title="Изменить">✏️</button>'
+      + '<button class="mini" data-del-chart="'+c.id+'" type="button" title="Удалить">🗑</button>'
+      + '</div></div>'
+      + '<div class="cc-prev">'+chartSVG(c.s, ws, 620, 240)+'</div>'
+      + '<div class="leg">'+legend(c.s)+'</div>'
+      + '</div>'
+    ).join('') + '</div>';
+  }
+  $('#view').innerHTML = h;
 }
 
+/* ============ ОБЩИЙ РЕНДЕР ============ */
 function render(){
-  document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on', b.dataset.tab===UI.tab));
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on', b.dataset.tab===UI.tab));
   $('#wk').value = UI.end;
   const filled = METRICS.filter(m=>get(m.id, UI.end)!=null).length;
-  $('#wkl').innerHTML = `Неделя <b>${UI.end}</b> · ${wRange(UI.end)} · заполнено ${filled} из ${METRICS.length}`;
-  ({charts: renderCharts, input: renderInput, build: renderBuild})[UI.tab]();
+  $('#wkl').innerHTML = 'Неделя <b>'+UI.end+'</b> · '+wRange(UI.end)+' · заполнено '+filled+' из '+METRICS.length;
+  ({ charts: renderCharts, input: renderInput, build: renderBuild })[UI.tab]();
 }
 
-function toast(s){ const t=$('#toast'); t.textContent=s; t.style.display='block'; clearTimeout(window._tt); window._tt=setTimeout(()=>t.style.display='none',2500); }
-function showSync(on){ const el=$('#sync'); if(el) el.style.display = on ? 'block' : 'none'; }
+function toast(s){ const t = $('#toast'); t.textContent = s; t.classList.add('on'); clearTimeout(window._tt); window._tt = setTimeout(()=>t.classList.remove('on'), 2400); }
+function showSync(on){ const el = $('#sync'); if(el) el.style.display = on ? 'block' : 'none'; }
+function updateConnBadge(){
+  const el = $('#conn'); if(!el) return;
+  el.textContent = SB_OK ? 'облако активно' : 'локальный режим';
+}
 
 function refreshFilters(){
-  const uniq=a=>[...new Set(a)];
-  const opt=(a,all)=>`<option value="">${all}</option>`+a.map(v=>`<option>${esc(v)}</option>`).join('');
-  const keep=(el,k,v)=>{ el.innerHTML=v; const cur=UI[k]; el.value=[...el.options].some(o=>o.value===cur)?cur:''; };
-  keep($('#fb'),'block',opt(uniq(METRICS.map(m=>m.b)),'Все блоки'));
-  keep($('#fd'),'dept',opt(uniq(METRICS.map(m=>m.d)),'Все департаменты'));
-  keep($('#fo'),'owner',opt(uniq(METRICS.map(m=>m.o)),'Все ответственные'));
+  const uniq = a => [].concat.apply([], [a]).filter((v,i,arr)=>arr.indexOf(v)===i);
+  const opt = (a, all) => '<option value="">'+all+'</option>' + a.map(v=>'<option>'+esc(v)+'</option>').join('');
+  const keep = (el,k,v) => { el.innerHTML = v; const cur = UI[k]; el.value = [].slice.call(el.options).some(o=>o.value===cur) ? cur : ''; };
+  keep($('#fb'),'block', opt(uniq(METRICS.map(m=>m.b)),'Все блоки'));
+  keep($('#fd'),'dept', opt(uniq(METRICS.map(m=>m.d)),'Все департаменты'));
+  keep($('#fo'),'owner', opt(uniq(METRICS.map(m=>m.o)),'Все ответственные'));
 }
 
-function updateConnBadge(){
-  const el=$('#conn'); if(!el) return;
-  if(!SB_OK){ el.textContent='локально (Supabase не настроен)'; el.style.color='#FFE7A3'; }
-  else{ el.textContent='онлайн'; el.style.color='#C8F0D8'; }
-}
-
-/* СОХРАНЕНИЕ */
+/* ============ СОХРАНЕНИЕ ============ */
 async function saveValue(metricId, week, val){
-  if(!DB[metricId]) DB[metricId]={};
-  if(val==null) delete DB[metricId][week]; else DB[metricId][week]=val;
+  if(!DB[metricId]) DB[metricId] = {};
+  if(val==null) delete DB[metricId][week]; else DB[metricId][week] = val;
   saveDB(); render();
   if(!SB_OK) return;
   showSync(true);
-  try {
-    if(val==null){
-      const {error} = await sb.from('values').delete().eq('metric_id',metricId).eq('week',week);
-      if(error) throw error;
-    } else {
-      const {error} = await sb.from('values').upsert({metric_id:metricId, week, val, updated_at:new Date().toISOString()});
-      if(error) throw error;
-    }
-  } catch(err){ console.error(err); toast('Не сохранилось в облако: '+(err.message||err)); }
+  try{
+    if(val==null) await sb.from('values').delete().eq('metric_id',metricId).eq('week',week);
+    else await sb.from('values').upsert({ metric_id:metricId, week, val, updated_at:new Date().toISOString() });
+  }catch(err){ console.error(err); toast('Не сохранилось в облако'); }
   finally { showSync(false); }
 }
-async function saveMetricCloud(m){ saveM(); if(!SB_OK) return; showSync(true); try { const {error}=await sb.from('metrics').upsert(m); if(error) throw error; } catch(err){ console.error(err); toast('Ошибка метрики: '+err.message); } finally { showSync(false); } }
-async function deleteMetricCloud(id){ if(!SB_OK) return; showSync(true); try { await sb.from('metrics').delete().eq('id',id); await sb.from('values').delete().eq('metric_id',id); } catch(err){ console.error(err); } finally { showSync(false); } }
-async function saveCustomChart(c){ saveC(); if(!SB_OK) return; showSync(true); try { const {error}=await sb.from('charts').upsert(c); if(error) throw error; } catch(err){ console.error(err); toast('Ошибка графика: '+err.message); } finally { showSync(false); } }
+async function saveMetricCloud(m){ saveM(); if(!SB_OK) return; showSync(true); try{ await sb.from('metrics').upsert(m); }catch(e){ console.error(e); } finally { showSync(false); } }
+async function deleteMetricCloud(id){ if(!SB_OK) return; showSync(true); try{ await sb.from('metrics').delete().eq('id',id); await sb.from('values').delete().eq('metric_id',id); }catch(e){} finally { showSync(false); } }
 
-/* CLOUD LOAD */
+/* ============ ОБЛАКО ============ */
 async function loadFromCloud(){
   if(!SB_OK) return;
   showSync(true);
-  try {
-    let {data: met, error: e1} = await sb.from('metrics').select('*');
-    if(e1) throw e1;
-    if(!met || !met.length){
-      const rows = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
-      const {error: eInit} = await sb.from('metrics').upsert(rows);
-      if(eInit) throw eInit;
-      METRICS = rows;
-    } else {
+  try{
+    const res = await sb.from('metrics').select('*');
+    const met = res.data;
+    if(met && met.length){
       METRICS = met.sort((a,b)=>a.id-b.id);
-      const have = new Set(METRICS.map(m=>m.id));
-      const need = [];
-      ALL_M_BASE.forEach((m,i)=>{
-        const id = i+1;
-        if(!have.has(id)) need.push({id,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true});
-      });
-      if(need.length){
-        const {error: eAdd} = await sb.from('metrics').upsert(need);
-        if(eAdd) throw eAdd;
-        METRICS = METRICS.concat(need).sort((a,b)=>a.id-b.id);
-      }
+    } else {
+      const rows = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],builtin:true}));
+      await sb.from('metrics').upsert(rows);
+      METRICS = rows;
     }
     saveM();
-
-    const {data: vals, error: e2} = await sb.from('values').select('metric_id,week,val');
-    if(e2) throw e2;
+    const vres = await sb.from('values').select('metric_id,week,val');
     DB = {};
-    (vals||[]).forEach(r=>{ if(!DB[r.metric_id]) DB[r.metric_id]={}; DB[r.metric_id][r.week]=r.val; });
+    (vres.data||[]).forEach(r=>{ if(!DB[r.metric_id]) DB[r.metric_id]={}; DB[r.metric_id][r.week]=r.val; });
     saveDB();
-
-    const {data: ch, error: e3} = await sb.from('charts').select('*');
-    if(e3) throw e3;
-    CUSTOM = (ch||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
+    const cres = await sb.from('charts').select('*');
+    CUSTOM = (cres.data||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s||[]}));
     saveC();
-
-    updateConnBadge();
-  } catch(err){
-    console.error('loadFromCloud failed:', err);
-    $('#conn').textContent='локально (ошибка облака)';
-    $('#conn').style.color='#FFE7A3';
-    toast('Облако недоступно: '+(err.message||err)+'. Работаем локально.');
+  }catch(err){
+    console.error(err);
+    $('#conn').textContent = 'локальный режим (облако недоступно)';
+    toast('Облако недоступно — работаем локально');
   } finally { showSync(false); }
 }
-
 function subscribeRealtime(){
   if(!SB_OK) return;
   sb.channel('ic27-changes')
-    .on('postgres_changes',{event:'*',schema:'public',table:'values'},payload=>{
-      const r=payload.new||payload.old; if(!r) return;
-      if(!DB[r.metric_id]) DB[r.metric_id]={};
-      if(payload.eventType==='DELETE') delete DB[r.metric_id][r.week]; else DB[r.metric_id][r.week]=r.val;
-      saveDB();
-      if(UI.tab==='input'||UI.tab==='charts') render();
-    })
-    .on('postgres_changes',{event:'*',schema:'public',table:'metrics'},async()=>{
-      const {data} = await sb.from('metrics').select('*');
-      if(data) METRICS = data.sort((a,b)=>a.id-b.id);
-      saveM(); refreshFilters(); render();
-    })
-    .on('postgres_changes',{event:'*',schema:'public',table:'charts'},async()=>{
-      const {data} = await sb.from('charts').select('*');
-      if(data) CUSTOM = data.map(c=>({id:c.id,b:c.b,t:c.t,s:c.s}));
-      saveC();
-      if(UI.tab==='charts'||UI.tab==='build') render();
+    .on('postgres_changes',{event:'*',schema:'public',table:'values'},p=>{
+      const r = p.new || p.old; if(!r) return;
+      if(!DB[r.metric_id]) DB[r.metric_id] = {};
+      if(p.eventType==='DELETE') delete DB[r.metric_id][r.week]; else DB[r.metric_id][r.week] = r.val;
+      saveDB(); render();
     })
     .subscribe();
 }
 
-/* МОДАЛКА ЗНАЧЕНИЯ */
-(function(){
-  const dlg=$('#dlg'), inp=()=>$('#di'); let cur=null;
-  const close=()=>{ dlg.classList.remove('on'); cur=null; };
-  const open=(n,w)=>{
-    cur={n,w}; const m=byN(n), v=get(n,w);
-    $('#dt').textContent=m?m.f:'—';
-    $('#ds').textContent='Неделя '+w+' ('+wRange(w)+'), '+(m?m.u:'');
-    inp().value=v==null?'':String(v);
-    dlg.classList.add('on'); setTimeout(()=>{inp().focus();inp().select();},0);
-  };
-  const save=()=>{
-    if(!cur) return;
-    const v=parse(inp().value);
-    if(Number.isNaN(v)){ toast('Введите число'); return; }
-    saveValue(cur.n,cur.w,v); close();
-  };
-  $('#dok').addEventListener('click',save);
-  $('#dx').addEventListener('click',close);
-  $('#dc').addEventListener('click',()=>{ if(cur){ saveValue(cur.n,cur.w,null); close(); } });
-  inp().addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
-  dlg.addEventListener('mousedown',e=>{ if(e.target===dlg) close(); });
-  $('#view').addEventListener('click',e=>{
-    const b=e.target.closest('button.cb');
-    if(b){ e.preventDefault(); open(+b.dataset.n, +b.dataset.w); }
-  });
-})();
+/* ============ МОДАЛКА ЗНАЧЕНИЯ ============ */
+let VAL = null;
+function openValue(n,w){
+  const m = byN(n), v = get(n,w);
+  VAL = {n,w};
+  $('#dt').textContent = m ? m.f : '—';
+  $('#ds').textContent = 'Неделя '+w+' ('+wRange(w)+'), '+(m?m.u:'');
+  $('#di').value = v==null ? '' : String(v);
+  $('#dlg').classList.add('on');
+  setTimeout(()=>{ $('#di').focus(); $('#di').select(); }, 40);
+}
+function closeValue(){ $('#dlg').classList.remove('on'); VAL = null; }
+function saveValueDialog(){
+  if(!VAL) return;
+  const v = parse($('#di').value);
+  if(Number.isNaN(v)){ toast('Введите число'); return; }
+  const cur = VAL; closeValue(); saveValue(cur.n, cur.w, v);
+}
 
-/* МОДАЛКА МЕТРИКИ */
-(function(){
-  const dlg=$('#mdlg'); let cur=null;
-  const close=()=>{ dlg.classList.remove('on'); cur=null; };
-  const open=id=>{
-    const m=id?byN(id):null;
-    cur=m?{id:m.id,builtin:m.builtin}:{id:null,builtin:false};
-    $('#mTitle').textContent=m?'Редактирование метрики':'Новая метрика';
-    $('#mSub').textContent=m?('ID '+m.id):'Будет добавлена в конец';
-    $('#mb').value=m?m.b:''; $('#md').value=m?m.d:''; $('#mn').value=m?m.f:'';
-    $('#mu').value=m?m.u:''; $('#mo').value=m?m.o:'';
-    $('#mdel').style.display=m?'':'none';
-    dlg.classList.add('on'); setTimeout(()=>$('#mn').focus(),0);
+/* ============ МОДАЛКА МЕТРИКИ ============ */
+let MET = null;
+function openMetric(id){
+  const m = id ? byN(id) : null;
+  MET = m ? { id:m.id } : { id:null };
+  $('#mTitle').textContent = m ? 'Редактирование метрики' : 'Новая метрика';
+  $('#mSub').textContent = m ? ('ID '+m.id) : 'Будет добавлена в конец списка';
+  $('#mb').value = m ? m.b : ''; $('#md').value = m ? m.d : '';
+  $('#mn').value = m ? m.f : ''; $('#mu').value = m ? m.u : ''; $('#mo').value = m ? m.o : '';
+  $('#mdel').style.display = m ? '' : 'none';
+  $('#mdlg').classList.add('on');
+  setTimeout(()=>$('#mn').focus(), 40);
+}
+function closeMetric(){ $('#mdlg').classList.remove('on'); MET = null; }
+async function saveMetricDialog(){
+  const b = $('#mb').value.trim(), d = $('#md').value.trim(), n = $('#mn').value.trim(),
+        u = $('#mu').value.trim(), o = $('#mo').value.trim();
+  if(!n){ toast('Введите название'); return; }
+  if(!u){ toast('Введите единицу измерения'); return; }
+  if(MET && MET.id){
+    const m = byN(MET.id);
+    m.b=b; m.d=d; m.f=n; m.u=u; m.o=o;
+    await saveMetricCloud(m);
+  } else {
+    const id = METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1;
+    const m = { id, b, d, f:n, u, o, builtin:false };
+    METRICS.push(m);
+    await saveMetricCloud(m);
+  }
+  closeMetric(); refreshFilters(); render(); toast('Сохранено');
+}
+function removeMetric(id){
+  const m = byN(id);
+  if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
+  deleteMetricCloud(id);
+  METRICS = METRICS.filter(x=>x.id!==id); delete DB[id];
+  CUSTOM = CUSTOM.map(c=>({ ...c, s:(c.s||[]).filter(x=>(Array.isArray(x)?x[0]:x.n)!==id) })).filter(c=>c.s.length);
+  Object.keys(OVERRIDES).forEach(k=>{ OVERRIDES[k] = OVERRIDES[k].filter(x=>(Array.isArray(x)?x[0]:x.n)!==id); });
+  saveM(); saveDB(); saveC(); saveO();
+  refreshFilters(); render();
+}
+
+/* ============ РЕДАКТОР МЕТРИК ГРАФИКА ============ */
+let ED = null;
+function openEditor(chart){
+  ED = {
+    mode: chart ? 'edit' : 'new',
+    chartId: chart ? chart.id : null,
+    own: chart ? !!chart.own : true,
+    title: chart ? chart.t : '',
+    edited: chart ? !!chart.edited : false,
+    series: chart ? prep(chart.s).map(x=>({ n:x.n, t:x.t, a:x.a })) : [],
+    search: ''
   };
-  const save=async()=>{
-    const b=$('#mb').value.trim(), d=$('#md').value.trim(), n=$('#mn').value.trim(), u=$('#mu').value.trim(), o=$('#mo').value.trim();
-    if(!n){ toast('Введите название'); return; }
-    if(!u){ toast('Введите ед. изм.'); return; }
-    if(cur.id){
-      const m=byN(cur.id); m.b=b; m.d=d; m.f=n; m.u=u; m.o=o;
-      await saveMetricCloud(m); toast('Метрика сохранена');
+  $('#edHead').textContent = chart ? 'Метрики графика' : 'Новый график';
+  $('#edTitle').value = ED.title;
+  $('#edTitle').disabled = !!(chart && !chart.own);
+  $('#edDel').style.display = (chart && chart.own) ? '' : 'none';
+  $('#edReset').style.display = (chart && !chart.own) ? '' : 'none';
+  $('#edlg').classList.add('on');
+  renderEditor();
+}
+function closeEditor(){ $('#edlg').classList.remove('on'); ED = null; }
+function renderEditor(){
+  if(!ED) return;
+  const s = ED.series, q = ED.search.toLowerCase();
+  const src = METRICS.filter(m=>!q || m.f.toLowerCase().includes(q) || m.d.toLowerCase().includes(q));
+  const rows = s.map((x,i)=>{
+    const m = byN(x.n);
+    return '<div class="ed-row">'
+      + '<i style="background:'+PAL[i%PAL.length]+'"></i>'
+      + '<span class="ed-n">'+esc(m.f)+' <small>('+esc(m.u)+')</small></span>'
+      + '<select data-ty="'+i+'">'
+      +   ['bar','stack','line','target'].map(k=>'<option value="'+k+'"'+(x.t===k?' selected':'')+'>'+({bar:'столбцы',stack:'стек',line:'линия',target:'цель'})[k]+'</option>').join('')
+      + '</select>'
+      + '<select data-ax="'+i+'"><option value="0"'+(+x.a===0?' selected':'')+'>лев. ось</option><option value="1"'+(+x.a===1?' selected':'')+'>прав. ось</option></select>'
+      + '<button class="x" data-rm="'+i+'" type="button">✕</button>'
+      + '</div>';
+  }).join('') || '<div class="sub" style="padding:6px 0">Пока ни одной метрики — отметьте ниже</div>';
+
+  $('#edBody').innerHTML =
+    '<div class="ed-prev">'+chartSVG(s, win(), 900, 300)+'</div>'
+    + rows
+    + '<label style="margin-top:6px">Добавить метрику · выбрано '+s.length+' из '+MAX_SERIES+'</label>'
+    + '<input id="edSearch" type="text" placeholder="Поиск по названию или департаменту" value="'+esc(ED.search)+'">'
+    + '<div class="ml" style="margin-top:8px">'
+    + src.map(m=>'<label><input type="checkbox" data-add="'+m.id+'"'+(s.some(x=>x.n===m.id)?' checked':'')+'><span>'+esc(m.f)+'</span><small>'+esc(m.u)+'</small></label>').join('')
+    + '</div>';
+}
+function saveEditor(){
+  if(!ED) return;
+  if(!ED.series.length){ toast('Добавьте хотя бы одну метрику'); return; }
+  const s = ED.series.map(x=>({ n:x.n, t:x.t, a:+x.a }));
+  const title = ($('#edTitle').value||'').trim();
+  if(ED.mode==='new'){
+    const c = { id: 'u'+Date.now(), b: 'Мои графики', t: title || byN(s[0].n).f, s };
+    CUSTOM.push(c); saveC();
+    if(SB_OK) sb.from('charts').upsert({ id:c.id, b:c.b, t:c.t, s:c.s }).then(()=>{},()=>{});
+    UI.tab = 'charts'; SLIDE.idx = 0;
+  } else if(ED.chartId){
+    const own = CUSTOM.find(x=>x.id===ED.chartId);
+    if(own){
+      own.t = title || own.t; own.s = s; saveC();
+      if(SB_OK) sb.from('charts').upsert({ id:own.id, b:own.b||'Мои графики', t:own.t, s:own.s }).then(()=>{},()=>{});
     } else {
-      const id=METRICS.reduce((mx,m)=>Math.max(mx,m.id),0)+1;
-      const m={id,b,d,f:n,u,o,builtin:false}; METRICS.push(m);
-      await saveMetricCloud(m); toast('Метрика добавлена');
+      OVERRIDES[ED.chartId] = s; saveO();
     }
-    close(); refreshFilters(); render();
-  };
-  const del=async()=>{
-    if(!cur||!cur.id) return;
-    const m=byN(cur.id);
-    if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
-    const id=cur.id;
-    await deleteMetricCloud(id);
-    METRICS=METRICS.filter(x=>x.id!==id); delete DB[id];
-    CUSTOM=CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
-    saveM(); saveDB(); saveC();
-    close(); refreshFilters(); render();
-  };
-  $('#mok').addEventListener('click',save);
-  $('#mx').addEventListener('click',close);
-  $('#mdel').addEventListener('click',del);
-  dlg.addEventListener('mousedown',e=>{ if(e.target===dlg) close(); });
-  dlg.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();save();} if(e.key==='Escape'){e.preventDefault();close();} });
-  $('#view').addEventListener('click',e=>{
-    if(e.target.id==='addMetric'){ e.preventDefault(); open(null); return; }
-    const ed = e.target.closest && e.target.closest('button.editM');
-    if(ed){
-      e.preventDefault();
-      if(ed.dataset.del){
-        const id=+ed.dataset.del, m=byN(id);
-        if(!confirm('Удалить метрику «'+(m?m.f:'')+'» и все её данные?')) return;
-        deleteMetricCloud(id).then(()=>{
-          METRICS=METRICS.filter(x=>x.id!==id); delete DB[id];
-          CUSTOM=CUSTOM.map(c=>({...c, s:c.s.filter(x=>(Array.isArray(x)?x[0]:x.n)!==id)})).filter(c=>c.s.length);
-          saveM(); saveDB(); saveC(); refreshFilters(); render();
-        });
-      } else open(+ed.dataset.edit);
-    }
-  });
-})();
+  }
+  closeEditor(); refreshFilters(); render(); toast('Сохранено');
+}
+function resetChart(){
+  if(!ED || !ED.chartId) return;
+  delete OVERRIDES[ED.chartId]; saveO();
+  closeEditor(); render(); toast('Возвращены исходные метрики');
+}
+function deleteChart(){
+  if(!ED || !ED.chartId) return;
+  if(!confirm('Удалить этот график?')) return;
+  CUSTOM = CUSTOM.filter(c=>c.id!==ED.chartId); saveC();
+  if(SB_OK) sb.from('charts').delete().eq('id',ED.chartId).then(()=>{},()=>{});
+  closeEditor(); render(); toast('График удалён');
+}
 
-/* INIT */
-async function init(){
-  const opt0=a=>`<option value="">${a}</option>`;
-  $('#fb').innerHTML=opt0('Все блоки'); $('#fd').innerHTML=opt0('Все департаменты'); $('#fo').innerHTML=opt0('Все ответственные');
+/* ============ СОБЫТИЯ ============ */
+function bindEvents(){
+  $('#wk').oninput = e => { UI.end = +e.target.value; render(); };
+  $('#prev').onclick = () => { UI.end = Math.max(1, UI.end-1); render(); };
+  $('#next').onclick = () => { UI.end = Math.min(WEEKS, UI.end+1); render(); };
+  document.querySelectorAll('.seg button').forEach(b => b.onclick = () => { UI.tab = b.dataset.tab; SLIDE.idx = 0; render(); });
+  $('#fb').onchange = e => { UI.block = e.target.value; SLIDE.idx = 0; render(); };
+  $('#fd').onchange = e => { UI.dept = e.target.value; render(); };
+  $('#fo').onchange = e => { UI.owner = e.target.value; render(); };
+  $('#fq').oninput = e => { UI.q = e.target.value; SLIDE.idx = 0; render(); };
 
-  $('#wk').oninput=e=>{ UI.end=+e.target.value; render(); };
-  $('#prev').onclick=()=>{ UI.end=Math.max(1,UI.end-1); render(); };
-  $('#next').onclick=()=>{ UI.end=Math.min(WEEKS,UI.end+1); render(); };
-  document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
-    UI.tab=b.dataset.tab; if(UI.tab==='charts') SLIDE.idx=0; render();
-  });
-  $('#fb').onchange=e=>{ UI.block=e.target.value; SLIDE.idx=0; render(); };
-  $('#fd').onchange=e=>{ UI.dept=e.target.value; render(); };
-  $('#fo').onchange=e=>{ UI.owner=e.target.value; render(); };
-  $('#fq').oninput=e=>{ UI.q=e.target.value; SLIDE.idx=0; render(); };
-
-  $('#exp').onclick=()=>{
-    const b=new Blob([JSON.stringify({data:DB,charts:CUSTOM,metrics:METRICS},null,1)],{type:'application/json'});
-    const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='infocenter_2027.json'; a.click();
+  $('#exp').onclick = () => {
+    const b = new Blob([JSON.stringify({ data:DB, charts:CUSTOM, metrics:METRICS, overrides:OVERRIDES }, null, 1)], { type:'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'infocenter_2027.json'; a.click();
   };
-  $('#imp').onchange=e=>{
-    const f=e.target.files[0]; if(!f) return; const r=new FileReader();
-    r.onload=async()=>{
+  $('#imp').onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => {
       try{
-        const o=JSON.parse(r.result);
-        if(Array.isArray(o.metrics)){ METRICS=o.metrics; saveM(); if(SB_OK) await sb.from('metrics').upsert(METRICS); }
-        if(o.data){
-          for(const [mid,wks] of Object.entries(o.data)){
-            if(!DB[mid]) DB[mid]={};
-            for(const [w,v] of Object.entries(wks)){
-              DB[mid][w]=v;
-              if(SB_OK) await sb.from('values').upsert({metric_id:+mid, week:+w, val:v});
-            }
-          }
-          saveDB();
-        }
-        if(Array.isArray(o.charts)){ CUSTOM=o.charts; saveC(); if(SB_OK) for(const c of CUSTOM) await sb.from('charts').upsert(c); }
+        const o = JSON.parse(r.result);
+        if(Array.isArray(o.metrics)){ METRICS = o.metrics; saveM(); }
+        if(o.data){ Object.keys(o.data).forEach(mid=>{ if(!DB[mid]) DB[mid]={}; Object.keys(o.data[mid]).forEach(w=>{ DB[mid][w] = o.data[mid][w]; }); }); saveDB(); }
+        if(Array.isArray(o.charts)){ CUSTOM = o.charts; saveC(); }
+        if(o.overrides && typeof o.overrides==='object'){ OVERRIDES = o.overrides; saveO(); }
         refreshFilters(); render(); toast('Импорт выполнен');
-      } catch(err){ toast('Файл не прочитан'); }
+      }catch(err){ toast('Файл не прочитан'); }
     };
-    r.readAsText(f); e.target.value='';
+    r.readAsText(f); e.target.value = '';
   };
 
-  $('#view').addEventListener('click',e=>{
-    const t=e.target;
-    if(t.id==='bsave'){
-      if(!UI.draft.length){ toast('Добавьте метрики'); return; }
-      const c={id:'u'+Date.now(), b:'Мои графики', t:UI.title.trim()||UI.draft.map(x=>byN(x.n).f).join(' + '), s:UI.draft};
-      CUSTOM.push(c); saveCustomChart(c);
-      UI.draft=[]; UI.title=''; UI.tab='charts'; SLIDE.idx=0; toast('График сохранён'); render(); return;
+  $('#view').addEventListener('click', e => {
+    const t = e.target;
+    const cb = t.closest('button.cb');
+    if(cb){ openValue(+cb.dataset.n, +cb.dataset.w); return; }
+    const em = t.closest('button.editM');
+    if(em){
+      if(em.dataset.del) removeMetric(+em.dataset.del);
+      else openMetric(+em.dataset.edit);
+      return;
     }
-    if(t.id==='bclr'){ UI.draft=[]; UI.title=''; render(); return; }
-    if(t.id==='bdel' && confirm('Удалить все свои графики?')){
-      const ids=CUSTOM.map(c=>c.id); CUSTOM=[]; saveC();
-      if(SB_OK) Promise.all(ids.map(id=>sb.from('charts').delete().eq('id',id))).then(()=>render());
-      else render();
-    }
-  });
-  $('#view').addEventListener('input',e=>{ if(e.target.id==='bt') UI.title=e.target.value; });
-  $('#view').addEventListener('change',e=>{
-    const t=e.target;
-    if(t.dataset.add){
-      const n=+t.dataset.add;
-      if(t.checked){
-        if(UI.draft.length>=4){ toast('Не больше 4 метрик'); t.checked=false; return; }
-        const u=byN(n).u, units=[...new Set(UI.draft.map(x=>byN(x.n).u))];
-        if(!units.includes(u) && units.length>=2){ toast('Не больше 2 ед. изм.'); t.checked=false; return; }
-        UI.draft.push({n, t:UI.draft.length?'line':'bar', a:(!UI.draft.length||byN(UI.draft[0].n).u===u)?0:1});
-      } else UI.draft = UI.draft.filter(x=>x.n!==n);
+    if(t.id==='addMetric'){ openMetric(null); return; }
+    if(t.id==='prevChart'){ SLIDE.idx = (SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length; renderCharts(); return; }
+    if(t.id==='nextChart'){ SLIDE.idx = (SLIDE.idx+1)%SLIDE.list.length; renderCharts(); return; }
+    if(t.id==='editSeries'){ openEditor(SLIDE.list[SLIDE.idx]); return; }
+    if(t.id==='newChart'){ openEditor(null); return; }
+    const ec = t.closest('[data-edit-chart]');
+    if(ec){ const c = getCharts().find(x=>x.id===ec.dataset.editChart); if(c) openEditor(c); return; }
+    const dc = t.closest('[data-del-chart]');
+    if(dc){
+      const id = dc.dataset.delChart;
+      if(!confirm('Удалить этот график?')) return;
+      CUSTOM = CUSTOM.filter(c=>c.id!==id); saveC();
+      if(SB_OK) sb.from('charts').delete().eq('id',id).then(()=>{},()=>{});
       render(); return;
     }
-    if(t.dataset.ty){ UI.draft[+t.dataset.ty].t=t.value; render(); return; }
-    if(t.dataset.ax){ UI.draft[+t.dataset.ax].a=+t.value; render(); return; }
   });
 
-  document.addEventListener('keydown',e=>{
-    if(UI.tab!=='charts') return;
-    const tag=(e.target&&e.target.tagName)||'';
-    if(['INPUT','TEXTAREA','SELECT'].includes(tag)) return;
+  $('#dok').onclick = saveValueDialog;
+  $('#dx').onclick = closeValue;
+  $('#dc').onclick = () => { if(VAL){ const c = VAL; closeValue(); saveValue(c.n, c.w, null); } };
+  $('#di').addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); saveValueDialog(); }
+    if(e.key==='Escape'){ e.preventDefault(); closeValue(); }
+  });
+  $('#dlg').addEventListener('mousedown', e=>{ if(e.target.id==='dlg') closeValue(); });
+
+  $('#mok').onclick = saveMetricDialog;
+  $('#mx').onclick = closeMetric;
+  $('#mdel').onclick = () => { if(MET && MET.id){ const id = MET.id; closeMetric(); removeMetric(id); } };
+  $('#mdlg').addEventListener('mousedown', e=>{ if(e.target.id==='mdlg') closeMetric(); });
+  $('#mdlg').addEventListener('keydown', e=>{
+    if(e.key==='Enter'){ e.preventDefault(); saveMetricDialog(); }
+    if(e.key==='Escape'){ e.preventDefault(); closeMetric(); }
+  });
+
+  $('#edlg').addEventListener('click', e=>{
+    const t = e.target;
+    if(t.id==='edlg'){ closeEditor(); return; }
+    if(t.id==='edCancel'){ closeEditor(); return; }
+    if(t.dataset.rm != null){ ED.series.splice(+t.dataset.rm,1); renderEditor(); return; }
+  });
+  $('#edlg').addEventListener('change', e=>{
+    const t = e.target;
+    if(t.dataset.add){
+      const n = +t.dataset.add;
+      if(t.checked){
+        if(ED.series.length >= MAX_SERIES){ toast('Максимум '+MAX_SERIES+' метрик'); t.checked = false; return; }
+        if(!ED.series.some(x=>x.n===n)) ED.series.push({ n, t: ED.series.length ? 'line' : 'bar', a: 0 });
+      } else {
+        ED.series = ED.series.filter(x=>x.n!==n);
+      }
+      renderEditor(); return;
+    }
+    if(t.dataset.ty != null){ ED.series[+t.dataset.ty].t = t.value; renderEditor(); return; }
+    if(t.dataset.ax != null){ ED.series[+t.dataset.ax].a = +t.value; renderEditor(); return; }
+  });
+  $('#edlg').addEventListener('input', e=>{
+    if(e.target.id === 'edSearch'){
+      ED.search = e.target.value;
+      renderEditor();
+      const i = $('#edSearch');
+      if(i){ i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+    }
+  });
+  $('#edSave').onclick = saveEditor;
+  $('#edReset').onclick = resetChart;
+  $('#edDel').onclick = deleteChart;
+
+  document.addEventListener('keydown', e=>{
+    if($('#edlg').classList.contains('on')) return;
+    if(UI.tab !== 'charts') return;
+    const tag = (e.target && e.target.tagName) || '';
+    if(['INPUT','TEXTAREA','SELECT'].indexOf(tag) >= 0) return;
     if(!SLIDE.list.length) return;
-    if(e.key==='ArrowRight'){ e.preventDefault(); SLIDE.idx=(SLIDE.idx+1)%SLIDE.list.length; renderCharts(); }
-    if(e.key==='ArrowLeft'){ e.preventDefault(); SLIDE.idx=(SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length; renderCharts(); }
+    if(e.key==='ArrowRight'){ e.preventDefault(); SLIDE.idx = (SLIDE.idx+1)%SLIDE.list.length; renderCharts(); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); SLIDE.idx = (SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length; renderCharts(); }
   });
+}
 
-  // 1) Сначала локально
+/* ============ INIT ============ */
+async function init(){
+  bindEvents();
   refreshFilters(); render(); updateConnBadge();
-
-  // 2) Облако
-  if(SB_OK){
-    try { await loadFromCloud(); } catch(e){}
-  }
-
-  // 3) Демо-данные для пустых метрик (не перезатрёт то, что уже есть)
+  if(SB_OK){ try{ await loadFromCloud(); }catch(e){} }
   seedDemoData();
-
-  // 4) Авто-выбор недели с данными
   UI.end = findDefaultWeek();
   refreshFilters(); render();
-
   if(SB_OK) subscribeRealtime();
 }
 init();

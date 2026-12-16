@@ -614,6 +614,44 @@ function seedDemoData(){
   });
   if(added) saveDB();
 }
+
+/* ДЕМО: заполняет все метрики без данных (недели 1–12) */
+function rng(seed){
+  let s = (seed>>>0) || 2463534242;
+  return () => {
+    s ^= s << 13; s >>>= 0;
+    s ^= s >>> 17;
+    s ^= s << 5;  s >>>= 0;
+    return s / 4294967296;
+  };
+}
+function demoRange(m){
+  const u = (m.u||'').toLowerCase().trim();
+  if(u.indexOf('%') === 0 || u.indexOf('% ') === 0) return {lo:40,  hi:95,    int:false};
+  if(u==='шт' || u==='пал шт')                     return {lo:0,   hi:60,    int:true};
+  if(u==='руб')                                    return {lo:50000, hi:900000, int:true};
+  if(u.indexOf('млн')===0)                         return {lo:5,   hi:120,   int:false};
+  if(u==='т')                                      return {lo:20,  hi:800,   int:false};
+  if(u==='л')                                      return {lo:50000, hi:400000, int:true};
+  if(u==='м' || u==='м пог' || u==='м/час' || u==='a') return {lo:1000, hi:9000, int:true};
+  if(u==='мин' || u==='ч' || u.indexOf('мин/')===0) return {lo:5, hi:120, int:false};
+  if(u==='шт/час' || u==='л/час')                  return {lo:100, hi:2000, int:true};
+  return {lo:10, hi:500, int:false};
+}
+function fillDemoAll(weeks){
+  weeks = weeks || 12;
+  METRICS.forEach(m => {
+    if(DB[m.id] && Object.keys(DB[m.id]).length) return;   // не трогаем существующие данные
+    const r = rng(m.id*7919 + 13), R = demoRange(m);
+    let v = R.lo + (R.hi - R.lo) * r();
+    DB[m.id] = {};
+    for(let w = 1; w <= weeks; w++){
+      v = Math.max(R.lo, Math.min(R.hi, v * (1 + (r() - 0.5) * 0.16)));
+      DB[m.id][w] = R.int ? Math.round(v) : Math.round(v * 100) / 100;
+    }
+  });
+  saveDB();
+}
 function findDefaultWeek(){
   let best = 1, bestCount = 0;
   for(let w=1; w<=WEEKS; w++){
@@ -1276,7 +1314,8 @@ async function init(){
   bindEvents();
   refreshFilters(); render(); updateConnBadge();
   if(SB_OK){ try{ await loadFromCloud(); }catch(e){} }
-  seedDemoData();
+   seedDemoData();
+  fillDemoAll(12);
   UI.end = findDefaultWeek();
   refreshFilters(); render();
   if(SB_OK) subscribeRealtime();

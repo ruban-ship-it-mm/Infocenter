@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#A2B8B0">
-<title>Инфоцентр ГД · 2027</title>
+<title> <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script> Инфоцентр ГД · 2027</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -245,6 +245,10 @@ button.edt{background:var(--fill);box-shadow:none;width:28px;min-height:28px;hei
 #toast{position:fixed;bottom:calc(90px + var(--safe-b));left:50%;transform:translate(-50%,20px);background:rgba(64,64,64,.94);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;font-weight:700;display:none;z-index:999;box-shadow:0 10px 26px rgba(0,0,0,.28);transition:.25s;white-space:nowrap}
 #toast.on{display:block;transform:translate(-50%,0)}
 #sync{position:fixed;top:calc(var(--safe-t) + 8px);right:12px;background:#fff;border-radius:999px;box-shadow:var(--shadow);padding:5px 10px;font-size:12px;font-weight:800;z-index:50;display:none}
+  .io-row{display:flex;gap:6px;flex-wrap:wrap}
+.io-mode{display:flex;gap:6px;margin-top:8px}
+.io-mode button{flex:1;background:var(--fill);font-size:13px;min-height:38px;border-radius:10px;padding:6px}
+.io-mode button.on{background:var(--p5477-d);color:#fff}
 </style>
 </head>
 <body>
@@ -375,8 +379,8 @@ button.edt{background:var(--fill);box-shadow:none;width:28px;min-height:28px;hei
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ============ КОНФИГ SUPABASE ============ */
-const SUPABASE_URL  = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON = 'YOUR-ANON-KEY';
+const SUPABASE_URL  = 'https://qsszbazqsskpbvvtmhzm.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzc3piYXpxc3NrcGJ2dnRtaHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNDkwNTIsImV4cCI6MjExMjgyNTA1Mn0.Cj0FCRpaXQ88VdNhcPoizymAvTVmDu-gxjhU2NelB7U';
 const SB_OK = (() => {
   try {
     if (!window.supabase) return false;
@@ -1140,11 +1144,16 @@ function renderInput(){
   const prev = oldTw ? { top: oldTw.scrollTop, left: oldTw.scrollLeft } : { top:0, left:0 };
   const list = METRICS.filter(m => metricOK(m, true));
   let h = '<div class="page-head"><div><div class="sub">Метрик: '+METRICS.length+' · показано '+list.length+'</div></div>'
-    + '<div class="btn-row">'
-    +   '<button id="bulkFill" type="button">Массово</button>'
-    +   '<button id="clearAll" type="button" class="danger">Очистить всё</button>'
-    +   '<button class="primary" id="addMetric" type="button">+ Метрика</button>'
-    + '</div></div>'
+    + + '<div class="btn-row">'
++   '<button id="bulkFill" type="button">Массово</button>'
++   '<button id="expXlsx" type="button">Excel ↓</button>'
++   '<button id="expPdf" type="button">PDF ↓</button>'
++   '<button id="impBtn" type="button">Загрузить</button>'
++   '<button id="clearAll" type="button" class="danger">Очистить всё</button>'
++   '<button class="primary" id="addMetric" type="button">+ Метрика</button>'
++ '</div>'
++ '<input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>'
++ '<div class="io-mode" id="impMode"><button type="button" data-mode="replace" class="on">Заменить при загрузке</button><button type="button" data-mode="empty">Только пустые</button></div>'
     + '<p class="hint">Нажмите на значение, введите число и Enter. ⌫ в строке — очистить метрику.</p>'
     + '<div class="tw"><table><thead><tr><th class="m">Метрика</th><th>Ед.</th>'
     + ws.map(w=>'<th class="'+(w===UI.end?'cur':'')+'">Нед. '+w+'<small>'+dm(wStart(w))+'</small></th>').join('')
@@ -1505,7 +1514,85 @@ function deleteChart(){
   if(SB_OK) sb.from('charts').delete().eq('id',id).then(()=>{},()=>{});
   closeEditor(); render(); toast('График удалён');
 }
-
+/* ============ ВЫГРУЗКА / ЗАГРУЗКА ============ */
+function exportRows(){
+  const rows = [];
+  METRICS.forEach(m => {
+    const d = DB[m.id] || {};
+    Object.keys(d).map(Number).sort((a,b)=>a-b).forEach(w => {
+      rows.push([m.id, m.f, m.u, w, d[w]]);
+    });
+  });
+  return rows;
+}
+function exportXlsx(){
+  if(typeof XLSX === 'undefined'){ toast('Библиотека Excel не загрузилась'); return; }
+  const data = [['ID метрики','Метрика','Ед.','Неделя','Значение']].concat(exportRows());
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(data), 'Данные');
+  XLSX.writeFile(wb, 'infocenter_'+YEAR+'.xlsx');
+}
+function exportPdf(){
+  const rows = exportRows().map(r =>
+    '<tr><td>'+r[0]+'</td><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td><td>'+r[3]+'</td><td style="text-align:right">'+fmt(r[4])+'</td></tr>'
+  ).join('');
+  const w = window.open('', '_blank');
+  if(!w){ toast('Разрешите всплывающие окна'); return; }
+  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Инфоцентр ГД '+YEAR+'</title>'
+    + '<style>body{font:12px Arial,sans-serif;color:#404040}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccc;padding:4px}th{background:#E2E7E5}</style></head><body>'
+    + '<h2>Инфоцентр ГД · '+YEAR+'</h2>'
+    + '<table><tr><th>ID</th><th>Метрика</th><th>Ед.</th><th>Неделя</th><th>Значение</th></tr>'+rows+'</table>'
+    + '<script>window.onload=()=>print();<\/script></body></html>');
+  w.document.close();
+}
+function applyImport(rows){
+  const mode = document.querySelector('#impMode button.on')?.dataset.mode || 'replace';
+  const key = s => String(s||'').trim().toLowerCase();
+  const num = x => typeof x === 'number' ? x : Number(String(x).replace(/\s/g,'').replace(',','.'));
+  const byName = name => (METRICS.find(m => key(m.f) === key(name)) || {}).id;
+  let written = 0, skipped = 0;
+  const put = (id, w, v) => {
+    if(!id || !(w>=1 && w<=WEEKS) || !isFinite(v)){ skipped++; return; }
+    if(!DB[id]) DB[id] = {};
+    if(mode === 'empty' && DB[id][w] != null) return;
+    DB[id][w] = v; written++;
+  };
+  rows.forEach(r => {
+    if(r['Неделя'] !== undefined && r['Неделя'] !== ''){
+      const id = (+r['ID метрики'] && byN(+r['ID метрики'])) ? +r['ID метрики'] : byName(r['Метрика']);
+      put(id, parseInt(r['Неделя'],10), num(r['Значение']));
+      return;
+    }
+    const id = (+r['ID'] && byN(+r['ID'])) ? +r['ID'] : byName(r['Метрика']);
+    Object.keys(r).forEach(k => {
+      const mm = /(\d+)\s*$/.exec(k); if(!mm || !/нед/i.test(k)) return;
+      const v = r[k]; if(v === '' || v == null) return;
+      put(id, +mm[1], num(v));
+    });
+  });
+  saveDB(); render();
+  toast('Записано: '+written+(skipped?' · пропущено: '+skipped:''));
+  if(SB_OK){
+    const up = [];
+    Object.keys(DB).forEach(id => Object.keys(DB[id]).forEach(w => up.push({ metric_id:+id, week:+w, val:DB[id][w], updated_at:new Date().toISOString() })));
+    if(up.length){ showSync(true); sb.from('values').upsert(up).then(()=>{},()=>{}).finally(()=>showSync(false)); }
+  }
+}
+function importFile(file){
+  const isCsv = /\.csv$/i.test(file.name);
+  const r = new FileReader();
+  r.onload = e => {
+    try{
+      if(typeof XLSX === 'undefined'){ toast('Библиотека Excel не загрузилась'); return; }
+      const wb = isCsv
+        ? XLSX.read(e.target.result, {type:'string'})
+        : XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+      const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {defval:''});
+      applyImport(rows);
+    }catch(err){ console.error(err); toast('Файл не прочитан'); }
+  };
+  if(isCsv) r.readAsText(file); else r.readAsArrayBuffer(file);
+}
 /* ============ ОБЛАКО ============ */
 async function loadFromCloud(){
   if(!SB_OK) return;
@@ -1555,7 +1642,22 @@ function bindEvents(){
   $('#fb').onchange = e => { UI.block = e.target.value; SLIDE.idx = 0; render(); };
   $('#fd').onchange = e => { UI.dept = e.target.value; SLIDE.idx = 0; render(); };
   $('#fo').onchange = e => { UI.owner = e.target.value; SLIDE.idx = 0; render(); };
-  $('#fq').oninput = e => { UI.q = e.target.value; SLIDE.idx = 0; render(); };
+  $('#fq').oninput = e => { UI.q = e.target.value; SLIDE.idx = 0; render(); 
+                          $('#view').addEventListener('click', e => {
+  if(e.target.closest('#expXlsx')){ exportXlsx(); return; }
+  if(e.target.closest('#expPdf')){ exportPdf(); return; }
+  if(e.target.closest('#impBtn')){ $('#impFile').click(); return; }
+  const im = e.target.closest('#impMode button');
+  if(im){
+    document.querySelectorAll('#impMode button').forEach(x=>x.classList.toggle('on', x===im));
+    return;
+  }
+});
+$('#view').addEventListener('change', e => {
+  if(e.target.id === 'impFile'){
+    const f = e.target.files[0]; if(f) importFile(f); e.target.value = '';
+  }
+});};
 
   $('#view').addEventListener('click', e => {
     const t = e.target;

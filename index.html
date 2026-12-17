@@ -19,13 +19,12 @@
   --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
 }
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;padding-bottom:0;touch-action:manipulation}
+body{background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;touch-action:manipulation}
 h1,h2,h3,h4{margin:0;letter-spacing:-.02em;font-weight:700}
 button{font:inherit;color:var(--ink);cursor:pointer;border:0;background:#fff;border-radius:12px;padding:10px 16px;min-height:44px;font-size:16px;font-weight:600;transition:transform .12s,background .15s;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 button:active{transform:scale(.97)}
 button.primary{background:linear-gradient(135deg,#3E5C59,#2E7D74);color:#fff;box-shadow:0 6px 18px rgba(62,92,89,.34)}
 button.primary:hover{filter:brightness(1.05)}
-button.plain{background:transparent;box-shadow:none;color:var(--pri)}
 button.danger{color:var(--red)}
 button.round{width:44px;height:44px;min-height:44px;border-radius:50%;padding:0;font-size:26px;font-weight:400;line-height:1;color:var(--pri);display:inline-flex;align-items:center;justify-content:center;flex:none;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 input[type=text],input[type=search],select{font:inherit;font-size:16px;border:0;border-radius:12px;background:#fff;padding:11px 14px;color:var(--ink);outline:none;box-shadow:0 0 0 .5px rgba(0,0,0,.08) inset;max-width:100%;min-height:44px;-webkit-appearance:none;appearance:none}
@@ -66,6 +65,7 @@ main{padding:14px 16px calc(130px + var(--safe-b))}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--shadow)}
 .empty{padding:34px 20px;text-align:center;color:var(--ink3);font-size:16px}
 .hint{font-size:14px;color:var(--ink3);margin:0 0 10px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
 
 /* сводка */
 .sum-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 2px 12px}
@@ -368,9 +368,10 @@ button.edt{background:var(--fill);box-shadow:none;width:32px;min-height:32px;hei
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-/* ============ КОНФИГ ============ */
-const SUPABASE_URL  = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_ANON = 'YOUR-ANON-KEY';
+/* ============ КОНФИГ SUPABASE ============ */
+/* Вставьте свои значения из Project Settings → API. Пока заглушки — работает локальный режим. */
+const SUPABASE_URL  = 'https://qsszbazqsskpbvvtmhzm.supabase.co';
+const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFzc3piYXpxc3NrcGJ2dnRtaHptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcyNDkwNTIsImV4cCI6MjExMjgyNTA1Mn0.Cj0FCRpaXQ88VdNhcPoizymAvTVmDu-gxjhU2NelB7U';
 const SB_OK = (() => {
   try {
     if (!window.supabase) return false;
@@ -538,7 +539,7 @@ const ALL_M_BASE = toRows(RAW_BASE).concat(toRows(RAW_EXTRA)).concat(toRows(RAW_
 
 /* ============ СОСТОЯНИЕ ============ */
 const YEAR = 2027, WEEKS = 52, MAX_SERIES = 10, CHART_WEEKS = 7, DEMO_WEEKS = 12;
-const LS = { m:'ic27_metrics', d:'ic27_data', c:'ic27_custom', o:'ic27_overrides' };
+const LS = { m:'ic27_metrics', d:'ic27_data', c:'ic27_custom', o:'ic27_overrides', cl:'ic27_cleared' };
 const PAL = ['#3E5C59','#FF9500','#007AFF','#FF3B30','#34C759','#AF52DE','#5AC8FA','#FF2D55','#A2845E','#00C7BE'];
 const TITLES = { summary:'Сводка', charts:'Графики', input:'Ввод данных', build:'Мои графики' };
 const $ = s => document.querySelector(s);
@@ -706,10 +707,16 @@ const SEED = {
   105:[643,685,765,1095,768,777,874,880],
   147:[9288,11385,11465,11190,10242,10214,10855,10685]
 };
+
+/* ============ ОЧИСТКА: флаги, чтобы демо-данные не возвращались ============ */
+const getCleared = () => { const c = jload(LS.cl, {all:false, ids:[]}); return { all: !!c.all, ids: Array.isArray(c.ids) ? c.ids : [] }; };
+const demoOff = id => { const c = getCleared(); return c.all || c.ids.indexOf(id) >= 0; };
+
 function seedDemoData(){
   let added = 0;
   Object.keys(SEED).forEach(id => {
     const mid = +id;
+    if(demoOff(mid)) return;
     if(!DB[mid] || Object.keys(DB[mid]).length === 0){
       DB[mid] = {};
       SEED[id].forEach((v,i) => { DB[mid][i+1] = v; });
@@ -738,6 +745,7 @@ function demoRange(m){
 function fillDemoAll(weeks){
   weeks = weeks || DEMO_WEEKS;
   METRICS.forEach(m => {
+    if(demoOff(m.id)) return;
     DB[m.id] = DB[m.id] || {};
     const r = rng(m.id*7919 + 13), R = demoRange(m);
     const known = Object.keys(DB[m.id]).map(Number).sort((a,b)=>a-b);
@@ -1129,11 +1137,12 @@ function renderInput(){
   const prev = oldTw ? { top: oldTw.scrollTop, left: oldTw.scrollLeft } : { top:0, left:0 };
   const list = METRICS.filter(m => metricOK(m, true));
   let h = '<div class="page-head"><div><div class="sub">Метрик: '+METRICS.length+' · показано '+list.length+'</div></div>'
-    + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+    + '<div class="btn-row">'
     +   '<button id="bulkFill" type="button">Массово</button>'
+    +   '<button id="clearAll" type="button" class="danger">Очистить всё</button>'
     +   '<button class="primary" id="addMetric" type="button">+ Метрика</button>'
     + '</div></div>'
-    + '<p class="hint">Нажмите на значение, введите число и Enter. Или «Массово» — чтобы вставить сразу 52 недели.</p>'
+    + '<p class="hint">Нажмите на значение, введите число и Enter. «Массово» — вставить сразу 52 недели. ⌫ в строке — очистить метрику.</p>'
     + '<div class="tw"><table><thead><tr><th class="m">Метрика</th><th>Ед.</th>'
     + ws.map(w=>'<th class="'+(w===UI.end?'cur':'')+'">Нед. '+w+'<small>'+dm(wStart(w))+'</small></th>').join('')
     + '</tr></thead><tbody>';
@@ -1144,7 +1153,8 @@ function renderInput(){
     h += '<tr><td class="m">'+esc(m.f)
       + '<div class="acts">'
       +   '<button class="edt" type="button" data-edit="'+m.id+'" aria-label="Редактировать">✏️</button>'
-      +   '<button class="edt" type="button" data-del="'+m.id+'" aria-label="Удалить">🗑</button>'
+      +   '<button class="edt" type="button" data-del="'+m.id+'" aria-label="Удалить метрику">🗑</button>'
+      +   '<button class="edt" type="button" data-clr="'+m.id+'" aria-label="Очистить строку">⌫</button>'
       +   '<span class="dir-pill '+(down?'down':'up')+'" title="Хорошо: '+(down?'снижение':'рост')+'">'+(down?'↓':'↑')+'</span>'
       + '</div>'
       + '<div class="sub">'+esc(m.d)+'</div></td>'
@@ -1228,8 +1238,47 @@ async function saveValue(metricId, week, val){
 async function saveMetricCloud(m){ saveM(); if(!SB_OK) return; showSync(true); try{ await sb.from('metrics').upsert(m); }catch(e){ console.error(e); } finally { showSync(false); } }
 async function deleteMetricCloud(id){ if(!SB_OK) return; showSync(true); try{ await sb.from('metrics').delete().eq('id',id); await sb.from('values').delete().eq('metric_id',id); }catch(e){} finally { showSync(false); } }
 
+/* ============ ОЧИСТКА ДАННЫХ ============ */
+function clearAllData(){
+  if(!confirm('Удалить ВСЕ введённые значения за все недели и все метрики?')) return;
+  if(!confirm('Это действие нельзя отменить. Продолжить?')) return;
+  DB = {};
+  saveDB();
+  jsave(LS.cl, {all:true, ids:[]});
+  render();
+  toast('Все значения очищены');
+  if(SB_OK){
+    showSync(true);
+    sb.from('values').delete().gte('metric_id', 0)
+      .then(()=>{},()=>{}).finally(()=>showSync(false));
+  }
+}
+function clearMetricRow(id){
+  const m = byN(id);
+  if(!confirm('Очистить все значения метрики «'+(m?m.f:'')+'»?')) return;
+  delete DB[id];
+  saveDB();
+  const c = getCleared();
+  if(c.ids.indexOf(id) < 0) c.ids.push(id);
+  jsave(LS.cl, c);
+  render();
+  toast('Строка очищена');
+  if(SB_OK){
+    showSync(true);
+    sb.from('values').delete().eq('metric_id', id)
+      .then(()=>{},()=>{}).finally(()=>showSync(false));
+  }
+}
+function restoreDemo(){
+  if(!confirm('Вернуть демо-данные для пустых ячеек?')) return;
+  jsave(LS.cl, {all:false, ids:[]});
+  seedDemoData();
+  fillDemoAll(DEMO_WEEKS);
+  render();
+  toast('Демо-данные возвращены');
+}
+
 /* ============ МАССОВОЕ ЗАПОЛНЕНИЕ ============ */
-/* Разделители: перенос строки, ';', пробелы, ', ' (запятая+пробел). Запятая без пробела — десятичная (12,5) */
 function parseBulkValues(text){
   text = String(text||'').trim();
   if(!text) return [];
@@ -1505,6 +1554,9 @@ function bindEvents(){
 
   $('#view').addEventListener('click', e => {
     const t = e.target;
+    if(t.closest('#clearAll')){ clearAllData(); return; }
+    const clr = t.closest('[data-clr]');
+    if(clr){ clearMetricRow(+clr.dataset.clr); return; }
     const sc = t.closest('.sc-go');
     if(sc){ UI.tab = 'charts'; SLIDE.idx = 0; window.scrollTo(0,0); render(); return; }
     const chip = t.closest('[data-ci]');
@@ -1512,7 +1564,7 @@ function bindEvents(){
     const cb = t.closest('button.cb');
     if(cb){ openValue(+cb.dataset.n, +cb.dataset.w); return; }
     const em = t.closest('button.edt');
-    if(em){ if(em.dataset.del) removeMetric(+em.dataset.del); else openMetric(+em.dataset.edit); return; }
+    if(em){ if(em.dataset.del) removeMetric(+em.dataset.del); else if(em.dataset.edit) openMetric(+em.dataset.edit); return; }
     if(t.closest('#addMetric')){ openMetric(null); return; }
     if(t.closest('#bulkFill')){ openBulk(); return; }
     if(t.closest('#prevChart')){ SLIDE.idx = (SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length; render(); return; }

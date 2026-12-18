@@ -1110,6 +1110,7 @@ function renderInput(){
     +   '<button type="button" data-act="expXlsx">Excel ↓</button>'
     +   '<button type="button" data-act="expPdf">PDF ↓</button>'
     +   '<button type="button" data-act="imp">Загрузить</button>'
+    +   '<button type="button" data-act="impWide">Импорт таблицы</button>'
     +   '<div class="seg-sm">'+modeBtn('replace','Заменить')+modeBtn('empty','Только пустые')+'</div>'
     +   '<button type="button" class="danger" data-act="clearAll">Очистить всё</button>'
     +   '<button type="button" class="primary" data-act="addMetric">+ Метрика</button>'
@@ -1559,13 +1560,147 @@ function subscribeRealtime(){
     saveDB(); render();
   }).subscribe();
 }
+/* ============ ИМПОРТ ШИРОКОЙ ТАБЛИЦЫ (недели в колонках) ============ */
+function normName(s){
+  return String(s||'')
+    .replace(/<br\s*\/?>/gi,' ')
+    .replace(/\s+/g,' ')
+    .replace(/[.。]+$/,'')
+    .replace(/\s*\(\s*/g,'(')
+    .replace(/\s*\)\s*/g,')')
+    .replace(/\s*\+\s*/g,'+')
+    .trim()
+    .toLowerCase();
+}
+let NAME_INDEX = null;
+function buildNameIndex(){
+  NAME_INDEX = new Map();
+  METRICS.forEach(m => {
+    const k = normName(m.f);
+    if(!NAME_INDEX.has(k)) NAME_INDEX.set(k, m.id);
+  });
+}
+function findMetricByName(name){
+  if(!NAME_INDEX) buildNameIndex();
+  const k = normName(name);
+  if(NAME_INDEX.has(k)) return NAME_INDEX.get(k);
+  /* мягкий поиск: без скобок и без слов в скобках */
+  const k2 = k.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+  for(const [key,id] of NAME_INDEX){
+    const key2 = key.replace(/\([^)]*\)/g,'').replace(/\s+/g,' ').trim();
+    if(key2 === k2) return id;
+  }
+  return null;
+}
+function importWideAoa(aoa){
+  if(!aoa || !aoa.length){ toast('Пустой файл'); return; }
+  /* 1. найти строку заголовков: там, где есть подряд идущие числа 1,2,3... */
+  let headRow = -1, weekCols = null;
+  for(let r=0; r<Math.min(aoa.length, 10); r++){
+    const row = aoa[r] || [];
+    const cols = [];
+    for(let c=0; c<row.length; c++){
+      const v = Number(String(row[c]).trim());
+      if(isFinite(v) && v >= 1 && v <= 60) cols.push([c, v]);
+    }
+    /* ищем непрерывную последовательность 1,2,3,... */
+    if(cols.length >= 3){
+      let best = null, run = [cols[0]];
+      for(let i=1; i<cols.length; i++){
+        if(cols[i][1] === run[run.length-1][1] + 1) run.push(cols[i]);
+        else { if(!best || run.length > best.length) best = run; run = [cols[i]]; }
+      }
+      if(!best || run.length > best.length) best = run;
+      if(best.length >= 3){ headRow = r; weekCols = best; break; }
+    }
+  }
+  if(headRow < 0 || !weekCols){ toast('Не нашёл строку заголовков с неделями 1..N'); return; }
 
+  /* 2. найти колонку с названием метрики: ищем в заголовке слово «Содержание» или «метрик» */
+  const head = aoa[headRow] || [];
+  let nameCol = -1, idCol = -1, unitCol = -1;
+  for(let c=0; c<head.length; c++){
+    const h = String(head[c]||'').toLowerCase();
+    if(nameCol < 0 && (h.includes('содержание') || h.includes('метрик') || h.includes('название'))) nameCol = c;
+    if(idCol < 0 && (h === 'номер' || h === 'id' || h.includes('№'))) idCol = c;
+    if(unitCol < 0 && h.includes('единиц')) unitCol = c;
+  }
+  if(nameCol < 0) nameCol = 2; /* по умолчанию колонка C */
+  if(idCol < 0) idCol = 0;     /* по умолчанию колонка A */
+
+  /* 3. пройти по строкам данных */
+  let written = 0, skipped = 0, formulas = 0;
+  const notFound = new Set();
+  const touched = new Set();
+  const rowsOut = [];
+
+  for(let r = headRow + 1; r < aoa.length; r++){
+    const row = aoa[r] || [];
+    const name = row[nameCol];
+    if(!name || !String(name).trim()) continue;
+    const idRaw = row[idCol];
+    let mid = null;
+    if(idRaw != null && String(idRaw).trim() !== ''){
+      const n = +idRaw;
+      if(isFinite(n) && byN(n)) mid = n;
+    }
+    if(!mid) mid = findMetricByName(name);
+    if(!mid){ notFound.add(String(name).trim()); skipped++; continue; }
+
+    if(!DB[mid]) DB[mid] = {};
+    let rowTouched = false;
+    weekCols.forEach(([c, w]) => {
+      const raw = row[c];
+      if(raw == null || raw === '') return;
+      const s = String(raw).trim();
+      if(s.startsWith('=')){ formulas++; return; }
+      const v = Number(s.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(v)) return;
+      if(IMP_MODE === 'empty' && DB[mid][w] != null) return;
+      DB[mid][w] = v; written++; rowTouched = true;
+      rowsOut.push({ metric_id: mid, week: w, val: v, updated_at: new Date().toISOString() });
+    });
+    if(rowTouched) touched.add(mid);
+  }
+
+  saveDB(); render();
+  pushValuesCloud(rowsOut);
+  let msg = 'Записано ячеек: '+written;
+  if(formulas) msg += ' · формулы пропущены: '+formulas;
+  if(notFound.size) msg += ' · не найдено метрик: '+notFound.size;
+  toast(msg);
+  if(notFound.size){
+    console.warn('Не сопоставлены метрики:', Array.from(notFound));
+  }
+}
+function importWideFile(file){
+  const isCsv = /\.csv$/i.test(file.name);
+  const r = new FileReader();
+  r.onerror = () => toast('Не удалось прочитать файл');
+  r.onload = e => {
+    try{
+      let aoa;
+      if(isCsv){
+        const text = String(e.target.result).replace(/^\uFEFF/,'');
+        aoa = text.split(/\r?\n/).map(l => l.split(';').map(s=>s.replace(/^"|"$/g,'').trim()));
+      } else {
+        if(typeof XLSX === 'undefined'){ toast('Excel-библиотека не загрузилась'); return; }
+        const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+        const ws = wb.Sheets[wb.SheetNames[0]];
+        aoa = XLSX.utils.sheet_to_json(ws, {header:1, raw:true, defval:''});
+      }
+      importWideAoa(aoa);
+    }catch(err){ console.error(err); toast('Файл не прочитан'); }
+  };
+  if(isCsv) r.readAsText(file, 'utf-8'); else r.readAsArrayBuffer(file);
+}
 /* ============ ДЕЙСТВИЯ (делегирование на document: переживают перерисовку) ============ */
 const ACTIONS = {
   bulk: () => openBulk(),
   expXlsx: () => exportExcel(),
   expPdf: () => exportPdf(),
-  imp: () => $('#impFile').click(),
+  impWide: () => { const f = $('#impWideFile'); f.value=''; f.click(); },
+  imp: () => $('#impFile'<input type="file" id="impWideFile" accept=".xlsx,.xls,.csv" hidden>).click(),
   clearAll: () => clearAllData(),
   addMetric: () => openMetric(null),
   newChart: () => openEditor(null),
@@ -1612,6 +1747,11 @@ document.addEventListener('click', e => {
 
 document.addEventListener('change', e => {
   if(e.target && e.target.id === 'impFile'){
+      if(e.target && e.target.id === 'impWideFile'){
+    const f = e.target.files[0];
+    if(f) importWideFile(f);
+    e.target.value = '';
+  }
     const f = e.target.files[0];
     if(f) importFile(f);
     e.target.value = '';

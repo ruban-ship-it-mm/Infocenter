@@ -256,115 +256,99 @@ button.edt{background:var(--fill);box-shadow:none;width:22px;min-height:22px;hei
   #printArea td,#printArea th{border:1px solid #999;padding:3px 5px}
   #printArea th{background:#E2E7E5}
 }
-  /* ===== ТЁМНАЯ ТЕМА: итоговый блок ===== */
+/* ===== СВЕТЛАЯ ТЕМА ===== */
 :root{
-  --bg:#0E1420; --card:#161E2D; --card-2:#1D2738;
-  --ink:#E8EEF2; --txt:#E8EEF2; --muted:#8A97A8;
-  --sep:rgba(255,255,255,.08); --fill:#1D2738; --fill2:#253046;
-  --p5477:#A2B8B0; --p5477-d:#7E978E; --p5477-soft:rgba(162,184,176,.16);
-  --p1945:#E0457B; --p1945-soft:rgba(224,69,123,.16);
-  --radius:18px;
-  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --bg:#F3F6F5; --card:#FFFFFF; --card-2:#EEF3F1;
+  --ink:#1F2D29; --txt:#1F2D29; --muted:#6B7A75;
+  --sep:rgba(31,45,41,.10); --fill:#EEF3F1; --fill2:#E2E9E6;
+  --p5477:#A2B8B0; --p5477-d:#7E978E; --p5477-soft:rgba(162,184,176,.22);
+  --p1945:#AC0B3D; --p1945-soft:rgba(172,11,61,.10);
+  --radius:18px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(31,45,41,.08);
 }
-body{
-  background:radial-gradient(1200px 600px at 10% -10%,#1B2640 0%,transparent 60%),var(--bg);
-  color:var(--ink);
-  font-weight:500;
-}
-h1,h2,h3,h4{color:var(--ink)}
-.top{background:rgba(14,20,32,.88);border-bottom:1px solid var(--sep)}
-.top h1{font-size:26px;font-weight:800;color:var(--ink)}
+body{background:linear-gradient(180deg,#F3F6F5,#E8EEEC);color:var(--ink);font-weight:500}
+.top{background:rgba(243,246,245,.92);border-bottom:1px solid var(--sep)}
+.top h1{color:var(--ink)}
 .eyebrow,.sub,.crumb,.hint,.bulk-help{color:var(--muted)}
-.year{background:linear-gradient(135deg,#C2185B,#7A0A2B);color:#fff;box-shadow:0 4px 12px rgba(194,24,91,.3)}
+.year{background:linear-gradient(135deg,#C2185B,#8E0C40);color:#fff}
 
-/* поля ввода */
-input[type=text],input[type=search],select,textarea,.bulk-area{
-  background:var(--card-2);color:var(--ink);box-shadow:0 0 0 1px var(--sep) inset;
-}
-input:focus,select:focus,textarea:focus{box-shadow:0 0 0 2px var(--p5477-d) inset}
-.pills select{background-color:var(--card-2);color:var(--ink)}
-.pills select.on{background-color:var(--p5477-d);color:#0E1420}
+input[type=text],input[type=search],select,textarea,.bulk-area{background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(31,45,41,.12) inset}
+.pills select{background-color:#fff;color:var(--ink)}
+.pills select.on{background-color:var(--p5477-d);color:#fff}
 
-/* кнопки */
-button{background:var(--card-2);color:var(--ink);box-shadow:none}
-button.primary{background:linear-gradient(135deg,#C2185B,#7A0A2B);color:#fff;box-shadow:0 6px 16px rgba(194,24,91,.35)}
-button.danger{color:#FF6B8A}
-button.ghost{background:var(--p5477-soft);color:var(--ink)}
-.seg-sm{background:var(--card-2)}
-.seg-sm button.on{background:var(--p5477-d);color:#0E1420}
+button{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+button.primary{background:linear-gradient(135deg,#7E978E,#5E7C74);color:#fff;box-shadow:0 4px 12px rgba(126,151,142,.35)}
+button.danger{color:var(--p1945)}
+button.ghost{background:var(--p5477-soft)}
+.seg-sm{background:var(--fill2)}
+.seg-sm button.on{background:var(--p5477-d);color:#fff}
 
-/* неделя */
-.week{background:var(--card);border-left:0;border-radius:var(--radius);box-shadow:var(--shadow)}
-.wk-sq{background:linear-gradient(135deg,#C2185B,#7A0A2B);box-shadow:0 8px 20px rgba(194,24,91,.35);border-radius:16px}
-.wk-now{background:var(--card-2);color:var(--ink)}
-.wk-info span.fill{color:var(--p5477)}
+.week{background:#fff;border-left:0;border-radius:var(--radius);box-shadow:var(--shadow)}
+.wk-sq{background:linear-gradient(135deg,#C2185B,#8E0C40);box-shadow:0 6px 16px rgba(194,24,91,.25);border-radius:16px}
+.wk-now{background:var(--fill);color:var(--ink)}
+.wk-info .fill{color:var(--p5477-d)}
 
-/* сводка */
-.sc{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px 12px}
+.sum-add{min-height:34px;width:34px;padding:0;font-size:20px;line-height:1;border-radius:50%}
+.sc{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 16px 12px}
 .sc::after{width:4px;border-radius:0 4px 4px 0}
-.sc-name{font-size:12.5px;color:var(--muted);font-weight:700}
+.sc-top{padding-right:28px}
+.sc-x{position:absolute;top:8px;right:8px;z-index:3;width:24px;height:24px;min-height:24px;padding:0;border-radius:50%;font-size:16px;line-height:1;background:var(--fill);color:var(--p1945);box-shadow:none}
+.sc-name{color:var(--muted);font-size:12.5px;font-weight:700}
 .sc-val{font-size:34px;font-weight:800;color:var(--ink)}
 .sc-meta{color:var(--muted)}
 .sc-bar{height:8px;border-radius:6px;background:var(--fill2)}
-.sc.ok::after{background:#4FD1A5}
-.sc.warn::after{background:#F5B942}
+.sc.ok::after{background:#4FA889}
+.sc.warn::after{background:#F0A520}
 .sc.bad::after{background:var(--p1945)}
-.sc.ok .sc-badge{background:rgba(79,209,165,.15);color:#4FD1A5}
-.sc.warn .sc-badge{background:rgba(245,185,66,.15);color:#F5B942}
+.sc.ok .sc-badge{background:rgba(79,168,137,.15);color:#2E7D60}
+.sc.warn .sc-badge{background:rgba(240,165,32,.18);color:#9A6200}
 .sc.bad .sc-badge{background:var(--p1945-soft);color:var(--p1945)}
-.sc.ok .sc-bar i{background:linear-gradient(90deg,#4FD1A5,#2FA884)}
-.sc.warn .sc-bar i{background:linear-gradient(90deg,#F5B942,#E08E1B)}
-.sc.bad .sc-bar i{background:linear-gradient(90deg,#E0457B,#AC0B3D)}
+.sc.ok .sc-bar i{background:linear-gradient(90deg,#4FA889,#2E7D60)}
+.sc.warn .sc-bar i{background:linear-gradient(90deg,#F0A520,#D98A00)}
+.sc.bad .sc-bar i{background:linear-gradient(90deg,#C2185B,#AC0B3D)}
 
-/* карточки и графики */
-.card,.hero{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
-.hero h2{font-size:20px;color:var(--ink)}
-.chip{background:var(--card);color:var(--muted);box-shadow:none}
-.chip.on{background:var(--p1945);color:#fff}
-.kpi{background:var(--card-2);border-radius:14px;box-shadow:none}
-.kpi .k-v{font-size:24px;color:var(--ink)}
-.kpi .k-d{color:var(--muted)}
-.delta.up{background:rgba(79,209,165,.18);color:#4FD1A5}
+.card,.hero{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero h2{color:var(--ink)}
+.chip{background:#fff;color:var(--muted);box-shadow:0 0 0 1px var(--sep) inset}
+.chip.on{background:var(--ink);color:#fff}
+.kpi{background:var(--p5477-soft);border-radius:14px;box-shadow:none}
+.kpi .k-v{color:var(--ink)}
+.delta.up{background:rgba(79,168,137,.18);color:#2E7D60}
 .delta.down{background:var(--p1945-soft);color:var(--p1945)}
-.ax,.axd{fill:#8A97A8}
-.axw{fill:#E8EEF2}
-.axu{fill:#E0457B}
-.vl{stroke:#161E2D}
-.lg{background:var(--card-2);color:var(--ink);box-shadow:none}
-.tip{background:rgba(22,30,45,.97);color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.5);border-top:0;border-radius:12px}
-.tt-h{color:var(--ink)}
+.ax,.axd{fill:#6B7A75}
+.axw{fill:#1F2D29}
+.axu{fill:#AC0B3D}
+.vl{stroke:#fff}
+.lg{background:var(--fill);color:var(--ink);box-shadow:none}
+.tip{background:rgba(255,255,255,.98);color:var(--ink);box-shadow:0 12px 30px rgba(0,0,0,.15);border-top:3px solid var(--p1945)}
 
-/* таблицы */
-.dt{background:var(--card);box-shadow:none}
-.dt th{background:var(--card-2);color:var(--muted)}
+.dt{background:#fff;box-shadow:0 0 0 1px var(--sep) inset}
+.dt th{background:var(--p5477-soft);color:var(--ink)}
 .dt td{border-bottom:1px solid var(--sep);color:var(--ink)}
-.dt td:first-child{background:var(--card)}
-.dt td.cur{background:rgba(255,214,10,.08)}
-.dt td.nil{color:#4A5668}
-.dt tr:hover td{background:var(--card-2)}
-th{background:var(--card);color:var(--muted)}
-td{background:var(--card);border-bottom:1px solid var(--sep)}
+.dt td:first-child{background:#fff}
+.dt td.cur{background:#FFFBE0}
+.dt td.nil{color:#9AA5A1}
+.dt tr:hover td{background:#F7FAF9}
+th{background:#fff;color:var(--muted)}
+td{background:#fff;border-bottom:1px solid var(--sep)}
 td.m{color:var(--ink)}
-td.c.cur{background:rgba(255,214,10,.07)}
-button.cb{background:rgba(162,184,176,.14);color:var(--ink)}
-button.cb.filled{background:rgba(162,184,176,.28)}
-button.cb.empty{background:transparent;box-shadow:inset 0 0 0 1px #3A4658;color:var(--muted)}
-.grp td{background:linear-gradient(90deg,rgba(162,184,176,.18),transparent);color:var(--p5477)}
+td.c.cur{background:#FFFBE0}
+button.cb{background:var(--p5477-soft);color:var(--ink)}
+button.cb.filled{background:rgba(162,184,176,.5)}
+button.cb.empty{background:transparent;box-shadow:inset 0 0 0 1px #bbb;color:var(--muted)}
+.grp td{background:linear-gradient(90deg,var(--p5477-soft),rgba(172,11,61,.05));color:var(--ink)}
 
-/* модалки и нижняя панель */
-.modal .bx{background:var(--card);color:var(--ink)}
-.modal .grab{background:#3A4658}
+.modal .bx{background:#EEF1F0;color:var(--ink)}
+.modal .grab{background:#bbb}
 .modal h4{color:var(--p1945)}
-.ml{background:var(--card-2)}
-.ml label{border-bottom:1px solid var(--sep)}
-.ed-row,.ed-prev{background:var(--card-2)}
-.ed-row select{background:var(--card);color:var(--ink)}
-.tabbar{background:rgba(22,30,45,.92);border-top:1px solid var(--sep);box-shadow:0 -10px 30px rgba(0,0,0,.4);border-radius:22px 22px 0 0}
+.ml{background:#fff}
+.ed-row,.ed-prev{background:#fff}
+.ed-row select{background:var(--fill);color:var(--ink)}
+.tabbar{background:rgba(255,255,255,.95);border-top:1px solid var(--sep);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
 .tabbar button{color:var(--muted);opacity:1}
-.tabbar button.on{background:linear-gradient(135deg,#C2185B,#7A0A2B);color:#fff}
-#toast{background:#E8EEF2;color:#0E1420}
-#sync{background:var(--card);color:var(--ink)}
-/* ===== конец блока ===== */
+.tabbar button.on{background:linear-gradient(135deg,#7E978E,#5E7C74);color:#fff}
+#toast{background:rgba(64,64,64,.94);color:#fff}
+#sync{background:#fff;color:var(--ink)}
+/* ===== конец светлой темы ===== */
 </style>
 </head>
 <body>
@@ -485,7 +469,21 @@ button.cb.empty{background:transparent;box-shadow:inset 0 0 0 1px #3A4658;color:
     </div>
   </div>
 </div>
-
+<div id="sumdlg" class="modal" role="dialog" aria-modal="true">
+  <div class="bx">
+    <div class="grab"></div>
+    <h4>Новая карточка сводки</h4>
+    <div class="sub2">Выберите метрику. План можно не указывать.</div>
+    <label>Метрика</label>
+    <select id="smFact" style="width:100%"></select>
+    <label>План (необязательно)</label>
+    <select id="smPlan" style="width:100%"></select>
+    <div class="r">
+      <button id="smCancel" type="button">Отмена</button>
+      <button class="primary" id="smOk" type="button">Добавить</button>
+    </div>
+  </div>
+</div>
 <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
 <input type="file" id="impWideFile" accept=".xlsx,.xls,.csv" hidden>
 <div id="printArea"></div>
@@ -737,7 +735,9 @@ const SUMMARY = [
   { fact:35,  plan:null, label:'Дебиторская задолженность' },
   { fact:7,   plan:null, label:'Простои: Печать' }
 ];
-
+let SUM_CFG = jload('ic27_summary', null);
+if(!Array.isArray(SUM_CFG)) SUM_CFG = SUMMARY.slice();
+const saveSum = () => jsave('ic27_summary', SUM_CFG);
 /* ============ КОНФИГУРАЦИЯ ГРАФИКОВ ============ */
 const CHARTS = [
   {b:"Развитие", t:"Выручка ПОФ с накоплением", s:[[64,"bar",0],[116,"line",0],[56,"line",0],[117,"line",0]]},
@@ -1029,7 +1029,7 @@ function cardStatus(v, plan, d, dir){
 }
 function renderSummary(){
   const ws = winChart();
-  const cards = SUMMARY.map(it => {
+  const cards = SUM_CFG.map((it, idx) => {
     const m = byN(it.fact);
     if(!m || !metricOK(m, true)) return '';
     let k = UI.end, v = get(it.fact, k);
@@ -1042,8 +1042,9 @@ function renderSummary(){
     const d = deltaInfo(v, p, dir);
     const st = cardStatus(v, plan, d, dir);
     const pct = (plan && plan !== 0) ? (v/plan*100) : null;
-    const color = st.cls === 'ok' ? '#7E978E' : st.cls === 'warn' ? '#FF9500' : '#AC0B3D';
+    const color = st.cls === 'ok' ? '#4FD1A5' : st.cls === 'warn' ? '#F5B942' : '#E0457B';
     return '<div class="sc '+st.cls+'">'
+      + '<button class="sc-x" type="button" data-sumdel="'+idx+'" aria-label="Удалить карточку">−</button>'
       + '<div class="sc-top"><div class="sc-name">'+esc(it.label)+'</div><div class="sc-badge">'+esc(st.label)+'</div></div>'
       + '<div class="sc-val">'+fmt(v)+'<span class="u">'+esc(m.u)+'</span></div>'
       + '<div class="sc-meta">'+deltaHTML(d)+'<span>нед. '+k+'</span>'
@@ -1054,11 +1055,32 @@ function renderSummary(){
       + '<button class="sc-go" type="button" data-openchart aria-label="Открыть график"></button>'
       + '</div>';
   }).filter(Boolean);
-  let h = '<div class="sum-head"><h2>Ключевые показатели</h2><div class="st">нед. '+UI.end+' · '+wRange(UI.end)+'</div></div>';
-  h += cards.length ? '<div class="sum-grid">'+cards.join('')+'</div>' : '<div class="card empty">Нет данных по выбранным фильтрам</div>';
+  let h = '<div class="sum-head"><h2>Ключевые показатели</h2>'
+    + '<div style="display:flex;gap:8px;align-items:center">'
+    + '<div class="st">нед. '+UI.end+' · '+wRange(UI.end)+'</div>'
+    + '<button class="primary sum-add" type="button" data-act="addSum" aria-label="Добавить карточку">+</button>'
+    + '</div></div>';
+  h += cards.length ? '<div class="sum-grid">'+cards.join('')+'</div>' : '<div class="card empty">Нет карточек. Нажмите «+», чтобы добавить показатель.</div>';
   $('#view').innerHTML = h;
 }
-
+function openSumDialog(){
+  const opts = METRICS.map(m => '<option value="'+m.id+'">'+esc(m.f)+' ['+esc(m.u)+']</option>').join('');
+  $('#smFact').innerHTML = opts;
+  $('#smPlan').innerHTML = '<option value="">без плана</option>' + opts;
+  $('#sumdlg').classList.add('on');
+}
+function closeSumDialog(){ $('#sumdlg').classList.remove('on'); }
+function saveSumDialog(){
+  const fact = +$('#smFact').value;
+  const planV = $('#smPlan').value;
+  if(!fact){ toast('Выберите метрику'); return; }
+  if(SUM_CFG.some(x => x.fact === fact)){ toast('Такая карточка уже есть'); return; }
+  SUM_CFG.push({ fact, plan: planV ? +planV : null, label: byN(fact).f });
+  saveSum(); closeSumDialog(); render(); toast('Карточка добавлена');
+}
+function removeSum(i){
+  SUM_CFG.splice(i, 1); saveSum(); render();
+}
 /* ============ ГРАФИКИ ============ */
 function renderCharts(){
   const q = UI.q.toLowerCase();
@@ -1088,7 +1110,6 @@ function renderCharts(){
     +   '</div>'
     +   kpis(c.eff)
     +   '<div class="cw" data-chart="main"></div>'
-    +   '<div class="leg">'+legend(c.eff)+'</div>'
     +   '<div class="tbl-wrap">'+dataTable(c.eff, ws)+'</div>'
     + '</section>';
   bindChartSwipe();
@@ -1708,6 +1729,7 @@ function importWideFile(file){
 }
 /* ============ ДЕЙСТВИЯ (делегирование на document: переживают перерисовку) ============ */
 const ACTIONS = {
+  addSum: () => openSumDialog(),
   bulk: () => openBulk(),
   expXlsx: () => exportExcel(),
   expPdf: () => exportPdf(),
@@ -1725,6 +1747,8 @@ const ACTIONS = {
 };
 
 document.addEventListener('click', e => {
+  const sd = t.closest && t.closest('[data-sumdel]');
+  if(sd){ removeSum(+sd.dataset.sumdel); return; }
   const t = e.target;
   const hit = sel => t.closest && t.closest(sel);
 
@@ -1834,6 +1858,9 @@ function bindEvents(){
   });
   let rt = null;
   window.addEventListener('resize', ()=>{ clearTimeout(rt); rt = setTimeout(mountCharts, 120); });
+  $('#smOk').onclick = saveSumDialog;
+  $('#smCancel').onclick = closeSumDialog;
+  $('#sumdlg').addEventListener('mousedown', e => { if(e.target.id === 'sumdlg') closeSumDialog(); });
 }
 
 /* ============ INIT ============ */

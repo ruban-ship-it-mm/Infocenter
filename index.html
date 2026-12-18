@@ -1747,17 +1747,16 @@ document.addEventListener('click', e => {
 
 document.addEventListener('change', e => {
   if(e.target && e.target.id === 'impFile'){
-      if(e.target && e.target.id === 'impWideFile'){
-    const f = e.target.files[0];
-    if(f) importWideFile(f);
-    e.target.value = '';
-  }
     const f = e.target.files[0];
     if(f) importFile(f);
     e.target.value = '';
   }
+  if(e.target && e.target.id === 'impWideFile'){
+    const f = e.target.files[0];
+    if(f) importWideFile(f);
+    e.target.value = '';
+  }
 });
-
 function bindEvents(){
   $('#wk').oninput = e => { UI.end = +e.target.value; render(); };
   $('#toNow').onclick = () => { UI.end = latestWeek(); render(); };

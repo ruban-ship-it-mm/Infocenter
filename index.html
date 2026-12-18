@@ -1242,7 +1242,7 @@ async function saveMetricDialog(){
     METRICS.push(m);
     await saveMetricCloud(m);
   }
-  NAME_INDEX = null
+  NAME_INDEX = null;
   closeMetric(); refreshFilters(); render(); toast('Сохранено');
 }
 function removeMetric(id){
@@ -1252,7 +1252,7 @@ function removeMetric(id){
   METRICS = METRICS.filter(x=>x.id!==id); delete DB[id];
   CUSTOM = CUSTOM.map(c=>({ ...c, s:(c.s||[]).filter(x=>(Array.isArray(x)?x[0]:x.n)!==id) })).filter(c=>c.s.length);
   Object.keys(OVERRIDES).forEach(k=>{ OVERRIDES[k] = OVERRIDES[k].filter(x=>(Array.isArray(x)?x[0]:x.n)!==id); });
-  NAME_INDEX = null
+  NAME_INDEX = null;
   saveM(); saveDB(); saveC(); saveO();
   refreshFilters(); render();
 }
@@ -1509,68 +1509,49 @@ function findMetricByName(name){
 }
 function importWideAoa(aoa){
   if(!aoa || !aoa.length){ toast('Пустой файл'); return; }
-  /* 1. найти строку заголовков: там, где есть подряд идущие числа 1,2,3... */
+
+  /* 1. строка заголовков: подряд идущие числа 1,2,3... (недели) */
   let headRow = -1, weekCols = null;
-  for(let r=0; r<Math.min(aoa.length, 10); r++){
+  for(let r = 0; r < Math.min(aoa.length, 10); r++){
     const row = aoa[r] || [];
     const cols = [];
-    for(let c=0; c<row.length; c++){
+    for(let c = 0; c < row.length; c++){
       const v = Number(String(row[c]).trim());
       if(isFinite(v) && v >= 1 && v <= 60) cols.push([c, v]);
     }
-    /* ищем непрерывную последовательность 1,2,3,... */
- if(cols.length >= 3){
-  let best = null, run = [cols[0]];
-  for(let i=1; i<cols.length; i++){
-    if(cols[i][1] === run[run.length-1][1] + 1) run.push(cols[i]);
-    else { if(!best || run.length > best.length) best = run; run = [cols[i]]; }
-  }
-  if(!best || run.length > best.length) best = run;
-  if(best.length >= 3){ headRow = r; weekCols = best; break; }
-}
+    if(cols.length >= 3){
+      let best = null, run = [cols[0]];
+      for(let i = 1; i < cols.length; i++){
+        if(cols[i][1] === run[run.length-1][1] + 1) run.push(cols[i]);
+        else { if(!best || run.length > best.length) best = run; run = [cols[i]]; }
+      }
+      if(!best || run.length > best.length) best = run;
+      if(best.length >= 3){ headRow = r; weekCols = best; break; }
+    }
   }
   if(headRow < 0 || !weekCols){ toast('Не нашёл строку заголовков с неделями 1..N'); return; }
 
-  /* 2. найти колонку с названием метрики: ищем в заголовке слово «Содержание» или «метрик» */
+  /* 2. колонка с названием метрики */
   const head = aoa[headRow] || [];
-  let nameCol = -1, idCol = -1, unitCol = -1;
-  for(let c=0; c<head.length; c++){
-  const h = String(head[c]||'').toLowerCase();
-  if(nameCol < 0 && (h.includes('содержание') || h.includes('метрик') || h.includes('название'))) nameCol = c;
-}
-  if(nameCol < 0) nameCol = 2; /* по умолчанию колонка C */
-  if(idCol < 0) idCol = 0;     /* по умолчанию колонка A */
+  let nameCol = -1;
+  for(let c = 0; c < head.length; c++){
+    const h = String(head[c] || '').toLowerCase();
+    if(nameCol < 0 && (h.includes('содержание') || h.includes('метрик') || h.includes('название'))) nameCol = c;
+  }
+  if(nameCol < 0) nameCol = 2;
 
-  /* 3. пройти по строкам данных */
+  /* 3. строки данных: сопоставление только по названию */
   let written = 0, skipped = 0, formulas = 0;
   const notFound = new Set();
   const touched = new Set();
   const rowsOut = [];
 
-  for (let r = headRow + 1; r < aoa.length; r++){
-  const row = aoa[r] || [];
-  const name = String(row[nameCol] || '').trim();
-  if (name.length < 3) continue;
-  const mid = findMetricByName(name);
-  if (!mid){ notFound.add(name); skipped++; continue; }
-  if(!DB[mid]) DB[mid] = {};
-  let rowTouched = false;
-  weekCols.forEach(([c, w]) => {
-    const raw = row[c];
-    if(raw == null || raw === '') return;
-    const s = String(raw).trim();
-    if(s.startsWith('=')){ formulas++; return; }
-    const v = Number(s.replace(/\s/g,'').replace(',','.'));
-    if(!isFinite(v)) return;                 /* #REF! и пустые пропускаются */
-    if(IMP_MODE === 'empty' && DB[mid][w] != null) return;
-    DB[mid][w] = v; written++; rowTouched = true;
-    rowsOut.push({ metric_id: mid, week: w, val: v, updated_at: new Date().toISOString() });
-  });
-  if(rowTouched) touched.add(mid);
-}
-    if(!mid) mid = findMetricByName(name);
-    if(!mid){ notFound.add(String(name).trim()); skipped++; continue; }
-
+  for(let r = headRow + 1; r < aoa.length; r++){
+    const row = aoa[r] || [];
+    const name = String(row[nameCol] || '').trim();
+    if(name.length < 3) continue;
+    const mid = findMetricByName(name);
+    if(!mid){ notFound.add(name); skipped++; continue; }
     if(!DB[mid]) DB[mid] = {};
     let rowTouched = false;
     weekCols.forEach(([c, w]) => {
@@ -1579,7 +1560,7 @@ function importWideAoa(aoa){
       const s = String(raw).trim();
       if(s.startsWith('=')){ formulas++; return; }
       const v = Number(s.replace(/\s/g,'').replace(',','.'));
-      if(!isFinite(v)) return;
+      if(!isFinite(v)) return;               /* #REF! и текст пропускаются */
       if(IMP_MODE === 'empty' && DB[mid][w] != null) return;
       DB[mid][w] = v; written++; rowTouched = true;
       rowsOut.push({ metric_id: mid, week: w, val: v, updated_at: new Date().toISOString() });
@@ -1589,13 +1570,12 @@ function importWideAoa(aoa){
 
   saveDB(); render();
   pushValuesCloud(rowsOut);
-  let msg = 'Записано ячеек: '+written;
-  if(formulas) msg += ' · формулы пропущены: '+formulas;
-  if(notFound.size) msg += ' · не найдено метрик: '+notFound.size;
+  let msg = 'Записано ячеек: ' + written;
+  if(formulas) msg += ' · формулы пропущены: ' + formulas;
+  if(notFound.size) msg += ' · не найдено метрик: ' + notFound.size;
   toast(msg);
-  if(notFound.size){
-    console.warn('Не сопоставлены метрики:', Array.from(notFound));
-  }
+  if(notFound.size) console.warn('Не сопоставлены метрики:', Array.from(notFound));
+}
 }
 function importWideFile(file){
   const isCsv = /\.csv$/i.test(file.name);

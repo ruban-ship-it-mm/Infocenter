@@ -378,6 +378,7 @@ button.edt{background:var(--fill);box-shadow:none;width:22px;min-height:22px;hei
 </div>
 
 <input type="file" id="impFile" accept=".xlsx,.xls,.csv" hidden>
+<input type="file" id="impWideFile" accept=".xlsx,.xls,.csv" hidden>
 <div id="printArea"></div>
 <div id="toast"></div>
 
@@ -506,13 +507,13 @@ const RAW_BASE = `Развитие|Отдел продаж|Мониторинг 
 Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Китай|т|Сотрудник департамента закупок|down
 Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Кама|т|Сотрудник департамента закупок|down
 Закупки|Департамент закупок|Объем открытых (размещенных, но еще не поставленных) заказов сырья ПОГ Прочее|т|Сотрудник департамента закупок|down
-ДПиПП|Руководитель ДПиПП|Соответсткие запрошенной дате (наряды)|шт|Руководитель ДПиПП|up
+ДПиПП|Руководитель ДПиПП|Соответствие запрошенной дате (наряды)|шт|Руководитель ДПиПП|up
 ДПиПП|Руководитель ДПиПП|Соответствие запрошенной дате|%|Руководитель ДПиПП|up
 Производство|Производственный департамент|Флексо выпуск в неделю 2026|л|Директор по производству ПОФ|up
 Производство|Производственный департамент|Флексо выпуск накопление на дату 2026|л|Директор по производству ПОФ|up
 Производство|Производственный департамент|Офсет накопление 2026|л|Директор по производству ПОФ|up
 Производство|Производственный департамент|Общее кол-во отпечатанных листов 2026|л|Директор по производству ПОФ|up
-Производство|Производственный департамент|ПОГ 2026 выработка накопление|a|Директор по производству ПОГ|up`;
+Производство|Производственный департамент|ПОГ 2026 выработка накопление|м пог|Директор по производству ПОГ|up`;
 
 const RAW_EXTRA = `Развитие|Отдел продаж|Цель нарастающим итогом ПОФ|млн. р|Контролер|up
 Развитие|Отдел продаж|Выручка ПОФ 2025 (накопление)|млн. р|Контролер|up
@@ -552,8 +553,14 @@ const toRows = s => s.split('\n').map(r=>r.trim()).filter(Boolean).map(r=>r.spli
 const ALL_M_BASE = toRows(RAW_BASE).concat(toRows(RAW_EXTRA)).concat(toRows(RAW_EXTRA2));
 
 /* ============ СОСТОЯНИЕ ============ */
-const YEAR = 2027, WEEKS = 52, MAX_SERIES = 10, CHART_WEEKS = 7, DEMO_WEEKS = 12;
-const LS = { m:'ic27_metrics', d:'ic27_data', c:'ic27_custom', o:'ic27_overrides', cl:'ic27_cleared' };
+const YEAR = 2027, WEEKS = 52, MAX_SERIES = 10, CHART_WEEKS = 7;
+const LS = { m:'ic27_metrics', d:'ic27_data', c:'ic27_custom', o:'ic27_overrides' };
+/* одноразовая очистка демо-значений, сохранённых в браузере раньше */
+if (!localStorage.getItem('ic27_clean_v2')) {
+  localStorage.removeItem('ic27_data');
+  localStorage.removeItem('ic27_cleared');
+  localStorage.setItem('ic27_clean_v2', '1');
+}
 const PAL = ['#AC0B3D','#7E978E','#3E4F4B','#FF9500','#007AFF','#34C759','#AF52DE','#5AC8FA','#A2845E','#00C7BE'];
 const TITLES = { summary:'Сводка', charts:'Графики', input:'Ввод данных', build:'Мои графики' };
 const $ = s => document.querySelector(s);
@@ -659,112 +666,6 @@ const CHARTS = [
   {b:"Планирование производства", t:"Планируемый объем производства ПОГ (млн м)", s:[[102,"bar",0],[139,"target",0]]},
   {b:"Закупки", t:"Кол-во заказанного сырья ПОФ (т)", s:[[101,"stack",0],[103,"stack",0],[104,"stack",0],[105,"stack",0],[147,"line",0]]}
 ];
-
-/* ============ ДЕМО-ДАННЫЕ ============ */
-const SEED = {
-  64:[6316,6502,6669,6823,6946,7110,7258,7377],
-  116:[7318.5,7497,7675.5,7854,8032.5,8211,8389.5,8568],
-  56:[183,186,167,154,123,164,148,119],
-  117:[6226,6401,6571,6743,6905,7088,7260,7413],
-  125:[239771183,246189909,251618609,257915011,264715855,270530936,275884892,281291377],
-  114:[258007067,264808860,271911779,278910971,286159860,293273726,300574487,307183731],
-  65:[3121,3156,3181,3259,3305,3348,3427,3467],
-  118:[4658,4771,4885,4998,5112,5226,5339,5453],
-  57:[34.5,35.5,25,40,40,43,55,40],
-  119:[4038,4137,4238,4311,4394,4483,4595,4676],
-  126:[88646000,90346000,92726000,94586000,96586000,99046000,100746000,102746000],
-  115:[72386000,73606000,74656000,76456000,77177000,78407000,79607000,81207000],
-  35:[1781,1902,1957,1961,1831,1838,1828,1813],
-  36:[46.6,78.9,94.8,85.7,70.1,88.2,98.8,103.9],
-  37:[2.62,4.15,4.84,4.37,3.83,4.80,5.40,5.73],
-  123:[47,73,36,19,9,17,48,41],
-  122:[16,9,8,5,5,3,7,16],
-  121:[3,3,2,0,0,5,3,10],
-  120:[1,0,1,0,0,5,2,0],
-  3:[67,85,47,24,14,30,60,67],
-  124:[71,90,96,100,78,83,95,92.5],
-  5:[29.2,34.1,35.2,33.2,33.2,37.8,40.5,42.3],
-  4:[14.3,15.2,15.2,16.6,16.7,16.7,17.5,18.2],
-  23:[106,70,75,80,60,82,80,84],
-  127:[85,85,85,85,85,85,85,85],
-  24:[8700,8900,8950,8900,8550,8700,8400,8230],
-  128:[9200,9200,9200,9200,9200,9200,9200,9200],
-  25:[7587,8040,8336,8636,0,9367,9721,10210],
-  26:[2205,1856,1682,1491,0,1304,1453,1496],
-  87:[1300,1144,1040,996,0,975,971,949],
-  129:[7527,8001,8059,8379,8690,9345,9625,9969],
-  130:[11730,11730,11730,11730,11730,11730,11730,11730],
-  131:[59,63,63,66,68,73,82,85],
-  132:[1523,1902,2140,2046,2027,1868,1834,1976],
-  133:[287,499,528,549,430,281,273,340],
-  134:[53,80,83,65,76,78,89,92],
-  135:[12,18,24,21,18,17,22,15],
-  136:[2500,2500,2500,2500,2500,2500,2500,2500],
-  137:[700,700,700,700,700,700,700,700],
-  27:[36.9,39.0,38.3,35.6,36.1,32.0,29.1,26.1],
-  138:[17,17,17,17,17,17,17,17],
-  140:[35.4,38.3,35.6,36.1,32.0,29.0,26.1,24.8],
-  141:[5.5,7.4,7.2,6.6,5.7,6.2,5.6,5.4],
-  142:[4.2,3.3,3.5,4.1,4.0,3.7,3.8,5.4],
-  143:[46.6,49.3,46.0,47.7,41.4,37.0,34.7,33.0],
-  144:[13.4,14.2,13.2,13.1,11.8,11.0,11.4,10.4],
-  145:[207.7,243.3,234.0,229.1,208.2,220.0,209.6,201.0],
-  146:[25.5,23.8,23.0,21.9,19.8,18.7,17.5,15.6],
-  102:[4.0,4.5,3.3,3.5,4.2,4.0,3.8,3.8],
-  139:[13.8,13.8,13.8,13.8,13.8,13.8,13.8,13.8],
-  101:[3353,5408,5252,5051,4672,5554,5836,5450],
-  103:[3942,3942,3467,3399,3012,2226,2040,1885],
-  104:[1350,1350,1981,1645,1790,1657,2105,2470],
-  105:[643,685,765,1095,768,777,874,880],
-  147:[9288,11385,11465,11190,10242,10214,10855,10685]
-};
-const getCleared = () => { const c = jload(LS.cl, {all:false, ids:[]}); return { all: !!c.all, ids: Array.isArray(c.ids) ? c.ids : [] }; };
-const demoOff = id => { const c = getCleared(); return c.all || c.ids.indexOf(id) >= 0; };
-function seedDemoData(){
-  let added = 0;
-  Object.keys(SEED).forEach(id => {
-    const mid = +id;
-    if(demoOff(mid)) return;
-    if(!DB[mid] || Object.keys(DB[mid]).length === 0){
-      DB[mid] = {};
-      SEED[id].forEach((v,i) => { DB[mid][i+1] = v; });
-      added++;
-    }
-  });
-  if(added) saveDB();
-}
-function rng(seed){
-  let s = (seed>>>0) || 2463534242;
-  return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
-}
-function demoRange(m){
-  const u = (m.u||'').toLowerCase().trim();
-  if(u.indexOf('%') === 0) return {lo:40, hi:95, int:false};
-  if(u==='шт' || u==='пал шт') return {lo:0, hi:60, int:true};
-  if(u==='руб') return {lo:50000, hi:900000, int:true};
-  if(u.indexOf('млн')===0) return {lo:5, hi:120, int:false};
-  if(u==='т') return {lo:20, hi:800, int:false};
-  if(u==='л') return {lo:50000, hi:400000, int:true};
-  if(u==='м' || u==='м пог' || u==='м/час' || u==='a') return {lo:1000, hi:9000, int:true};
-  if(u==='мин' || u==='ч' || u.indexOf('мин/')===0) return {lo:5, hi:120, int:false};
-  if(u==='шт/час' || u==='л/час') return {lo:100, hi:2000, int:true};
-  return {lo:10, hi:500, int:false};
-}
-function fillDemoAll(weeks){
-  weeks = weeks || DEMO_WEEKS;
-  METRICS.forEach(m => {
-    if(demoOff(m.id)) return;
-    DB[m.id] = DB[m.id] || {};
-    const r = rng(m.id*7919 + 13), R = demoRange(m);
-    const known = Object.keys(DB[m.id]).map(Number).sort((a,b)=>a-b);
-    let v = known.length ? DB[m.id][known[0]] : R.lo + (R.hi - R.lo) * r();
-    for(let w = 1; w <= weeks; w++){
-      v = Math.max(R.lo, Math.min(R.hi, v * (1 + (r() - 0.5) * 0.16)));
-      if(DB[m.id][w] == null) DB[m.id][w] = R.int ? Math.round(v) : Math.round(v*100)/100;
-    }
-  });
-  saveDB();
-}
 /* текущая неделя = последняя неделя, где есть хотя бы одно значение */
 function latestWeek(){
   let best = 1;
@@ -824,10 +725,10 @@ function drawChart(el, raw, weeks){
   const lines = series.filter(s=>s.t!=='bar' && s.t!=='stack');
   const labelsOn = series.length <= 2 && bw >= 38;
   const cur = n-1;
-
+  const uid = 'c' + Math.random().toString(36).slice(2,8);
   let g = '<svg width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg"><defs>';
   series.forEach(s=>{ const c = col(s);
-    g += '<linearGradient id="g'+series.indexOf(s)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+c+'" stop-opacity=".30"/><stop offset="100%" stop-color="'+c+'" stop-opacity="0"/></linearGradient>';
+    g += '<linearGradient id="'+uid+'g'+series.indexOf(s)+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="'+c+'" stop-opacity=".30"/><stop offset="100%" stop-color="'+c+'" stop-opacity="0"/></linearGradient>';
   });
   g += '</defs>';
   g += '<rect x="'+(ML+bw*cur).toFixed(1)+'" y="'+MT+'" width="'+bw.toFixed(1)+'" height="'+ph+'" rx="8" fill="#FFD60A" fill-opacity=".30"/>';
@@ -897,7 +798,7 @@ function drawChart(el, raw, weeks){
     if(!d) return;
     if(s.t !== 'target'){
       const area = d + ' L ' + X(n-1).toFixed(1) + ' ' + (MT+ph).toFixed(1) + ' L ' + X(0).toFixed(1) + ' ' + (MT+ph).toFixed(1) + ' Z';
-      g += '<path d="'+area+'" fill="url(#g'+idx+')"/>';
+      g += '<path d="'+area+'" fill="url(#'+uid+'g'+idx+')";
     }
     g += '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"'+(s.t==='target'?' stroke-dasharray="8 6"':'')+'/>';
     g += dots + labels;
@@ -1200,17 +1101,19 @@ async function saveValue(metricId, week, val){
   if(!SB_OK) return;
   showSync(true);
   try{
-    if(val==null) await sb.from('values').delete().eq('metric_id',metricId).eq('week',week);
-    else await sb.from('values').upsert({ metric_id:metricId, week, val, updated_at:new Date().toISOString() });
+    const res = (val==null)
+      ? await sb.from('values').delete().eq('metric_id',metricId).eq('week',week)
+      : await sb.from('values').upsert({ metric_id:metricId, week, val, updated_at:new Date().toISOString() }, { onConflict:'metric_id,week' });
+    if(res.error) throw res.error;
   }catch(err){ console.error(err); toast('Не сохранилось в облако'); }
   finally { showSync(false); }
 }
-async function saveMetricCloud(m){ saveM(); if(!SB_OK) return; showSync(true); try{ await sb.from('metrics').upsert(m); }catch(e){ console.error(e); } finally { showSync(false); } }
-async function deleteMetricCloud(id){ if(!SB_OK) return; showSync(true); try{ await sb.from('metrics').delete().eq('id',id); await sb.from('values').delete().eq('metric_id',id); }catch(e){} finally { showSync(false); } }
 function pushValuesCloud(rows){
   if(!SB_OK || !rows.length) return;
   showSync(true);
-  sb.from('values').upsert(rows).then(()=>{},()=>{}).finally(()=>showSync(false));
+  sb.from('values').upsert(rows, { onConflict:'metric_id,week' })
+    .then(r => { if(r.error){ console.error(r.error); toast('Облако: ошибка сохранения'); } })
+    .finally(() => showSync(false));
 }
 function allRowsCloud(){
   const rows = [];
@@ -1222,18 +1125,24 @@ function allRowsCloud(){
 function clearAllData(){
   if(!confirm('Удалить ВСЕ введённые значения за все недели и все метрики?')) return;
   if(!confirm('Это действие нельзя отменить. Продолжить?')) return;
-  DB = {}; saveDB();
-  jsave(LS.cl, {all:true, ids:[]});
-  render(); toast('Все значения очищены');
-  if(SB_OK){ showSync(true); sb.from('values').delete().gte('metric_id', 0).then(()=>{},()=>{}).finally(()=>showSync(false)); }
+  DB = {}; saveDB(); render(); toast('Все значения очищены');
+  if(SB_OK){
+    showSync(true);
+    sb.from('values').delete().gte('metric_id', 0)
+      .then(r => { if(r.error) toast('Облако: ошибка очистки'); })
+      .finally(() => showSync(false));
+  }
 }
 function clearMetricRow(id){
   const m = byN(id);
   if(!confirm('Очистить все значения метрики «'+(m?m.f:'')+'»?')) return;
-  delete DB[id]; saveDB();
-  const c = getCleared(); if(c.ids.indexOf(id) < 0) c.ids.push(id); jsave(LS.cl, c);
-  render(); toast('Строка очищена');
-  if(SB_OK){ showSync(true); sb.from('values').delete().eq('metric_id', id).then(()=>{},()=>{}).finally(()=>showSync(false)); }
+  delete DB[id]; saveDB(); render(); toast('Строка очищена');
+  if(SB_OK){
+    showSync(true);
+    sb.from('values').delete().eq('metric_id', id)
+      .then(r => { if(r.error) toast('Облако: ошибка очистки'); })
+      .finally(() => showSync(false));
+  }
 }
 
 /* ============ МАССОВОЕ ЗАПОЛНЕНИЕ ============ */
@@ -1333,6 +1242,7 @@ async function saveMetricDialog(){
     METRICS.push(m);
     await saveMetricCloud(m);
   }
+  NAME_INDEX = null
   closeMetric(); refreshFilters(); render(); toast('Сохранено');
 }
 function removeMetric(id){
@@ -1342,6 +1252,7 @@ function removeMetric(id){
   METRICS = METRICS.filter(x=>x.id!==id); delete DB[id];
   CUSTOM = CUSTOM.map(c=>({ ...c, s:(c.s||[]).filter(x=>(Array.isArray(x)?x[0]:x.n)!==id) })).filter(c=>c.s.length);
   Object.keys(OVERRIDES).forEach(k=>{ OVERRIDES[k] = OVERRIDES[k].filter(x=>(Array.isArray(x)?x[0]:x.n)!==id); });
+  NAME_INDEX = null
   saveM(); saveDB(); saveC(); saveO();
   refreshFilters(); render();
 }
@@ -1528,21 +1439,25 @@ async function loadFromCloud(){
   if(!SB_OK) return;
   showSync(true);
   try{
-    const res = await sb.from('metrics').select('*');
-    const met = res.data;
-    if(met && met.length){
-      METRICS = met.sort((a,b)=>a.id-b.id).map(m=>Object.assign({dir:'up'}, m));
+    const mres = await sb.from('metrics').select('*');
+    if(mres.error) throw mres.error;
+    if(mres.data && mres.data.length){
+      METRICS = mres.data.sort((a,b)=>a.id-b.id).map(m=>Object.assign({dir:'up'}, m));
     } else {
       const rows = ALL_M_BASE.map((m,i)=>({id:i+1,b:m[0],d:m[1],f:m[2],u:m[3],o:m[4],dir:(m[5]||'up'),builtin:true}));
-      await sb.from('metrics').upsert(rows);
+      const up = await sb.from('metrics').upsert(rows);
+      if(up.error) throw up.error;
       METRICS = rows;
     }
+    NAME_INDEX = null;
     saveM();
     const vres = await sb.from('values').select('metric_id,week,val');
+    if(vres.error) throw vres.error;
     DB = {};
     (vres.data||[]).forEach(r=>{ if(!DB[r.metric_id]) DB[r.metric_id]={}; DB[r.metric_id][r.week]=r.val; });
     saveDB();
     const cres = await sb.from('charts').select('*');
+    if(cres.error) throw cres.error;
     CUSTOM = (cres.data||[]).map(c=>({id:c.id,b:c.b,t:c.t,s:c.s||[]}));
     saveC();
   }catch(err){
@@ -1632,16 +1547,27 @@ function importWideAoa(aoa){
   const touched = new Set();
   const rowsOut = [];
 
-  for(let r = headRow + 1; r < aoa.length; r++){
-    const row = aoa[r] || [];
-    const name = row[nameCol];
-    if(!name || !String(name).trim()) continue;
-    const idRaw = row[idCol];
-    let mid = null;
-    if(idRaw != null && String(idRaw).trim() !== ''){
-      const n = +idRaw;
-      if(isFinite(n) && byN(n)) mid = n;
-    }
+  for (let r = headRow + 1; r < aoa.length; r++){
+  const row = aoa[r] || [];
+  const name = String(row[nameCol] || '').trim();
+  if (name.length < 3) continue;
+  const mid = findMetricByName(name);
+  if (!mid){ notFound.add(name); skipped++; continue; }
+  if(!DB[mid]) DB[mid] = {};
+  let rowTouched = false;
+  weekCols.forEach(([c, w]) => {
+    const raw = row[c];
+    if(raw == null || raw === '') return;
+    const s = String(raw).trim();
+    if(s.startsWith('=')){ formulas++; return; }
+    const v = Number(s.replace(/\s/g,'').replace(',','.'));
+    if(!isFinite(v)) return;                 /* #REF! и пустые пропускаются */
+    if(IMP_MODE === 'empty' && DB[mid][w] != null) return;
+    DB[mid][w] = v; written++; rowTouched = true;
+    rowsOut.push({ metric_id: mid, week: w, val: v, updated_at: new Date().toISOString() });
+  });
+  if(rowTouched) touched.add(mid);
+}
     if(!mid) mid = findMetricByName(name);
     if(!mid){ notFound.add(String(name).trim()); skipped++; continue; }
 
@@ -1702,7 +1628,10 @@ const ACTIONS = {
   clearAll: () => clearAllData(),
   addMetric: () => openMetric(null),
   newChart: () => openEditor(null),
-  editSeries: () => openEditor(SLIDE.list[SLIDE.idx]),
+  editSeries: () => {
+  const c = SLIDE.list[SLIDE.idx];
+  if (c) openEditor(c); else toast('Нет графика по фильтру');
+},
   prevChart: () => { SLIDE.idx = (SLIDE.idx-1+SLIDE.list.length)%SLIDE.list.length; render(); },
   nextChart: () => { SLIDE.idx = (SLIDE.idx+1)%SLIDE.list.length; render(); }
 };
@@ -1824,12 +1753,9 @@ async function init(){
   bindEvents();
   refreshFilters(); render();
   $('#conn').textContent = SB_OK ? 'Генеральный директор · облако' : 'Генеральный директор · локально';
-  if(SB_OK){ try{ await loadFromCloud(); }catch(e){} }
-  seedDemoData();
-  fillDemoAll(DEMO_WEEKS);
+  if (SB_OK){ await loadFromCloud(); subscribeRealtime(); }
   UI.end = latestWeek();
   refreshFilters(); render();
-  if(SB_OK) subscribeRealtime();
 }
 init();
 </script>

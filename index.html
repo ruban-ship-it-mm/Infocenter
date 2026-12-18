@@ -1576,7 +1576,6 @@ function importWideAoa(aoa){
   toast(msg);
   if(notFound.size) console.warn('Не сопоставлены метрики:', Array.from(notFound));
 }
-}
 function importWideFile(file){
   const isCsv = /\.csv$/i.test(file.name);
   const r = new FileReader();

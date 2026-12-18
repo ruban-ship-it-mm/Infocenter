@@ -1622,7 +1622,6 @@ function importWideAoa(aoa){
   for(let c=0; c<head.length; c++){
   const h = String(head[c]||'').toLowerCase();
   if(nameCol < 0 && (h.includes('содержание') || h.includes('метрик') || h.includes('название'))) nameCol = c;
-  ...
 }
   if(nameCol < 0) nameCol = 2; /* по умолчанию колонка C */
   if(idCol < 0) idCol = 0;     /* по умолчанию колонка A */
